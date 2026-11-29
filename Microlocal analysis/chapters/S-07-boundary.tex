@@ -157,10 +157,11 @@ of radius $\delta$; $w_t$ is smooth on $x>-t/2$, so $w_t|_{\overline{\R^n_+}}\in
 compact support, and $D^\alpha w_t=\rho_{t/2}*(D^\alpha v)_t$ on $x>0$. With $g$ the
 extension by zero of $D^\alpha v$ to $\R^n$, on $x>0$ we have $D^\alpha w_t=\rho_{t/2}*g_t$,
 where $g_t=g(\cdot+te_1)$, hence
-\begin{equation*}
-\norm{D^\alpha w_t-D^\alpha v}_{L^2(\R^n_+)}\le\norm{\rho_{t/2}*(g_t-g)}+
-\norm{\rho_{t/2}*g-g}+\norm{g_t-g}\le2\norm{g_t-g}_{L^2}+\norm{\rho_{t/2}*g-g}_{L^2}\to0 .
-\end{equation*}
+\begin{align*}
+\norm{D^\alpha w_t-D^\alpha v}_{L^2(\R^n_+)}&\le\norm{\rho_{t/2}*(g_t-g)}+
+\norm{\rho_{t/2}*g-g}+\norm{g_t-g}\\
+&\le2\norm{g_t-g}_{L^2}+\norm{\rho_{t/2}*g-g}_{L^2}\to0 .
+\end{align*}
 So $\norm{w_t-v}_{k,+}\to0$. Then $Ew_t$ is Cauchy in $H^k(\R^n)$, converges to some
 $V\in H^k(\R^n)$, and $V|_{\R^n_+}=\lim w_t=v$ in $L^2(\R^n_+)$. Thus $v$ is the
 restriction of $V$, with $\norm V_{H^k}\le C\norm v_{k,+}$.
@@ -232,10 +233,10 @@ gives the formula. Hence $\inner{T^2u}u=\norm u^2+\norm{(\Pi-\Pi^*)^*u}^2\ge\nor
 $\norm u^2\le\norm{T^2u}\norm u$, $T^2$ is injective with closed range, and its range is
 dense because $\Nul(T^2)^*=\Nul T^2=0$; thus $T^2$ is invertible, and so is $T$, with
 $T^{-1}=T(T^2)^{-1}=(T^2)^{-1}T$. Next,
-\begin{equation*}
-\Pi T=\Pi+\Pi\Pi^*-\Pi=\Pi\Pi^*,\quad T\Pi^*=\Pi\Pi^*+\Pi^*-\Pi^*=\Pi\Pi^*,\quad
+\begin{gather*}
+\Pi T=\Pi+\Pi\Pi^*-\Pi=\Pi\Pi^*,\quad T\Pi^*=\Pi\Pi^*+\Pi^*-\Pi^*=\Pi\Pi^*,\\
 T\Pi=\Pi+\Pi^*\Pi-\Pi=\Pi^*\Pi,\quad\Pi^*T=\Pi^*\Pi .
-\end{equation*}
+\end{gather*}
 
 (b) From $\Pi T=T\Pi^*$ we get $T^{-1}\Pi=\Pi^*T^{-1}$, and from $T\Pi=\Pi^*T$ we get
 $\Pi T^{-1}=T^{-1}\Pi^*$. Hence $\Pi_o^*=T^{-1}\Pi^*=\Pi T^{-1}=\Pi_o$, and
@@ -394,10 +395,10 @@ $N\le0$ the null space is $0$. For $N<0$ the cokernel has dimension $|N|$, and i
 described explicitly. If $u\in\CI(X)$ and $\Pi_N(bu)=0$, i.e.\ the Fourier coefficients
 $\hat u_k$ of $bu$ vanish for $k\ge N$, then for $m\ge0$, by Stokes' formula
 $\int_X\pa_{\bar z}F\,dx_1dx_2=\frac1{2i}\oint_{|z|=1}F\,dz$,
-\begin{equation*}
-\int_X(Du)z^m\,dx_1dx_2=-2i\int_X\pa_{\bar z}(uz^m)\,dx_1dx_2=-\oint u\,z^m\,dz=
--i\int_0^{2\pi}u(e^{i\theta})e^{i(m+1)\theta}d\theta=-2\pi i\,\hat u_{-m-1}.
-\end{equation*}
+\begin{align*}
+\int_X(Du)z^m\,dx_1dx_2&=-2i\int_X\pa_{\bar z}(uz^m)\,dx_1dx_2=-\oint u\,z^m\,dz\\
+&=-i\int_0^{2\pi}u(e^{i\theta})e^{i(m+1)\theta}d\theta=-2\pi i\,\hat u_{-m-1}.
+\end{align*}
 For $0\le m\le|N|-1$ we have $-m-1\ge N$, so the right side vanishes. Thus the range of
 $D_{\Pi_N}$ is contained in $\{f\in\CI(X);\ \inner f{\bar z^m}_X=0,\ 0\le m<|N|\}$. These
 $|N|$ linear conditions are independent (the functionals are independent on
@@ -428,8 +429,12 @@ $\bar u_2$ holomorphic), smooth on $X$; by \cref{index:prop:hardy},
 \end{equation*}
 At $e^{i\theta_0}$, as in \cref{boundary:ex:disc}(c), $\sigma_2(dr)=\cos\theta_0-i
 \sin\theta_0=e^{-i\theta_0}$ and $\sigma_2(d\theta)=-\sin\theta_0-i\cos\theta_0=-ie^{-i
-\theta_0}$ for the second component, so $i\sigma_2(\nu)^{-1}\sigma_2(\eta d\theta)/|\eta|=
-i(-e^{i\theta_0})(-i\eta e^{-i\theta_0})/|\eta|=-\eta/|\eta|$. With the first component
+\theta_0}$ for the second component, so
+\begin{equation*}
+i\sigma_2(\nu)^{-1}\sigma_2(\eta d\theta)/|\eta|=
+i(-e^{i\theta_0})(-i\eta e^{-i\theta_0})/|\eta|=-\eta/|\eta|.
+\end{equation*}
+With the first component
 from \cref{boundary:ex:disc}(c),
 \begin{equation*}
 \sigma_0(\PiC)(\theta,\eta)=\begin{pmatrix}\frac12(1+\frac\eta{|\eta|})&0\\0&\frac12(1-\frac\eta

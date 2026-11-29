@@ -19,7 +19,7 @@ $W^\omega$, so
 \end{equation*}
 
 We prove by induction on $\dim E$: \emph{$\dim E=2n$ is even and there is a basis
-$v_1,\dots,v_n,w_1,\dots,w_n$ with $\omega(v_i,w_j)=\delta_{ij}$,
+$v_1,\dots,v_n,\allowbreak w_1,\dots,w_n$ with $\omega(v_i,w_j)=\delta_{ij}$,
 $\omega(v_i,v_j)=\omega(w_i,w_j)=0$.} If $E=0$ there is nothing to prove. Let $E\ne0$ and
 choose $v_1\ne0$. By non-degeneracy there is $w$ with $\omega(v_1,w)\ne0$; put
 $w_1=w/\omega(v_1,w)$, so $\omega(v_1,w_1)=1$. Since $\omega(v_1,v_1)=0$ by antisymmetry,
@@ -35,7 +35,7 @@ $\dim W+\dim W^\omega=\dim E$, $E=W\oplus W^\omega$.
 then also $\omega(u,W)=0$ (as $u\in W^\omega$), hence $\omega(u,E)=0$ and $u=0$.
 
 By induction $\dim W^\omega=\dim E-2$ is even, $=2(n-1)$, and $W^\omega$ has a basis
-$v_2,\dots,v_n,w_2,\dots,w_n$ with the stated relations. Together with $v_1,w_1$ this is a
+$v_2,\dots,v_n,\allowbreak w_2,\dots,w_n$ with the stated relations. Together with $v_1,w_1$ this is a
 basis of $E$ (as $E=W\oplus W^\omega$), $\dim E=2n$, and the relations hold for all
 indices because $\omega(W,W^\omega)=0$.
 
@@ -98,7 +98,7 @@ The first three terms are $A-\{g,\{f,h\}\}+C=A+B+C$. Using $\omega(W,H_k)=Wk$ fo
 $W$ and the antisymmetry of the bracket,
 \begin{gather*}
   \omega([X,Y],Z)=[H_f,H_g]h=\{f,\{g,h\}\}-\{g,\{f,h\}\}=A+B,\\
-  \omega([X,Z],Y)=[H_f,H_h]g=\{f,\{h,g\}\}-\{h,\{f,g\}\}=-A-C,\qquad
+  \omega([X,Z],Y)=[H_f,H_h]g=\{f,\{h,g\}\}-\{h,\{f,g\}\}=-A-C,\\
   \omega([Y,Z],X)=[H_g,H_h]f=B+C .
 \end{gather*}
 Hence $d\omega(H_f,H_g,H_h)=(A+B+C)-(A+B)+(-A-C)-(B+C)=-(A+B+C)$. Since $d\omega=0$, the
@@ -178,10 +178,10 @@ and $c$ vanishes for $|\rho|\le1$ if $c^0$ and $f$ do.
 \end{equation}
 The conditions at $t=0$ are, writing $q_\omega(x)=q(x,\omega)>0$ and using
 $h_\pm(0)=s$, $\pa_th_\pm(0)=\pm q_\omega$, $D_t\osc{c}=\osc{\rho\,\pa_th_\pm c+D_tc}$:
-\begin{equation*}
-  u_+(0)+u_-(0)=\osc{c_+(0)+c_-(0)},\qquad
+\begin{gather*}
+  u_+(0)+u_-(0)=\osc{c_+(0)+c_-(0)},\\
   D_t(u_++u_-)(0)=\osc{\rho q_\omega\,(c_+(0)-c_-(0))+D_tc_+(0)+D_tc_-(0)} .
-\end{equation*}
+\end{gather*}
 So it suffices to arrange, with equality of amplitudes modulo $\Sym{-\infty}$,
 \begin{equation}\label{solwave:eq:split}
   c_+(0)+c_-(0)\equiv a,\qquad \rho q_\omega(c_+(0)-c_-(0))+D_tc_+(0)+D_tc_-(0)\equiv a' .
@@ -260,10 +260,10 @@ Each $F^{(k)}$ is continuous (parameter integrals of uniformly continuous functi
   |(G_1\circ\dots\circ G_k)(t,x,y)|\le M_1\cdots M_k\vol(X)^{k-1}\frac{t^{k-1}}{(k-1)!}.
 \end{equation}
 For $k=1$ this is the hypothesis; if it holds for $k-1$ factors, then
-\begin{equation*}
-  |G_1\circ\dots\circ G_k(t)|\le\int_0^t\int_XM_1\cdots M_{k-1}\vol(X)^{k-2}\frac{(t-s)^{k-2}}{(k-2)!}M_k\dvol(z)\,ds
-  =M_1\cdots M_k\vol(X)^{k-1}\frac{t^{k-1}}{(k-1)!}.
-\end{equation*}
+\begin{align*}
+  |G_1\circ\dots\circ G_k(t)|&\le\int_0^t\int_XM_1\cdots M_{k-1}\vol(X)^{k-2}\frac{(t-s)^{k-2}}{(k-2)!}M_k\dvol(z)\,ds\\
+  &=M_1\cdots M_k\vol(X)^{k-1}\frac{t^{k-1}}{(k-1)!}.
+\end{align*}
 With all $G_i=F$ this is the claimed bound for $F^{(k)}$.
 
 \emph{The inverse.} By the bound, $\sum_{k\ge1}(-1)^kF^{(k)}$ converges uniformly on
@@ -414,11 +414,11 @@ $|N(\lambda)-C_W\lambda^2|\ge\frac12\lambda$ for arbitrarily large $\lambda$, an
 $\sqrt{k(k+1)}=\sqrt{\nu^2-\frac14}=\nu-\epsilon_k$, where
 $\epsilon_k=\frac{1/4}{\nu+\sqrt{\nu^2-1/4}}\in(0,\frac1{4\nu}]$ and $2\nu\epsilon_k=\frac14+O(\nu^{-2})$. So,
 as a tempered distribution (the series converges in $\cSp$ by \cref{wave:lem:apriori}),
-\begin{equation*}
-  T(t)=\sum_{k\ge0}2\nu\cos\big(t\sqrt{k(k+1)}\big)
-  =\sum_{k\ge0}2\nu\big(\cos(t\nu)\cos(t\epsilon_k)+\sin(t\nu)\sin(t\epsilon_k)\big)
-  =2\Sigma'(t)+\frac t4\Sigma(t)+R(t),
-\end{equation*}
+\begin{align*}
+  T(t)&=\sum_{k\ge0}2\nu\cos\big(t\sqrt{k(k+1)}\big)
+  =\sum_{k\ge0}2\nu\big(\cos(t\nu)\cos(t\epsilon_k)+\sin(t\nu)\sin(t\epsilon_k)\big)\\
+  &=2\Sigma'(t)+\frac t4\Sigma(t)+R(t),
+\end{align*}
 where $\Sigma(t)=\sum_{k\ge0}\sin(\nu_kt)$ (so that $\sum_k2\nu\cos(\nu t)=2\Sigma'$) and
 \begin{equation*}
   R(t)=\sum_{k\ge0}\Big(b_k(t)\cos(\nu t)+c_k(t)\sin(\nu t)\Big),\quad

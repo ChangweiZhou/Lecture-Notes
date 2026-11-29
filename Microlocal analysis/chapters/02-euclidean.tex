@@ -431,8 +431,11 @@ formally.
 \begin{lemma}\label{euclidean:lem:asymptotic-manip}
   \begin{enumerate}[label=\textup{(\roman*)}]
   \item If $T$ is an additive \textup{(}e.g.\ linear or conjugate-linear\textup{)} map
-    with $T(S^{k}(\R^p;\R^n))\subset S^{k+\mu}(\R^{p'};\R^{n})$ for all
-    $k$ \textup{(}e.g.\ multiplication by an element of $S^\mu$,
+    with
+    \begin{equation*}
+      T(S^{k}(\R^p;\R^n))\subset S^{k+\mu}(\R^{p'};\R^{n})\quad\text{for all }k
+    \end{equation*}
+    \textup{(}e.g.\ multiplication by an element of $S^\mu$,
     differentiation, complex conjugation, restriction to a linear subspace of
     $\R^p$\textup{)} and $a\sim\sum_ja_j$, then $Ta\sim\sum_jTa_j$.
   \item If $a\sim\sum_ja_j$ and $b\sim\sum_kb_k$, with $a_j\in S^{m-j}$,
@@ -819,11 +822,11 @@ asymptotic formula computes that symbol.
   since the left side is $\inner{Au}v$ and the right side is
   $\overline{\inner{A^*v}u}=\inner u{A^*v}$. For $a\in\Amp{-\infty}w$ this
   follows from the absolutely convergent expressions:
-  \begin{equation*}
+  \begin{align*}
     \overline{I(a^*)(\bar u\otimes v)}
-    =\int e^{-i(x-y)\cdot\xi}a(y,x,\xi)u(x)\overline{v(y)}\,dx\,dy\,\dbar\xi
-    =\int e^{i(x-y)\cdot\xi}a(x,y,\xi)\overline{v(x)}u(y)\,dx\,dy\,\dbar\xi,
-  \end{equation*}
+    &=\int e^{-i(x-y)\cdot\xi}a(y,x,\xi)u(x)\overline{v(y)}\,dx\,dy\,\dbar\xi\\
+    &=\int e^{i(x-y)\cdot\xi}a(x,y,\xi)\overline{v(x)}u(y)\,dx\,dy\,\dbar\xi,
+  \end{align*}
   after exchanging the names of $x$ and $y$. The general case follows by
   replacing $a$ by $\chi(\eps\xi)a$ and using
   \cref{euclidean:prop:osc-int}(ii). Uniqueness of $A^*$ is clear since
@@ -993,7 +996,10 @@ $M$, where the weight $w_M$ may depend on $M$.
 
   For uniqueness, suppose $\Op(e)=0$ with $e\in S^m(\R^n;\R^n)$. By
   \eqref{euclidean:eq:left-quant},
-  $\int e^{ix\cdot\xi}e(x,\xi)\hat u(\xi)\,\dbar\xi=0$ for all $u\in\cS$. For
+  \begin{equation*}
+    \int e^{ix\cdot\xi}e(x,\xi)\hat u(\xi)\,\dbar\xi=0\quad\text{for all }u\in\cS.
+  \end{equation*}
+  For
   fixed $x$, $\hat u$ ranges over all of $\cS(\R^n)$, so the continuous,
   polynomially bounded function $\xi\mapsto e^{ix\cdot\xi}e(x,\xi)$ vanishes
   identically. Hence $e=0$.
@@ -1065,8 +1071,10 @@ $\sigma_L(AB)=e^{iD_\eta\cdot D_y}\sigma_L(A)(x,\eta)\sigma_L(B)(y,\xi)\big|_{y=
 
   \emph{Composition.} Let $a=\sigma_L(A)$ and $b=\sigma_R(B)$. By
   \cref{euclidean:prop:left-right},
-  $AB=\Op(a)\Op_R(b)=\Op\bigl(a(x,\xi)b(y,\xi)\bigr)$ with
-  $a(x,\xi)b(y,\xi)\in\Amp{m+m'}0$, so $AB\in\Psido{m+m'}(\R^n)$, and
+  \begin{equation*}
+    AB=\Op(a)\Op_R(b)=\Op\bigl(a(x,\xi)b(y,\xi)\bigr)
+  \end{equation*}
+  with $a(x,\xi)b(y,\xi)\in\Amp{m+m'}0$, so $AB\in\Psido{m+m'}(\R^n)$, and
   \cref{euclidean:thm:reduction} gives
   \begin{equation*}
     \sigma_L(AB)\sim\sum_\alpha\frac{i^{\abs\alpha}}{\alpha!}

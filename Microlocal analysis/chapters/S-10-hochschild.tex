@@ -86,7 +86,10 @@ on forms $a_0\,da_1\wedge da_2$. By the two formulas,
 \end{equation*}
 The Jacobi identity for the Poisson bracket of $Y$ (the canonical bracket of $T^*X$; see
 \cref{wave:ex:poisson}, or check it directly in canonical coordinates) can be written as
-$\{a_0,\{a_1,a_2\}\}=\{\{a_0,a_1\},a_2\}+\{a_1,\{a_0,a_2\}\}$ ($\{a_0,\cdot\}=H_{a_0}$ is a derivation of the
+\begin{equation*}
+\{a_0,\{a_1,a_2\}\}=\{\{a_0,a_1\},a_2\}+\{a_1,\{a_0,a_2\}\}
+\end{equation*}
+($\{a_0,\cdot\}=H_{a_0}$ is a derivation of the
 bracket), and $\{a_1,\{a_0,a_2\}\}=-\{\{a_0,a_2\},a_1\}$. Hence the right side vanishes, i.e.\ $\delta^2=0$ on
 $2$-forms.
 
@@ -113,11 +116,11 @@ $x$). For $a=\sum_{m\le M}a_m\in\cA_0$ define
 We claim $\tau_\pm(a\star b)=\tau_\pm(b\star a)$. The component of degree $-1$ of $a\star b-b\star a$ is the finite sum
 over $l\ge1$ and $p+q-l=-1$ of $\frac1{l!}\big(\pa_\xi^la_p\,D_x^lb_q-\pa_\xi^lb_q\,D_x^la_p\big)$ (the term $l=0$
 cancels). Fix such $l,p,q$ and put $c=D_x^la_p$. Integrating by parts on the circle (for fixed $\xi$),
-\begin{equation*}
+\begin{align*}
   \int_0^{2\pi}\big(\pa_\xi^la_p\,D_x^lb_q-\pa_\xi^lb_q\,D_x^la_p\big)dx
-  =\int_0^{2\pi}\big((-1)^l\pa_\xi^lc\;b_q-c\;\pa_\xi^lb_q\big)dx
-  =-\frac{d}{d\xi}\int_0^{2\pi}\sum_{j=0}^{l-1}(-1)^j\pa_\xi^jc\;\pa_\xi^{l-1-j}b_q\,dx,
-\end{equation*}
+  &=\int_0^{2\pi}\big((-1)^l\pa_\xi^lc\;b_q-c\;\pa_\xi^lb_q\big)dx\\
+  &=-\frac{d}{d\xi}\int_0^{2\pi}\sum_{j=0}^{l-1}(-1)^j\pa_\xi^jc\;\pa_\xi^{l-1-j}b_q\,dx,
+\end{align*}
 by the identity $u\,\pa^lv-(-1)^l\pa^lu\,v=\pa\big(\sum_{j=0}^{l-1}(-1)^j\pa^ju\,\pa^{l-1-j}v\big)$ (the sum
 telescopes). The function of $\xi$ being differentiated is homogeneous of degree $(p-j)+(q-l+1+j)=0$, hence
 constant on each half-line $\xi>0$, $\xi<0$, and its derivative vanishes. So $\tau_\pm$ vanishes on

@@ -65,10 +65,10 @@ $T$ is a diffeomorphism of $[0,1]$ fixing $0$, so it is increasing, $T'>0$, and
 $S=T^{-1}$ is also one. By Taylor's formula $S(\eps')=\eps'g(\eps')$ with
 $g(\eps')=\int_0^1S'(r\eps')\,dr$, which is smooth and satisfies $0<g_-\le g\le g_+$ on $[0,1]$. Also
 $g(0)=S'(0)=1/T'(0)$. Let $A=\Op_\eps(a)$, $a\in\Ssl m(\R^n)$. For $\eps'\in(0,1]$,
-\begin{equation*}
-A'_{\eps'}=A_{S(\eps')}=\Op\big(a(S(\eps'),x,S(\eps')\xi)\big)=\Op\big(a'(\eps',x,\eps'\xi)\big)=\Op_{\eps'}(a'),\qquad
+\begin{gather*}
+A'_{\eps'}=A_{S(\eps')}=\Op\big(a(S(\eps'),x,S(\eps')\xi)\big)=\Op\big(a'(\eps',x,\eps'\xi)\big)=\Op_{\eps'}(a'),\\
 a'(\eps',x,\eta)=a\big(\eps'g(\eps'),x,g(\eps')\eta\big).
-\end{equation*}
+\end{gather*}
 We check $a'\in\Ssl m(\R^n)$. It is smooth on $[0,1]\times\R^{2n}$. Since $g_-\le g\le g_+$, the
 quantities $\ang{g\eta}$ and $\ang\eta$ are comparable. By the chain rule and induction,
 $\pa^k_{\eps'}D^\alpha_xD^\beta_\eta a'$ is a finite sum of terms
@@ -101,8 +101,12 @@ Fubini (all integrands are rapidly decreasing). Its contribution to $c$ is
 \end{equation*}
 since $(-1)^{\abs\alpha}i^{\abs\alpha}\pa^\alpha_x=(-i)^{\abs\alpha}\pa^\alpha_x=D^\alpha_x$.
 
-The remainder is $\eps^Nr_N$ with $r_N=\int e^{-iZ\cdot\eta}M_N\,dZ$ and
-$M_N(\eps,x,Z)=\int K(\eps,x,t)\rho_N(\eps,x,t,Z-t)\,dt$. We claim $M_N\in\mathcal K(\R^n)$. Derivatives in
+The remainder is $\eps^Nr_N$ with
+\begin{equation*}
+r_N=\int e^{-iZ\cdot\eta}M_N\,dZ\quad\text{and}\quad
+M_N(\eps,x,Z)=\int K(\eps,x,t)\rho_N(\eps,x,t,Z-t)\,dt.
+\end{equation*}
+We claim $M_N\in\mathcal K(\R^n)$. Derivatives in
 $x$ and $Z$ fall on $K$ or on $\pa^\alpha_xL$. A derivative in $\eps$ falling on the first argument
 $x-s\eps t$ of $L$ produces a factor $-st$. In all cases the integrand is bounded by
 $C\ang t^{N+j}\abs{K}\,\ang{Z-t}^{-N'}\le C'\ang t^{-N'}\ang{Z-t}^{-N'}$. By Peetre's inequality
@@ -363,7 +367,11 @@ last term lies in $\eps^2\Ssl{m+m'-2}$. Hence
 \eps^{-1}[\Op_\eps(\alpha),\Op_\eps(\beta)]=\Op_\eps\Big(\frac1i\{\chi^2a,\chi^2b\}\Id+\eps g\Big),\qquad g\in\Ssl{m+m'-2},
 \end{equation*}
 and by \cref{semiclassical:cor:localization} the local representative of $\psi C\psi$ has
-semiclassical symbol $\psi^2\frac1i\{\chi^2a(0),\chi^2b(0)\}\Id=\psi^2\frac1i\{a(0),b(0)\}\Id$, since $\chi=1$ near
+semiclassical symbol
+\begin{equation*}
+\psi^2\frac1i\{\chi^2a(0),\chi^2b(0)\}\Id=\psi^2\frac1i\{a(0),b(0)\}\Id,
+\end{equation*}
+since $\chi=1$ near
 $\supp\psi$. Finally, the coordinate changes act on $T^*W$ by the maps of
 \cref{semiclassical:prop:invariance}. These are the canonical maps of cotangent bundles and
 preserve the canonical one-form, hence the Poisson bracket (see the discussion before

@@ -392,8 +392,10 @@ A_bv=(Au)|_{Z_b},\quad u\in\CI(M;E),\ u|_{Z_b}=v,
 defines $A_b\in\Psido m(Z_b;E_b,F_b)$, where $E_b=E|_{Z_b}$. Moreover
 $A(\phi^*\chi\,u)=\phi^*\chi\,Au$ for all $\chi\in\CI(B)$.
 \item \textup{(Smoothing families)}
-$\Psido{-\infty}(M/B;E,F)=\bigcap_m\Psido m(M/B;E,F)=\CI(M^2_\phi;\Hom(E,F)\otimes
-\Omega_R)$.
+\begin{equation*}
+\Psido{-\infty}(M/B;E,F)=\bigcap_m\Psido m(M/B;E,F)=\CI(M^2_\phi;\Hom(E,F)\otimes
+\Omega_R).
+\end{equation*}
 \item \textup{(Symbol)} There is a principal symbol map giving a short exact
 sequence
 \begin{equation*}
@@ -1170,7 +1172,7 @@ $S^{M,M'}$, and they are classical, being $\rho^\infty\CI(\RC W)$ lifted by $\va
 \end{proof}
 
 \begin{lemma}[Translations]\label{product:lem:translation}
-For $\theta\in W$ the translation $a\longmapsto a(\cdot+\theta)$ maps
+For $\theta\in W$ the translation $a\longmapsto a(\cdot+\theta)$ maps the spaces
 $S^{M,M'}_{\mathrm{ph}}(\Omega;W,V)$ and $S^{M,M'}(\Omega;W,V)$ into themselves;
 each seminorm of $a(\cdot+\theta)$ is bounded by $C\ang\theta^K$ times a seminorm
 of $a$.
@@ -1481,7 +1483,10 @@ since $w_{M-N,M'-N}\le\ang\xi^{-N+|M|+|M'-M|}$, $y^\beta\chi u\in C^j$ when
 $|\beta|$ is large compared to $j$, so $\chi u$ is smooth where $y\ne0$.
 
 Now consider $\{z\ne0\}$. The partial inverse Fourier transform
-$A(w,z,\eta)=\int e^{iz\cdot\zeta}a(w,\zeta,\eta)\,\dbar\zeta$ satisfies, for $z\ne0$
+\begin{equation*}
+A(w,z,\eta)=\int e^{iz\cdot\zeta}a(w,\zeta,\eta)\,\dbar\zeta
+\end{equation*}
+satisfies, for $z\ne0$
 and any $N$, $A=|z|^{-2N}\int e^{iz\cdot\zeta}(-\Delta_\zeta)^Na\,\dbar\zeta$, and
 $(-\Delta_\zeta)^Na\in S^{M,M'-2N}$ satisfies
 $|\pa_\eta^\beta\pa_\zeta^\alpha\Delta^N_\zeta a|\le C\ang\zeta^{M'-M-2N-|\alpha|+|M-|\beta||}
@@ -1744,11 +1749,11 @@ multiplies by $|\det A|$, and $|\det\Phi|=|\det A||\det C|$),
 \,\dbar\zeta,
 \end{equation*}
 with $A$, $C$ evaluated at $(w,z,0)$; that is,
-\begin{equation*}
+\begin{gather*}
 \sigma_V(\chi F^*u)(w,z,\eta)=\chi(w,z,0)\,|\det C|^{-1}\,
-\sigma_V(u)\big(F|_Y(w,z),C^{-t}\eta\big),\qquad
+\sigma_V(u)\big(F|_Y(w,z),C^{-t}\eta\big),\\
 F|_Y(w,z)=(F_w(w,z,0),A(w,z,0)z),
-\end{equation*}
+\end{gather*}
 where the right side is understood as the oscillatory integral just written (the
 pull-back of the conormal distribution $\sigma_V(u)$ by the diffeomorphism $F|_Y$,
 computed by the same Kuranishi argument as in the invariance of $\Ic{\cdot}(Y,Z)$).
@@ -1927,7 +1932,10 @@ $b$ is smooth on $\RC U\times SV$. The smooth parts are classical in $\eta$ by
 
 \begin{proposition}\label{product:prop:mapping}
 Each $A\in\Psipt{m,m'}(M;E,F)$ defines continuous linear maps
-$\CI(M;E)\longrightarrow\CI(M;F)$ and $\CmI(M;E)\longrightarrow\CmI(M;F)$. The
+\begin{equation*}
+\CI(M;E)\longrightarrow\CI(M;F)\quad\text{and}\quad\CmI(M;E)\longrightarrow\CmI(M;F).
+\end{equation*}
+The
 transpose and, given Hermitian metrics and a positive density, the adjoint of
 $A$ are product-type operators of the same orders.
 \end{proposition}
@@ -2339,7 +2347,10 @@ $P$, for instance a non-zero smoothing operator, is product-type.
 
 \begin{proposition}\label{product:prop:L2}
 Each $A\in\Psipt{0,0}(M;E,F)$ extends to a bounded operator
-$L^2(M;E)\longrightarrow L^2(M;F)$ (for any choice of Hermitian metrics and smooth
+\begin{equation*}
+L^2(M;E)\longrightarrow L^2(M;F)
+\end{equation*}
+(for any choice of Hermitian metrics and smooth
 positive density).
 \end{proposition}
 
@@ -2415,7 +2426,7 @@ operators. If $P$ is classical, $Q$ may be taken classical
 \end{proof}
 
 \begin{theorem}\label{product:thm:parametrix}
-If $A\in\Psipt{m,m'}(M;E,F)$ is fully elliptic there exists
+If $A\in\Psipt{m,m'}(M;E,F)$ is fully elliptic there is
 $Q\in\Psipt{-m,-m'}(M;F,E)$ such that
 \begin{equation*}
 QA=\Id_E-R,\quad AQ=\Id_F-R',\qquad R\in\Psido{-\infty}(M;E),\
@@ -2456,7 +2467,7 @@ since smoothing operators have vanishing symbols.
 \end{discussion}
 
 \begin{corollary}\label{product:cor:fredholm}
-A fully elliptic $A\in\Psipt{m,m'}(M;E,F)$ is Fredholm as a map
+A fully elliptic operator $A\in\Psipt{m,m'}(M;E,F)$ is Fredholm as a map
 $\CI(M;E)\longrightarrow\CI(M;F)$, its null space and that of its adjoint consist of
 smooth sections, and
 \begin{equation*}

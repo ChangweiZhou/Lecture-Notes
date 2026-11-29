@@ -108,11 +108,12 @@ $\det F'=J_t:=\det d\kappa_t$, and if $u=v_2|d\tilde x_1\,dt\,d\tilde y'|^{1/2}$
 $v=(v_2\circ F)|J|^{1/2}$. Let $V_2$ be the continuous slice family of $v_2$ in the new
 coordinates (constructed from a full symbol there, as above). For $\phi\in\CIc$, by the change
 of variables $F$ and \eqref{solhj:eq:slices} for $v_2$,
-\begin{equation*}
-\pair v\phi=\pair{v_2}{(\phi|J|^{\frac12})\circ F^{-1}\,|\det(F^{-1})'|}
-=\int\pair{V_2(t)}{(\phi(\cdot,t,\cdot)|J_t|^{\frac12})\circ\kappa_t^{-1}\,|\det d\kappa_t^{-1}|}
-\,dt=\int\pair{W(t)}{\phi(\cdot,t,\cdot)}\,dt,
-\end{equation*}
+\begin{align*}
+\pair v\phi&=\pair{v_2}{(\phi|J|^{\frac12})\circ F^{-1}\,|\det(F^{-1})'|}\\
+&=\int\pair{V_2(t)}{(\phi(\cdot,t,\cdot)|J_t|^{\frac12})\circ\kappa_t^{-1}\,|\det d\kappa_t^{-1}|}
+\,dt\\
+&=\int\pair{W(t)}{\phi(\cdot,t,\cdot)}\,dt,
+\end{align*}
 with $W(t)=(\kappa_t^*V_2(t))\,|J_t|^{1/2}$. The family $W$ is continuous: pairing with
 $\psi$ gives $\pair{V_2(t)}{\psi_t}$ with $\psi_t=(\psi|J_t|^{1/2})\circ\kappa_t^{-1}
 |\det d\kappa_t^{-1}|$ depending continuously on $t$ in $\CIc$ (supports in a fixed compact
@@ -325,13 +326,17 @@ $|\theta|^{-q/2}$ (for $|\theta|\ge1$) are symbols of orders $0$ and $-\frac q2$
 $\tilde a\in S^{\mu_N-\frac q2}_{\tilde\Gamma}=S^{\mu_{N+q}}_{\tilde\Gamma}$. For $a$ of very
 negative order (the general case follows by the continuity of oscillatory integrals in the
 amplitude, \cref{hj:sec:lagrangian-dist}), Fubini and the substitution $\omega=|\theta|v$ give
-\begin{equation*}
-I_{\tilde\varphi}(\tilde a)(x)=\int e^{i\varphi(x,\theta)}c(\theta)\,a(x,\theta)\,\dbar\theta,
-\quad c(\theta)=(2\pi)^{\frac q2-q}e^{-\frac{i\pi}4\sgn B}|\det B|^{\frac12}|\theta|^{\frac q2}
+\begin{gather*}
+I_{\tilde\varphi}(\tilde a)(x)=\int e^{i\varphi(x,\theta)}c(\theta)\,a(x,\theta)\,\dbar\theta,\\
+c(\theta)=(2\pi)^{\frac q2-q}e^{-\frac{i\pi}4\sgn B}|\det B|^{\frac12}|\theta|^{\frac q2}
 \int_{\R^q}e^{\frac i2|\theta|\ang{Bv,v}}\chi(v)\,dv .
+\end{gather*}
+By \eqref{hj:eq:fresnel} with $D=|\theta|B$,
+\begin{equation*}
+\int e^{\frac i2|\theta|\ang{Bv,v}}dv=(2\pi)^{
+\frac q2}|\theta|^{-\frac q2}|\det B|^{-\frac12}e^{\frac{i\pi}4\sgn B},
 \end{equation*}
-By \eqref{hj:eq:fresnel} with $D=|\theta|B$, $\int e^{\frac i2|\theta|\ang{Bv,v}}dv=(2\pi)^{
-\frac q2}|\theta|^{-\frac q2}|\det B|^{-\frac12}e^{\frac{i\pi}4\sgn B}$, and
+and
 $\int e^{\frac i2\lambda\ang{Bv,v}}(1-\chi(v))\,dv=O(\lambda^{-\infty})$ with all
 $\lambda$-derivatives, by non-stationary phase ($|Bv|\ge c'>0$ on $\supp(1-\chi)$; each
 integration by parts with $(i\lambda)^{-1}|Bv|^{-2}Bv\cdot\nabla_v$ gains $\lambda^{-1}|v|^{-1}$).
@@ -354,7 +359,8 @@ Therefore, on $C_{\tilde\varphi}=C_\varphi$, with $\tilde s=s+\sgn B$,
 \begin{align*}
 (2\pi)^{-\frac{N+q}2}e^{\frac{i\pi}4\tilde s}\,\tilde a\sqrt{d_{C_{\tilde\varphi}}}
 &=(2\pi)^{-\frac{N+q}2}e^{\frac{i\pi}4(s+\sgn B)}(2\pi)^{\frac q2}e^{-\frac{i\pi}4\sgn B}
-|\det B|^{\frac12}|\theta|^{-\frac q2}a\cdot|\theta|^{\frac q2}|\det B|^{-\frac12}
+|\det B|^{\frac12}|\theta|^{-\frac q2}a\\
+&\qquad\cdot|\theta|^{\frac q2}|\det B|^{-\frac12}
 \sqrt{d_{C_\varphi}}\\
 &=(2\pi)^{-\frac N2}e^{\frac{i\pi}4s}\,a\sqrt{d_{C_\varphi}},
 \end{align*}

@@ -33,9 +33,12 @@ $X^0=L^2(\R^n)$. Let
   Q_k=\sum_{|\alpha|+|\beta|\le k}(x^\alpha D^\beta)^*(x^\alpha D^\beta)
   =\sum_{|\alpha|+|\beta|\le k}D^\beta x^\alpha\,x^\alpha D^\beta\in\Psiisoph{2k}(\R^n).
 \end{equation*}
-As shown in the proof of \cref{isotropic:prop:Hiso}(iii), $Q_k$ is elliptic
-(its principal symbol $\sum_{|\alpha|+|\beta|=k}x^{2\alpha}\xi^{2\beta}$ is
-positive on $\Sphere^{2n-1}$); let $E_k\in\Psiiso{-2k}$ be a parametrix
+As shown in the proof of \cref{isotropic:prop:Hiso}(iii), $Q_k$ is elliptic:
+its principal symbol
+\begin{equation*}
+\sum_{|\alpha|+|\beta|=k}x^{2\alpha}\xi^{2\beta}
+\end{equation*}
+is positive on $\Sphere^{2n-1}$. Let $E_k\in\Psiiso{-2k}$ be a parametrix
 (\cref{isotropic:thm:parametrix}), $E_kQ_k=\Id-R_k$, $Q_kE_k=\Id-R_k'$ with
 $R_k,R_k'\in\Psiiso{-\infty}$.
 
@@ -275,7 +278,11 @@ $\cSp$, and on $\cSp$:
   $A\Pi_0=0$.
 \item $B(A+E)=(\Id-\Pi_0)GA+(\Id-\Pi_0)GE+E'A+E'E$. Here
   $(\Id-\Pi_0)GA=(\Id-\Pi_0)^2=\Id-\Pi_0$. Next, $AGg_j=(\Id-\Pi_1)g_j=0$, so
-  $Gg_j\in N_0$ and $(\Id-\Pi_0)GEu=\sum_j(u,f_j)(\Id-\Pi_0)Gg_j=0$. Further
+  $Gg_j\in N_0$ and
+  \begin{equation*}
+    (\Id-\Pi_0)GEu=\sum_j(u,f_j)(\Id-\Pi_0)Gg_j=0.
+  \end{equation*}
+  Further
   $E'Au=\sum_j(Au,g_j)f_j=0$: for $u\in\cS$, $(Au,g_j)=(u,A^*g_j)=0$, and $E'A$ is
   continuous on $\cSp$, in which $\cS$ is dense. Finally $E'E=\Pi_0$. So
   $B(A+E)=\Id-\Pi_0+\Pi_0=\Id$.
@@ -319,7 +326,10 @@ $\iota_k$; thus $D=\sum_jA_j\epsilon_j$.
 (a) $D^2=\sum_{j,k}A_jA_k\epsilon_j\epsilon_k=0$, since $A_jA_k=A_kA_j$
 (\cref{isotropic:lem:HO-identities}) while $\epsilon_j\epsilon_k=-\epsilon_k\epsilon_j$.
 With the inner product $(u,v)=\sum_I(u_I,v_I)$ and $u,v\in\cS$,
-$(Du,v)=\sum_j(A_j\epsilon_ju,v)=\sum_j(u,C_j\iota_jv)$, since $A_j^*=C_j$ on $\cS$
+\begin{equation*}
+(Du,v)=\sum_j(A_j\epsilon_ju,v)=\sum_j(u,C_j\iota_jv),
+\end{equation*}
+since $A_j^*=C_j$ on $\cS$
 and $\epsilon_j^*=\iota_j$. So $D^*=\sum_jC_j\iota_j$, i.e.\
 $D^*u=\sum_j\sum_IC_ju_I\,\iota_jdx^I$. Similarly $(D^*)^2=0$.
 
@@ -389,8 +399,11 @@ products of derivatives, and rapid decrease in an open cone is preserved by all
 these operations.
 
 For an open cone $\Gamma\subset\R^{2n}\setminus\{0\}$ let $\mathcal R_\Gamma$ be the set
-of $f\in\CI(\R^{2n})$ with $\sup_{w\in\Gamma,|w|\ge1}\ang w^N|\pa^\alpha f(w)|<\infty$
-for all $N,\alpha$. By definition, $\bar w\notin\operatorname{cone\,supp}(a)$ if and
+of $f\in\CI(\R^{2n})$ with
+\begin{equation*}
+\sup_{w\in\Gamma,|w|\ge1}\ang w^N|\pa^\alpha f(w)|<\infty\quad\text{for all }N,\alpha.
+\end{equation*}
+By definition, $\bar w\notin\operatorname{cone\,supp}(a)$ if and
 only if $a\in\mathcal R_\Gamma$ for some open cone $\Gamma\ni\bar w$; in particular the
 complement of $\operatorname{cone\,supp}(a)$ is open and conic, and if
 $a\in\mathcal R_\Gamma$ then $\Gamma\cap\operatorname{cone\,supp}(a)=\emptyset$.
@@ -576,10 +589,11 @@ $c\in S^{l,m}$ (fibre order $l$, base order $m$), and $b\mapsto c$ is an
 isomorphism $S^{m,l}\to S^{l,m}$ preserving asymptotic expansions. By
 \eqref{euclidean:eq:left-quant} (again after factoring out $\ang\xi^m$) and
 $\hat{\hat u}(z)=(2\pi)^nu(-z)$,
-\begin{equation*}
-  \Op(c)\hat u(\xi)=\int e^{i\xi\cdot z}b(-z,\xi)\hat{\hat u}(z)\,\dbar z
-  =\int e^{i\xi\cdot z}b(-z,\xi)u(-z)\,dz=\int e^{-iy\cdot\xi}b(y,\xi)u(y)\,dy=\widehat{Au}(\xi).
-\end{equation*}
+\begin{align*}
+  \Op(c)\hat u(\xi)&=\int e^{i\xi\cdot z}b(-z,\xi)\hat{\hat u}(z)\,\dbar z
+  =\int e^{i\xi\cdot z}b(-z,\xi)u(-z)\,dz\\
+  &=\int e^{-iy\cdot\xi}b(y,\xi)u(y)\,dy=\widehat{Au}(\xi).
+\end{align*}
 Thus $\cF A\cF^{-1}=\Op(c)\in\Psisc{l,m}$ on $\cS$, hence on $\cSp$. This proves
 $\cF\Psisc{m,l}\cF^{-1}\subset\Psisc{l,m}$ for all $m,l$.
 
@@ -612,7 +626,11 @@ $W_q(\frac\pi2)=\exp(-\frac{i\pi}4H)$. Here $Q=\Id$ and $X_q=J$; as $J^2=-\Id$,
 $e^{tJ}=\cos t\,\Id+\sin t\,J$, so $\pi(W_q(\frac\pi2))=J$.
 
 As in \cref{isotropic:exa:HO-rotation} (with $H$ in place of $H_1$), the
-operators $V(t)u=\sum_\mu e^{-it(n+2|\mu|)/2}(u,u_\mu)u_\mu$ are unitary
+operators
+\begin{equation*}
+V(t)u=\sum_\mu e^{-it(n+2|\mu|)/2}(u,u_\mu)u_\mu
+\end{equation*}
+are unitary
 (\cref{isotropic:thm:hermite-basis}), preserve $\cS$
 (\cref{isotropic:prop:hermite-schwartz}), and for $u\in\cS$ satisfy
 $\frac d{dt}V(t)u=-\frac i2HV(t)u$: the coefficients $(u,u_\mu)$ are rapidly
@@ -689,10 +707,10 @@ Since $J^{-1}=\bigl(\begin{smallmatrix}0&-\Id\\\Id&0\end{smallmatrix}\bigr)$,
 \end{equation*}
 which is symplectic with invertible upper left block $B$. By
 \cref{isotropic:prop:mp-fio}, with blocks $(B,-A,E,-C)$,
-\begin{equation*}
-  U_{S'}f(x)=|\det B|^{-1/2}\int e^{i\Phi(x,\eta)}\hat f(\eta)\,\dbar\eta,\qquad
+\begin{gather*}
+  U_{S'}f(x)=|\det B|^{-1/2}\int e^{i\Phi(x,\eta)}\hat f(\eta)\,\dbar\eta,\\
   \Phi(x,\eta)=\tfrac12\pair{EB^{-1}x}x+\pair{B^{-1}x}\eta+\tfrac12\pair{B^{-1}A\eta}\eta,
-\end{equation*}
+\end{gather*}
 with $\pi(U_{S'})=S'$ and $\varphi(U_{S'})=\sgn\det B$. Let
 $\mathcal F_0=(2\pi)^{-n/2}\cF$, with $\pi(\mathcal F_0)=J$ and
 $\varphi(\mathcal F_0)=\pi^{n/2}c_{\mathcal F_0}^2\det M_J=i^n$ (as $\mathcal F_0u_0=u_0$,

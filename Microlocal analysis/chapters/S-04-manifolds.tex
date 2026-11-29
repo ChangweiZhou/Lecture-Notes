@@ -410,10 +410,10 @@ contribution is $O(t^{\abs m+n-N})$ for every $N$, that is, $O(t^{-\infty})$.
 
 \emph{Frequencies near $t\bar\eta$.} The first part is an absolutely convergent integral.
 Substituting $\xi=t\eta$ gives
-\begin{equation*}
-e^{-it\tilde f(\bar x)}\Op(a\rho_t)(w_t)(\bar x)=t^n\int\!\!\int e^{it\psi(y,\eta)}a(\bar x,t\eta)\rho(\eta)v(y)\,dy\,\dbar\eta,
-\qquad\psi=(\bar x-y)\cdot\eta+\tilde f(y)-\tilde f(\bar x).
-\end{equation*}
+\begin{gather*}
+e^{-it\tilde f(\bar x)}\Op(a\rho_t)(w_t)(\bar x)=t^n\int\!\!\int e^{it\psi(y,\eta)}a(\bar x,t\eta)\rho(\eta)v(y)\,dy\,\dbar\eta,\\
+\psi=(\bar x-y)\cdot\eta+\tilde f(y)-\tilde f(\bar x).
+\end{gather*}
 With $\Phi(y)=\int_0^1\nabla \tilde f(y+s(\bar x-y))\,ds$, which is smooth on the convex set $\tilde B$,
 we have $\tilde f(y)-\tilde f(\bar x)=-(\bar x-y)\cdot\Phi(y)$, so $\psi=(\bar x-y)\cdot(\eta-\Phi(y))$. For a
 bounded family $b$ in $\CIc(\tilde B\times\R^n)$ with fixed support we claim
@@ -604,7 +604,10 @@ that $\abs{a-a_0}\le C\abs\xi^{-1}$ for $\abs\xi\ge1$, and $\sigma:=a_0(\bar x,\
 $\sigma_0(A)(\bar x,\bar\xi)$ because $\psi(\bar x)=\psi'(\bar x)=1$.
 
 \emph{The main computation.} Let $\tilde u_t(x)=t^{n/4}\phi(t^{1/2}(x-\bar x))e^{itx\cdot\bar\xi}v$. Then
-$\hat{\tilde u}_t(\xi)=t^{-n/4}e^{-i\bar x\cdot(\xi-t\bar\xi)}\hat\phi(t^{-1/2}(\xi-t\bar\xi))v$. Using
+\begin{equation*}
+\hat{\tilde u}_t(\xi)=t^{-n/4}e^{-i\bar x\cdot(\xi-t\bar\xi)}\hat\phi(t^{-1/2}(\xi-t\bar\xi))v.
+\end{equation*}
+Using
 \eqref{euclidean:eq:left-quant}, substituting $\xi=t\bar\xi+t^{1/2}\zeta$, and writing
 $y=t^{1/2}(x-\bar x)$,
 \begin{equation*}
@@ -660,7 +663,10 @@ $u\in\CI(X;E)$, where $\Lambda^NA\Lambda^Nu\in\Hs{-N}$.
 
 \emph{Bounded $\Rightarrow$ matrix estimate.} Since $\Lambda$ is formally self-adjoint and $e_j$ is
 smooth,
-$(\lambda_j\lambda_k)^Na_{jk}=\inner{A\Lambda^Ne_k}{\Lambda^Ne_j}=\inner{\Lambda^NA\Lambda^Ne_k}{e_j}$, so
+\begin{equation*}
+(\lambda_j\lambda_k)^Na_{jk}=\inner{A\Lambda^Ne_k}{\Lambda^Ne_j}=\inner{\Lambda^NA\Lambda^Ne_k}{e_j},
+\end{equation*}
+so
 $\abs{(\lambda_j\lambda_k)^Na_{jk}}\le\norm{\Lambda^NA\Lambda^N}$.
 
 \emph{Matrix estimate $\Rightarrow$ bounded.} Let $C_N=\sup(\lambda_j\lambda_k)^N\abs{a_{jk}}$ and
@@ -808,10 +814,10 @@ is self-adjoint, $P\pi_N=\pi_N=\pi_NP$ and $P\pi_{N^*}=\pi_{N^*}=\pi_{N^*}P$.
 operator from a parametrix, which is classical by \cref{manifolds:thm:parametrix}. We have
 $\tilde G\tilde A=\Id-\pi_N$ and $\tilde A\tilde G=\Id-\pi_{N^*}$. Put $G=P\tilde GP\in\mathcal T^{-m}_P$. Using
 $PA=A=AP$, $\tilde AP=A=P\tilde A$,
-\begin{equation*}
-GA=P\tilde GA=P\tilde G\tilde AP=P(\Id-\pi_N)P=P-\pi_N,\qquad
-AG=A\tilde GP=P\tilde A\tilde GP=P(\Id-\pi_{N^*})P=P-\pi_{N^*}.
-\end{equation*}
+\begin{align*}
+GA&=P\tilde GA=P\tilde G\tilde AP=P(\Id-\pi_N)P=P-\pi_N,\\
+AG&=A\tilde GP=P\tilde A\tilde GP=P(\Id-\pi_{N^*})P=P-\pi_{N^*}.
+\end{align*}
 If $A$ is invertible on $\CI_P$ then $N=0$. If $v\in N^*$, write $v=Au$ with $u\in\CI_P$; then
 $\norm v^2=\inner{Au}v=\inner u{A^*v}=0$, so $N^*=0$. Thus $GA=AG=P$, the identity of
 $\CI_P$, and $G\in\mathcal T^{-m}_P$ is the inverse.
