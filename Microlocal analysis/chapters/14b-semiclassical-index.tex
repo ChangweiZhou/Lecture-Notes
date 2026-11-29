@@ -377,13 +377,15 @@ proofs, which apply verbatim to compactly supported families on non-compact fibr
 
 \begin{lemma}[Invertibility]\label{scindex:lem:invertible}
   Let $A\in\Psisl{-\infty}(M/B;E)$, possibly depending smoothly on parameters
-  in a compact manifold $P$, and suppose that $\Id+\sigsl(A)$ is invertible at
+  in a compact manifold $P$, possibly with boundary, and suppose that
+  $\Id+\sigsl(A)$ is invertible at
   every point. Then there is $\epsilon_0>0$ such that $\Id+A_b(\epsilon)$ is
   invertible on $L^2(Z_b;E_b)$ for all $b\in B$, all parameters and all
   $\epsilon\in(0,\epsilon_0]$, and $(\Id+A)^{-1}=\Id+A'$ with
   $A'\in\Psisl{-\infty}(M/B;E)$ (restricted to $\epsilon\le\epsilon_0$),
-  depending smoothly on the parameters. If $P$ is a complex manifold and $A$
-  depends holomorphically on the parameters, so does $A'$.
+  depending smoothly on the parameters. If $P$ is a compact subset with smooth
+  boundary of a complex manifold of the same dimension and $A$ depends
+  holomorphically on the parameters in the interior of $P$, so does $A'$.
 \end{lemma}
 \begin{proof}
   The symbol $a'=(\Id+\sigsl(A))^{-1}-\Id$ is again Schwartz and supported over a
@@ -400,7 +402,7 @@ proofs, which apply verbatim to compactly supported families on non-compact fibr
     (\Id+R)^{-1}=\Id-R+R(\Id+R)^{-1}R.
   \end{equation*}
   The last term has kernel $(w,w')\mapsto\inner{(\Id+R)^{-1}R(\cdot,w')}
-  {R^*(w,\cdot)}$, which is smooth, with all derivatives (in $w$, $w'$,
+  {R^*(\cdot,w)}$, which is smooth, with all derivatives (in $w$, $w'$,
   $\epsilon$ and the parameters) $O(\epsilon^\infty)$, because derivatives of
   $(\Id+R)^{-1}$ are products of $(\Id+R)^{-1}$ with derivatives of $R$. So
   $(\Id+R)^{-1}\in\Id+\Psiinf$, $\Id+A$ has a right inverse in
@@ -941,7 +943,8 @@ idempotent.
   \end{equation*}
   The last factor is $\Id$ plus an element of $\Psisl{-\infty}$, depending
   holomorphically on $s$ near $\Gamma$, with symbol $0$; by
-  \cref{scindex:lem:invertible} it is invertible for small $\epsilon$, with
+  \cref{scindex:lem:invertible}, with $P$ a closed annulus in $\C$ whose
+  interior contains $\Gamma$, it is invertible for small $\epsilon$, with
   inverse $\Id+\epsilon E'_s$, $E'_s\in\Psisl{-\infty}$ holomorphic in $s$. Since
   $s-P$ and $s-1+P$ commute, $s\notin\Spec(P)$ and
   \begin{equation*}
@@ -2046,7 +2049,9 @@ the semiclassical point of view.
   the finite rank approximation \ref{bott:B:finite} on $\Torus^N$, construct smooth
   families of finite rank orthogonal projections $\pi_k\in\Psido{-\infty}(M/B;E)$
   with $\norm{\pi_kA\pi_k-A}\to0$ uniformly on $B$ for every
-  $A\in\Psido{-\infty}(M/B;E)$. (Hint: $J^*P_VJ=\sum_j\inner\cdot{J^*e_j}J^*e_j$
+  $A\in\Psido{-\infty}(M/B;E)$. If the fibres are zero dimensional,
+  $L^2(Z_b;E_b)$ is finite dimensional and $\pi_k=\Id$ will do, so assume
+  $\dim Z_b>0$. (Hint: $J^*P_VJ=\sum_j\inner\cdot{J^*e_j}J^*e_j$
   for an orthonormal basis $\{e_j\}$ of $V$; perturb the sections $J^*e_j$ slightly
   so that their restrictions to every fibre are linearly independent, and project
   onto their span.)

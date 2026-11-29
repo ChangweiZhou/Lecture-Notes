@@ -1,5 +1,6 @@
 \chapter{Traces, determinants and the index}\label{ch:determinants}
 \providecommand{\Gs}[1]{\Gamma^{#1}}
+\providecommand{\Gph}[1]{\Gamma^{#1}_{\mathrm{ph}}}
 \providecommand{\Psiisoph}[1]{\Psi^{#1}_{\mathrm{iso,ph}}}
 \providecommand{\detFr}{\operatorname{det}_{\mathrm{Fr}}}
 \providecommand{\TrRes}{\operatorname{Tr}_{\mathrm{R}}}
@@ -101,8 +102,9 @@ We use the following results from \cref{ch:isotropic}.
   the symbol topologies, and $\Psiisoph{z}\times\Psiisoph{z'}$ to
   $\Psiisoph{z+z'}$; the left symbol of a composite is given by
   $\sigma_L(AB)\sim\sum_\alpha\frac1{\alpha!}\pa_\xi^\alpha a\,D_x^\alpha b$.
-  Adjoints and transposes of elements of $\Psiiso{m}$ (resp.\ $\Psiisoph{z}$)
-  lie in the same space. In particular $\Psiiso{-\infty}$ is a two-sided ideal.
+  Adjoints and transposes of elements of $\Psiiso{m}$ lie in $\Psiiso{m}$;
+  transposes of elements of $\Psiisoph{z}$ lie in $\Psiisoph{z}$, and adjoints in
+  $\Psiisoph{\bar z}$. In particular $\Psiiso{-\infty}$ is a two-sided ideal.
   The principal symbol is multiplicative.
 \item\label{determinants:I:bounded} \emph{Boundedness.} Every element of
   $\Psiiso{m}$ is continuous on $\cS(\R^n)$ and on $\cSp(\R^n)$; elements
@@ -146,7 +148,7 @@ We use the following results from \cref{ch:isotropic}.
   $C_je^{-\abs{x}^2/2}=2ix_je^{-\abs{x}^2/2}$) are real-valued and form an orthonormal
   basis of $L^2(\R^n)$; $Hu_\alpha=(n+2\abs{\alpha})u_\alpha$; and each Schwartz
   seminorm of $u_\alpha$ is bounded by a polynomial in $\abs{\alpha}$. See
-  also \cref{determinants:ex:oscillator}.
+  also \cref{isotropic:prop:HO-spectrum,isotropic:prop:HO-eigenspaces}.
 \end{enumerate}
 
 \begin{definition}\label{determinants:def:families}
@@ -313,7 +315,7 @@ $m<-2n$, then $\int\abs{a(x,\xi)}\,d\xi\le C\ang{x}^{m+n}$, so the kernel
 $K(x,x')=\int e^{i(x-x')\cdot\xi}a(x,\xi)\,\dbar\xi$ of $\Op(a)$ is continuous,
 $\abs{K(x,x)}\le C\ang{x}^{m+n}$ is integrable, and we define
 \begin{equation}\label{determinants:eq:trace-symbol}
-  \Tr(\Op(a))=\int K(x,x)\,dx=(2\pi)^{-n}\int_{\R^{2n}}\tr a(x,\xi)\,dx\,d\xi,
+  \Tr(\Op(a))=\int\tr K(x,x)\,dx=(2\pi)^{-n}\int_{\R^{2n}}\tr a(x,\xi)\,dx\,d\xi,
   \qquad a\in\Gs{m}(\R^{2n}),\ m<-2n.
 \end{equation}
 This is continuous on $\Psiiso{m}$ for the symbol topology and agrees with
@@ -1126,7 +1128,7 @@ is essentially the logarithm of an elliptic operator of order one, is the
 If $\sigma_L(A(z))=\ang{Z}^z\tilde a(z;Z)$ with $\tilde a$ holomorphic in $z$
 with values in $\CI(\RC{\R^{2n}})$, then $A(0)=\Id$ means $\tilde a(0)=1$, so
 \begin{equation*}
-  \dot A=\Op\bigl(\log\ang{Z}+c\bigr),\qquad c=\pa_z\tilde a(0)\in\Symph{0}(\R^{2n})\text{ with scalar leading term.}
+  \dot A=\Op\bigl(\log\ang{Z}+c\bigr),\qquad c=\pa_z\tilde a(0)\in\Gph{0}(\R^{2n})\text{ with scalar leading term.}
 \end{equation*}
 Thus $\dot A\in\Psiiso{\eps}$ for every $\eps>0$, but $\dot A\notin\Psiisoph{\Z}$
 because of the logarithm. For the standard family $H(z)$ of
@@ -1570,74 +1572,9 @@ perturbation only if $\mathcal D_Y$ is trivial. The converse is false.
 
 \section{Exercises}\label{determinants:sec:exercises}
 
-These exercises cover both this chapter and \cref{ch:isotropic}.
-
-\begin{exercise}[Isotropic Sobolev spaces]\label{determinants:ex:sobolev}
-  For $k\in\N_0$ define
-  \begin{gather*}
-    \Hs{k}_{\mathrm{iso}}(\R^n)=\{u\in L^2(\R^n);\ x^\alpha D_x^\beta u\in L^2(\R^n)\ \forall\,\abs{\alpha}+\abs{\beta}\le k\},\\
-    \Hs{-k}_{\mathrm{iso}}(\R^n)=\Bigl\{u\in\cSp(\R^n);\ u=\sum_{\abs{\alpha}+\abs{\beta}\le k}x^\alpha D_x^\beta u_{\alpha\beta},\ u_{\alpha\beta}\in L^2(\R^n)\Bigr\}.
-  \end{gather*}
-  Show that if $A\in\Psiisoph{p}(\R^n)$, $p\in\Z$, then
-  $A:\Hs{k}_{\mathrm{iso}}\to\Hs{k-p}_{\mathrm{iso}}$ for all $k\in\Z$. Deduce,
-  using elliptic isotropic operators, that the definition
-  \begin{equation*}
-    \Hs{s}_{\mathrm{iso}}(\R^n)=\{u\in\cSp(\R^n);\ Au\in L^2(\R^n)\ \forall\,A\in\Psiisoph{s}(\R^n)\},\quad s\in\R,
-  \end{equation*}
-  is consistent with the previous one, and that
-  \begin{gather*}
-    A\in\Psiisoph{M}(\R^n)\implies A:\Hs{s}_{\mathrm{iso}}\to\Hs{s-M}_{\mathrm{iso}},\qquad
-    \bigcap_s\Hs{s}_{\mathrm{iso}}=\cS(\R^n),\quad\bigcup_s\Hs{s}_{\mathrm{iso}}=\cSp(\R^n),\\
-    A\in\Psiisoph{m}(\R^n)\text{ elliptic},\ u\in\cSp(\R^n),\ Au\in\Hs{s}_{\mathrm{iso}}\implies u\in\Hs{s+m}_{\mathrm{iso}}.
-  \end{gather*}
-\end{exercise}
-
-\begin{exercise}\label{determinants:ex:compact-inclusion}
-  Show that if $\eps>0$ then
-  $\Hs{\eps}_{\mathrm{iso}}(\R^n)\subset\ang{x}^{-\eps}L^2(\R^n)\cap\Hs{\eps}(\R^n)$,
-  and deduce that the inclusion $\Hs{\eps}_{\mathrm{iso}}(\R^n)\hookrightarrow L^2(\R^n)$
-  is compact.
-\end{exercise}
-
-\begin{exercise}\label{determinants:ex:compact}
-  Using \cref{determinants:ex:compact-inclusion}, or otherwise, show that each
-  element of $\Psiisoph{-\eps}(\R^n)$, $\eps>0$, is compact on $L^2(\R^n)$.
-\end{exercise}
-
-\begin{exercise}\label{determinants:ex:finite-rank-inverse}
-  Without using the Fredholm theory of \ref{determinants:I:residual}, show that
-  if $E\in\Psiiso{-\infty}(\R^n)$ there is $F\in\Psiiso{-\infty}(\R^n)$ such
-  that $(\Id+E)(\Id+F)=\Id+G$ with $G\in\Psiiso{-\infty}(\R^n)$ of finite rank,
-  i.e.\ $G\cdot\cS(\R^n)$ is finite dimensional. (Hint: write $E=E_1+E_2$ with
-  $E_1$ of finite rank and $\norm{E_2}_{\Lin(L^2)}<1$, and use
-  \cref{determinants:lem:residual-inverse}.)
-\end{exercise}
-
-\begin{exercise}\label{determinants:ex:fredholm}
-  Using \cref{determinants:ex:finite-rank-inverse}, show that an elliptic
-  $A\in\Psiisoph{m}(\R^n)$ has a parametrix $B\in\Psiisoph{-m}(\R^n)$ up to finite
-  rank error, i.e.\ $AB-\Id$ and $BA-\Id$ are finite rank elements of
-  $\Psiiso{-\infty}(\R^n)$. Deduce that $A$ is Fredholm as an operator
-  $\Hs{M}_{\mathrm{iso}}(\R^n)\to\Hs{M-m}_{\mathrm{iso}}(\R^n)$ for every $M$.
-  (An operator between Hilbert spaces is Fredholm if it is bounded, with finite
-  dimensional null space and closed range of finite codimension.)
-\end{exercise}
-
-\begin{exercise}[The harmonic oscillator]\label{determinants:ex:oscillator}
-  Show that $H=\abs{D}^2+\abs{x}^2=\sum_j(D_j^2+x_j^2)$ is an elliptic element of
-  $\Psiisoph{2}(\R^n)$. With the creation and annihilation operators
-  $C_j=D_j+ix_j$ and $A_j=D_j-ix_j=C_j^*$, show that
-  \begin{gather*}
-    H=\sum_{j=1}^nC_jA_j+n=\sum_{j=1}^nA_jC_j-n,\\
-    [A_j,H]=2A_j,\quad[C_j,H]=-2C_j,\quad[C_l,C_j]=0,\quad[A_l,A_j]=0,\quad[A_l,C_j]=2\delta_{lj}\Id .
-  \end{gather*}
-  Knowing that $(H-\lambda)u=0$ with $u\in\cSp(\R^n)$ implies $u\in\cS(\R^n)$
-  (why?), show that
-  \begin{gather*}
-    E_\lambda=\{u\in\cSp(\R^n);\ (H-\lambda)u=0\}\ne\{0\}\iff\lambda\in n+2\N_0,\\
-    E_{n+2k}=\Bigl\{\sum_{\abs{\alpha}=k}c_\alpha C^\alpha e^{-\abs{x}^2/2};\ c_\alpha\in\C\Bigr\},\quad k\in\N_0 .
-  \end{gather*}
-\end{exercise}
+Exercises on the isotropic calculus itself (Sobolev spaces, Fredholm
+properties, the harmonic oscillator and Koszul complex, wavefront sets) are in
+\cref{isotropic:sec:exercises}.
 
 \begin{exercise}[Determinants of matrices]\label{determinants:ex:matrix-det}
   Show that there is a unique function $\det:M(N;\C)\to\C$ which is linear in
@@ -1671,95 +1608,6 @@ These exercises cover both this chapter and \cref{ch:isotropic}.
   $\cSp(\R^n;W)$ given by matrices with entries in $\Psiisoph{m}(\R^n)$, with
   respect to bases of $V$ and $W$, is independent of the choice of bases.
   Extend the results of \cref{ch:isotropic} to these spaces.
-\end{exercise}
-
-\begin{exercise}[Ellipticity is necessary for the Fredholm property]\label{determinants:ex:necessity}
-  Let $A\in\Psiisoph{m}(\R^n;\C^N)$ be Fredholm as an operator
-  $\Hs{s}_{\mathrm{iso}}\to\Hs{s-m}_{\mathrm{iso}}$ for some $s$. Show that $A$
-  is elliptic, as follows.
-  \begin{enumerate}
-  \item Reduce to the case $m=s=0$, using invertible elliptic operators of
-    appropriate orders.
-  \item If the principal symbol of $A$ is not invertible at
-    $\theta\in\Sphere^{2n-1}$, construct a sequence $u_k\in\cS$ with
-    $\norm{u_k}_{L^2}=1$, $u_k\to0$ weakly and $Au_k\to0$ in $L^2$ (consider
-    $u_k=e^{ik^2x\cdot\xi_0}\phi(x/k-kx_0)v$, suitably normalized, with
-    $(x_0,\xi_0)=\theta$ and $v$ in the null space of the principal symbol at
-    $\theta$).
-  \item Show that a Fredholm operator satisfies $\norm{u}\le C\norm{Au}+C\norm{\Pi u}$ with $\Pi$ the
-    projection onto its finite dimensional null space, and derive a
-    contradiction.
-  \end{enumerate}
-\end{exercise}
-
-\begin{exercise}[The Koszul complex]\label{determinants:ex:koszul}
-  Let $\Lambda^k=\Lambda^k\C^n$ with basis $dx^\alpha=dx^{\alpha_1}\wedge\dots\wedge dx^{\alpha_k}$,
-  $\alpha_1<\dots<\alpha_k$, declared orthonormal, and let
-  $\cSp(\R^n;\Lambda^k)$ be the space of $u=\sum_\alpha u_\alpha\,dx^\alpha$,
-  $u_\alpha\in\cSp(\R^n)$. Using the annihilation operators of
-  \cref{determinants:ex:oscillator} define
-  \begin{equation*}
-    D:\cSp(\R^n;\Lambda^k)\to\cSp(\R^n;\Lambda^{k+1}),\qquad Du=\sum_{j=1}^n\sum_\alpha A_ju_\alpha\,dx^j\wedge dx^\alpha .
-  \end{equation*}
-  Show that $D^2=0$, and that the formal adjoint of $D$ with respect to the
-  $L^2$ pairing is $D^*u=\sum_{j,\alpha}C_ju_\alpha\,\iota_j dx^\alpha$, where
-  $\iota_j$ is contraction with $e_j$, the adjoint of $dx^j\wedge$. Show that
-  $D+D^*\in\Psiisoph{1}(\R^n;\Lambda^*)$ is elliptic and that
-  \begin{equation*}
-    (D+D^*)^2=DD^*+D^*D=H-n+2\mathcal N,
-  \end{equation*}
-  where $\mathcal N=k$ on $\Lambda^k$. Deduce that the null space of $D+D^*$
-  on $\cSp(\R^n;\Lambda^*)$ is spanned by $e^{-\abs{x}^2/2}\in\cS(\R^n;\Lambda^0)$,
-  and that
-  \begin{gather*}
-    \{u\in\cSp(\R^n);\ Du=0\}=\C e^{-\abs{x}^2/2},\\
-    \{u\in\cSp(\R^n;\Lambda^k);\ Du=0\}=D\,\cSp(\R^n;\Lambda^{k-1}),\ k\ge1 .
-  \end{gather*}
-  Conclude that $D+D^*$, as an elliptic element of
-  $\Psiisoph{1}(\R^n;\Lambda^{\mathrm{even}},\Lambda^{\mathrm{odd}})$, has index
-  $1$ (and as an operator from odd to even forms, index $-1$).
-\end{exercise}
-
-\begin{exercise}[Isotropic essential support]\label{determinants:ex:ess-supp}
-  For $A\in\Psiisoph{m}(\R^n)$ with left symbol $a$, define the isotropic
-  essential support (operator wavefront set) $\WFiso'(A)\subset\R^{2n}\setminus\{0\}$
-  as the complement of the set of $Z_0\ne0$ having a conic neighbourhood
-  $\Gamma$ in which $a$ is of order $-\infty$:
-  $\abs{D^\alpha a(Z)}\le C_{\alpha,k}\ang{Z}^{-k}$ for $Z\in\Gamma$ and all
-  $\alpha,k$. Show that $\WFiso'(A)$ is closed and conic, that it is unchanged if
-  the left symbol is replaced by the right or Weyl symbol, and that
-  \begin{gather*}
-    \WFiso'(A+B)\subset\WFiso'(A)\cup\WFiso'(B),\qquad\WFiso'(AB)\subset\WFiso'(A)\cap\WFiso'(B),\\
-    \WFiso'(A)=\emptyset\iff A\in\Psiiso{-\infty}(\R^n).
-  \end{gather*}
-\end{exercise}
-
-\begin{exercise}[Isotropic partition of unity]\label{determinants:ex:partition}
-  Let $U_i$ be a finite open cover of $\Sphere^{2n-1}$ and
-  $\tilde U_i=\{Z\in\R^{2n}\setminus\{0\};\ Z/\abs{Z}\in U_i\}$ the
-  corresponding conic cover of $\R^{2n}\setminus\{0\}$. Show that there are
-  $A_i\in\Psiisoph{0}(\R^n)$ with $\WFiso'(A_i)\subset\tilde U_i$ and
-  $\Id-\sum_iA_i\in\Psiiso{-\infty}(\R^n)$.
-\end{exercise}
-
-\begin{exercise}\label{determinants:ex:perturbation-sobolev}
-  Suppose $A\in\Psiisoph{m}(\R^n)$ is elliptic and has index zero. Show that the
-  operator $A+F$ of \cref{determinants:prop:invertible-perturbation} is an
-  isomorphism of $\cS(\R^n)$, of $\cSp(\R^n)$, and from
-  $\Hs{s}_{\mathrm{iso}}(\R^n)$ to $\Hs{s-m}_{\mathrm{iso}}(\R^n)$ for every
-  $s$.
-\end{exercise}
-
-\begin{exercise}[Isotropic wavefront set]\label{determinants:ex:wf}
-  For $A\in\Psiisoph{0}(\R^n)$ let
-  $\Char_{\mathrm{iso}}(A)=\{Z\ne0;\ \sigma_0(A)(Z/\abs{Z})=0\}$, where
-  $\sigma_0(A)$ is the principal symbol. For $u\in\cSp(\R^n)$ define
-  \begin{equation*}
-    \WFiso(u)=\bigcap\bigl\{\Char_{\mathrm{iso}}(A);\ A\in\Psiisoph{0}(\R^n),\ Au\in\cS(\R^n)\bigr\}.
-  \end{equation*}
-  Show that $\WFiso(u)$ is a closed cone, that $\WFiso(u)=\emptyset$ if and only
-  if $u\in\cS(\R^n)$, and that $\WFiso(Bu)\subset\WFiso(u)\cap\WFiso'(B)$ for
-  $B\in\Psiisoph{m}(\R^n)$. (Use \cref{determinants:ex:ess-supp,determinants:ex:partition}.)
 \end{exercise}
 
 \begin{exercise}[Traces and determinants of lower regularity]\label{determinants:ex:extend}

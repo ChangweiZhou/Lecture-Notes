@@ -6,7 +6,7 @@
 \section{Solutions for \cref{ch:manifolds}: Pseudodifferential operators on manifolds}\label{solutions:manifolds}
 
 \subsection*{\Cref{manifolds:ex:compatible}}
-\emph{Two corrections.} (a) In an earlier version of \cref{manifolds:def:structure} two
+\emph{Two remarks on the definition.} (a) Suppose two
 $\CI$ structures were called compatible if the literal union $\mathcal F_1\cup\mathcal F_2$ is
 a $\CI$ structure. Since a $\CI$ structure is a linear subspace, and the union of two
 subspaces is a subspace only when one contains the other, this relation is not
@@ -16,7 +16,7 @@ $\CI$ structure with the global coordinate $x$ as a coordinate system. The union
 $\mathcal F_1\cup\mathcal F_2=\mathcal F_1$ and $\mathcal F_2\cup\mathcal F_3=\mathcal F_3$ are
 $\CI$ structures (with all the coordinate systems in question), but
 $\mathcal F_1\cup\mathcal F_3$ is not a subspace, since it omits $1+x^2$. The definition
-therefore now uses the sum $\mathcal F_1+\mathcal F_2$.
+therefore uses the sum $\mathcal F_1+\mathcal F_2$.
 
 (b) Even with sums, the bare requirement that $\mathcal F_1+\mathcal F_2$ be a $\CI$ structure
 does not give a transitive relation. On $X=\R$ let, for odd
@@ -91,7 +91,7 @@ $\mathcal C$. In particular every $\CI$ structure $\mathcal F$ is contained in a
 maximal structure compatible with it, namely the sum of the members of its class.
 
 \subsection*{\Cref{manifolds:ex:maximal}}
-We use the definition of compatibility as amended in \cref{manifolds:def:structure}
+We use the definition of compatibility in \cref{manifolds:def:structure}
 (see the previous solution). Let $\kappa_a:O_a\to\kappa_a(O_a)$ be coordinate systems for
 $\mathcal F$ with $\bigcup_aO_a=X$, and let
 \begin{equation*}
@@ -125,13 +125,13 @@ $u=g_a\circ\kappa_a$ and $v=h_a\circ\kappa_a$ on $O_a$, then $u+v=(g_a+h_a)\circ
 $uv=(g_ah_a)\circ\kappa_a$ there, and the constants are $c=c\circ\kappa_a$.
 
 \subsection*{\Cref{manifolds:ex:partition}}
-\emph{A correction.} As originally stated, with $i\in\N$, the exercise is false for manifolds
+\emph{The index set.} With $i\in\N$ the statement is false for manifolds
 which are not second countable. Let $X=\R\times D$ with $D$ an uncountable discrete set,
 which is a paracompact Hausdorff manifold of dimension one, and take the cover consisting
 of $X$ alone. A compact subset of $X$ meets only finitely many of the components
 $\R\times\{d\}$. Countably many compact sets $K_{X,i}$ therefore miss some component, on
-which $\sum_i\rho_{X,i}=0$. The statement now allows an arbitrary index set $I$, and
-$I=\N$ when $X$ is second countable; we prove this version.
+which $\sum_i\rho_{X,i}=0$. This is why the statement allows an arbitrary index set $I$, with
+$I=\N$ when $X$ is second countable.
 
 \emph{Idea:} use paracompactness twice to get a locally finite cover by relatively compact
 sets with a shrinking, then add finitely many bump functions on each piece.
@@ -355,15 +355,15 @@ not smoothing, and by the first part it does not even extend sequentially contin
 $\CmI(X)$.
 
 \subsection*{\Cref{manifolds:ex:oscillatory}}
-\emph{A correction.} Without an assumption on $\supp u$ the expansion fails when $m<1$. Let
+\emph{The hypothesis on $\supp u$.} Without it the expansion fails when $m<1$. Let
 $X=\R/2\pi\Z$, $\bar x=0$, and let $\rho\in\CIc((\frac\pi2,\frac{3\pi}2))$ with $\int\rho=1$. Let
 $A=\Id+R$ with $Ru(x)=\int\rho(y)u(y)\,dy$, a smoothing operator, so $A\in\Psido0_{\mathrm{ph}}$
 with $\sigma_0(A)=1$. Take $u=1$ and $f=\chi\sin$ with $\chi\in\CI(X)$ equal to $1$ near $0$
 and to $0$ near $\supp\rho$, so $f(0)=0$ and $f'(0)=1$. Then
 $e^{-itf}A(e^{itf})(0)=1+\int\rho=2$ for all $t$, not $1+O(t^{-1})$. The trouble is the
 oscillatory integral of a smoothing kernel against $e^{itf}u$ near critical points of $f$,
-which in general is only $O(1)$. The statement now assumes $df\ne0$ on $\supp u$. For
-$m\ge1$ the original statement is also true, as we note at the end.
+which in general is only $O(1)$; this is why $df\ne0$ on $\supp u$ is assumed. For
+$m\ge1$ the expansion holds for every $u\in\CI(X;E)$, as we note at the end.
 
 \emph{Idea:} split $u$ into a piece near $\bar x$ and a piece away from it. The second
 contributes $O(t^{-\infty})$ by pseudolocality and non-stationary phase. The first is

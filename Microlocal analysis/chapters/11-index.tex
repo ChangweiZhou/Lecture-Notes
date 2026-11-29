@@ -483,9 +483,12 @@ over $Y$. Let $X$ be a compact manifold, possibly with boundary or corners. A
 $f-\Id\in\CI(X;\Psido{-\infty}(Y;E))=\CI(X\times Y^2;\Hom(E)\otimes\Omega_R)$
 and $f(x)$ is invertible for each $x$. Then $x\mapsto f(x)^{-1}-\Id$ is again
 smooth. If $f=\Id+a$ and $f^{-1}=\Id+b$, the identity $b=-a+a^2+aba$ shows
-that $b$ is smooth into $\Psido{-\infty}$ once it is continuous in $L^2$
-norm, and the latter holds because inversion is continuous on bounded
-operators. A smooth homotopy is a smooth map on $[0,1]\times X$. As in
+that $b$ is smooth into $\Psido{-\infty}$ once it is smooth into the bounded
+operators $\Lin(L^2)$, since $(a_1,c,a_2)\mapsto a_1ca_2$ is continuous and
+trilinear from $\Psido{-\infty}\times\Lin(L^2)\times\Psido{-\infty}$ to
+$\Psido{-\infty}$. The latter holds because $x\mapsto f(x)$ is smooth into
+$\Lin(L^2)$ and inversion is smooth (indeed analytic) on the invertible
+bounded operators. A smooth homotopy is a smooth map on $[0,1]\times X$. As in
 \cref{ch:manifolds} we set
 \begin{equation}\label{index:eq:K1}
   K^{-1}(X)=[X;\Ginf(Y;E)],
@@ -709,15 +712,21 @@ $X\times\{1\}$. Such maps are naturally Schwartz functions on $X\times\R$.
   becomes $\pi_0(\Gloop)=\Z$, $\pi_1(\Gloop)=0$ and so on. In \cref{ch:bott}
   $\Gloop$ is reinterpreted as the ``symbol group'' for elliptic Toeplitz
   operators on the circle with values in smoothing operators on $Y$. This
-  leads to a \emph{classifying sequence}
+  leads to a \emph{classifying sequence} (\cref{bott:thm:classifying})
   \begin{equation}\label{index:eq:classifying}
-    \Ginf(\Sphere^1\times Y;E)\longrightarrow G\longrightarrow
-    G^{-\infty}_{(1),0}(Y;E),
+    G^{-\infty}_{\mathcal T}(\Sphere^1\times Y;E)\longrightarrow
+    G^0_{\mathcal T}(\Sphere^1,Y;E)\longrightarrow\mathcal Q,
   \end{equation}
-  in which $G$ is a weakly contractible group of invertible Toeplitz
-  perturbations of the identity, and the subscript $0$ denotes the identity
-  component of the loop group, on which the index vanishes. The last three
-  sections of this chapter prepare for this.
+  in which $G^0_{\mathcal T}$ is a weakly contractible group of invertible
+  Toeplitz perturbations of the identity, $G^{-\infty}_{\mathcal T}$ is its
+  subgroup of smoothing perturbations, and $\mathcal Q$ is the group of full
+  symbols. The leading term of an element of $\mathcal Q$ is a pointed loop in
+  $\Ginf(Y;E)$ of winding number zero, and the higher terms range over a vector
+  space. So $\mathcal Q$ is not itself a loop group, but for connected compact
+  $X$ it has the same homotopy classes of maps as the winding-number-zero loops,
+  the analogue of the component $G^{-\infty}_{(1),0}(Y;E)$ of $\Gloop$ on which
+  the index vanishes: $[X;\mathcal Q]\cong\tilde K^0(X)$. The
+  last three sections of this chapter prepare for this.
 \end{remark}
 
 \section{Chern forms and the Fredholm determinant}\label{index:sec:chern}

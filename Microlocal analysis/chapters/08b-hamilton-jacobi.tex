@@ -644,11 +644,13 @@ to a transversal hypersurface.  We first solve the transport equations.
   $p(\bar z)=0$, $\bar x=\pi(\bar z)$, let $H=\{t=0\}$ be a hypersurface through
   $\bar x$ with $H_p(\pi^*t)(\bar z)\neq0$, let $G\subset H$ be a hypersurface of
   $H$ with $\bar z_H\in N^*_{\bar x}G\setminus0$, and let $\tilde G$ be the
-  characteristic hypersurface of \cref{hj:cor:characteristic}.  Then there are a
-  neighbourhood $O$ of $\bar x$ and an open conic neighbourhood $\gamma$ of
+  characteristic hypersurface of \cref{hj:cor:characteristic}.  Then there are
+  neighbourhoods $O\Subset O_1$ of $\bar x$, with $\tilde G$ defined in $O_1$, and an
+  open conic neighbourhood $\gamma$ of
   $\bar z_H$ in $T^*H\setminus0$ such that for every
   $u_0\in\Ic{m+\frac14}(H,G;\Omegah)$ with $\WF(u_0)\subset\gamma$ there exists
-  $u\in\Ic{m}(X,\tilde G;\Omegah)$ with
+  $u\in\Ic{m}(O_1,\tilde G\cap O_1;\Omegah)$ with compact support in $O_1$,
+  regarded as a distribution on $X$ by extension by zero, with
   \begin{equation*}
     u|_{H\cap O}=u_0|_{H\cap O},\qquad Pu\in\CI(O;\Omegah),
   \end{equation*}
@@ -672,10 +674,14 @@ to a transversal hypersurface.  We first solve the transport equations.
     Pv_N\in\Ic{m+m'-N-2}\ \text{ in }O_1,\qquad u_0-v_N|_H\in
     \Ic{m+\frac14-N-1}(H,G;\Omegah)\ \text{ in } H\cap O_1.
   \end{equation}
-  In this induction $P$ acts on local distributions modulo smooth terms,
-  by multiplying by a cutoff equal to one near the point of interest.
-  Pseudolocality makes the result independent of that choice modulo smooth
-  terms. For $N=-1$ take $v_{-1}=0$. Given $v_{N-1}$, let
+  Here $Pv$, for $v\in\CmI(O_1;\Omegah)$, denotes the class in
+  $\CmI(O_1;\Omegah)/\CI(O_1;\Omegah)$ defined by patching: near each
+  $x\in O_1$ it is represented by $P(\chi_xv)$, where $\chi_x\in\CIc(O_1)$
+  equals one near $x$. Since $P$ is properly supported, $P(\chi_xv)$ is
+  defined. By pseudolocality $P((\chi_x-\chi'_x)v)$ is smooth near $x$, so the
+  local classes do not depend on the cutoffs. They therefore agree on overlaps
+  and, by a partition of unity, define a global class. Statements such as
+  $Pv\in\Ic{k}$ in $O_1$ refer to this class. For $N=-1$ take $v_{-1}=0$. Given $v_{N-1}$, let
   $g=-Pv_{N-1}\in\Ic{m+m'-N-1}$ in $O_1$ and let
   $e=u_0-v_{N-1}|_H\in\Ic{m+\frac14-N}$ on $H\cap O_1$. Then
   $\WF(g)\subset C$ there, and the initial wavefront set of $e$ lies in
@@ -702,7 +708,9 @@ to a transversal hypersurface.  We first solve the transport equations.
   Multiply $\tilde u$ by a cutoff supported in $O_1$ and equal to one near
   $\bar O$, and extend by zero to $X$. On $H\cap O$ extend the smooth error
   constantly in $t$ in the coordinate trivialization of half-densities and
-  use another cutoff to obtain $w\in\CI(X;\Omegah)$. Set $u=\tilde u+w$.  Then
+  use another cutoff, supported in $O_1$, to obtain $w\in\CIc(O_1;\Omegah)$. Set
+  $u=\tilde u+w$; it lies in $\Ic{m}(O_1,\tilde G\cap O_1;\Omegah)$ and has compact
+  support in $O_1$.  Then
   $u|_{H\cap O}=u_0$, $Pu=P\tilde u+Pw\in\CI(O)$, and $\WF(u)\cap T^*O\subset\Gamma$.
   In the classical case all symbols above are classical.
 \end{proof}
