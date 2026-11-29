@@ -2103,9 +2103,13 @@ difference of the classes of the bundles $\Ran p$ and $\Ran p_\infty$.
   class \eqref{bott:eq:proj-class} is that of $(E_+,\C^N,a)$.
 \end{proof}
 
-Conversely, two projection data define the same class if and only if they are related
-by the moves in (i) (\cite{Atiyah-K}, Ch.~II); we use this only to regard the even
-quantization map below as defined on $\Kc^0$.
+Conversely, for $M$ as in (ii), two projection data define the same class if and only if,
+after stabilization, they are related by the moves in (i). This is the standard picture of
+$K_0$ of the non-unital algebra $\mathcal C_0(M)$, in which a class is written $[p]-[s(p)]$
+for a projection $p$ over the unitization with scalar part $s(p)$ (see the Notes), combined
+with the identification of $K_0(\mathcal C_0(M))$ with $\Kc^0(M)$ and the approximation of
+continuous projections and homotopies by smooth ones. We do not prove it, and use it only to
+regard the even quantization map below as defined on $\Kc^0$.
 
 In the quantized setting the projections differ from a constant one by a smoothing
 operator. For such families the relative class is defined by finite rank
@@ -2190,9 +2194,11 @@ the index of $p_\infty\colon\Ran Q\to\Ran p_\infty$ when $Q$ is self-adjoint.
     \Indsl{even}([p]-[p_\infty])=\delta(Q_\eps)\in\Kc^0(X)
   \end{equation*}
   is independent of $\eps\in(0,\eps_0]$ and invariant under the moves of
-  \cref{bott:lem:proj-model}(i). It is additive under direct sums and natural. Via
-  \cref{bott:lem:proj-model} it defines a homomorphism
-  $\Indsl{even}\colon\Kc^0(\R^{2n}\times X)\to\Kc^0(X)$.
+  \cref{bott:lem:proj-model}(i). It is additive under direct sums and natural. For general
+  $X$ it is thus a function of projection data modulo these moves. If $X$ is
+  compact, then via \cref{bott:lem:proj-model}(ii) (with $M=\R^{2n}\times X$) and the
+  remark following it, it defines a homomorphism
+  $\Indsl{even}\colon\Kc^0(\R^{2n}\times X)\to\Kc^0(X)=K^0(X)$.
 \end{proposition}
 \begin{proof}
   With $r=p-p_\infty$, $p^2=p$ means $p_\infty r+rp_\infty+r^2=r$, so
@@ -2381,7 +2387,10 @@ symbol $z$ of the operator $\ann$ of index one.
   $\R^{2n}$ being paired as $(x_j,\xi_j)$, and quantizing in stages,
   $\R^{2n}=\R^{2n'}\times\R^{2n''}$, gives the same maps. \emph{We do not prove this}, and
   nothing in this book depends on it as proved; we only indicate the intended argument and
-  where it is incomplete. The extension to non-compact $X$ uses the index isomorphism with compact supports
+  where it is incomplete. For non-compact $X$ the even map must first be shown to be
+  defined on all of $\Kc^0(\R^{2n}\times X)$, since \cref{bott:lem:proj-model}(ii) only
+  represents classes by projection data over compact bases; one would localize the
+  compact support of a triple in $X$. The extension to non-compact $X$ then uses the index isomorphism with compact supports
   (\cref{bott:ex:noncompact}) and the same computation, which is local in $X$. Given the
   even statement for all $X$, \cref{bott:lem:sl-clutching}(iii) and the clutching
   isomorphism $\Kc^{-1}(M)\cong\Kc^0(\R\times M)$ (\cref{bott:lem:clutching}, extended to
@@ -2704,7 +2713,12 @@ explicitly by means of the rotation invariance of the harmonic oscillator
 quantization in stages; \cref{bott:rem:sl-iso-general}) and the identification of the Thom
 isomorphism for non-trivial bundles with fibrewise quantization
 (\cref{bott:rem:thom-quantization}) are only sketched and are not used later; the topological
-Thom isomorphism itself is imported from \cite{Atiyah-K}, Corollary~2.7.12. The source's sections on Chern
+Thom isomorphism itself is imported from \cite{Atiyah-K}, Corollary~2.7.12. The fact that
+projection data with the same class in $\Kc^0$ are related by homotopy, stabilization and
+constant unitary conjugation (used after \cref{bott:lem:proj-model}) is the standard picture
+of $K_0$ for non-unital $C^*$-algebras; see M.~R{\o}rdam, F.~Larsen and N.~J. Laustsen,
+\emph{An introduction to K-theory for $C^*$-algebras}, London Math. Soc. Student Texts
+\textbf{49}, Cambridge University Press, Cambridge, 2000, Ch.~4. The source's sections on Chern
 forms, the Chern character and the Todd class are incorporated in \cref{ch:families}; its
 sections on stabilization, delooping and looping sequences, $C^*$-algebras and the norm closure
 of $\Psido{0}$ are empty and have been omitted. The isotropic proof of Bott periodicity via the
