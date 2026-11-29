@@ -93,6 +93,16 @@ with citations, and are not proved here.
 \item \emph{The blockwise scalar Mehler formula} \cite[Chapter~4]{BGV}.
 \item \emph{The Newlander--Nirenberg theorem}, used only to name integrable
  almost complex structures.
+\item \emph{Standard facts from spin and Hermitian geometry}: the local
+ factorization of a spin\(^{c}\) spinor bundle as a locally defined spinor
+ bundle twisted by a square root of the determinant line
+ \cite{LM}; and, for an almost Hermitian manifold, the equivalence of
+ \(\nabla^{TM}J=0\) with the K\"ahler condition (\(d\omega=0\) and \(J\)
+ integrable) \cite{Wells}.
+\item \emph{Spectral convergence of the heat series}: on a closed manifold,
+ \(\operatorname{Tr}e^{-tD^2}=\sum_\lambda e^{-t\lambda}\dim E_\lambda\)
+ converges for \(t>0\), by Weyl's law or the smoothness of the heat kernel
+ \cite{BGV}.
 \end{enumerate}
 The arguments below prove the remaining reductions and indicate where each
 imported result enters.
@@ -735,14 +745,33 @@ Therefore set
  \partial_\xi^\alpha q_{-m-k}\,D_x^\alpha p_{m-\ell}
  \right)p_m^{-1}.
 \]
-This removes the next homogeneous error.  To globalize, choose coordinate
-charts and bundle trivializations, quantize the local asymptotic inverses,
-and insert a partition of unity on both sides of each local operator.  The
-principal parts agree on overlaps because they are determined intrinsically
-by \(p_m^{-1}\); hence the first patched error has order \(-1\).  Repeating
-the same correction in the global symbol sequence removes successively all
-homogeneous errors.  Borel summation then gives a left parametrix
-\(Q_L\) and, by the analogous right recursion, a right parametrix \(Q_R\):
+This removes the next homogeneous error, and Borel summation of the
+\(q_{-m-j}\) gives, in each chart, an operator \(Q_i\) with
+\(Q_iP-I\in\Psi^{-\infty}\) over that chart.  To globalize, choose a finite
+cover by coordinate charts \(U_i\) over which \(E\) and \(F\) are trivial, a
+partition of unity \(\{\varphi_i\}\) subordinate to it, and cut-offs
+\(\psi_i\in C_c^\infty(U_i)\) with \(\psi_i\equiv1\) on
+\(\operatorname{supp}\varphi_i\).  Put
+\[
+ Q_L=\sum_i\varphi_i\,Q_i\,\psi_i .
+\]
+Then
+\[
+ Q_LP-I=\sum_i\varphi_iQ_i\psi_iP-\sum_i\varphi_i
+ =\sum_i\varphi_i\bigl(Q_iP-I\bigr)\psi_i
+ +\sum_i\varphi_iQ_i[\psi_i,P],
+\]
+because \(\varphi_i\psi_i=\varphi_i\).  The first sum is smoothing.  In the
+second, \([\psi_i,P]\) is a differential (or pseudodifferential) operator
+whose coefficients are supported where \(d\psi_i\neq0\), a set disjoint from
+\(\operatorname{supp}\varphi_i\); since pseudodifferential operators are
+pseudolocal, \(\varphi_iQ_i[\psi_i,P]\) is smoothing.  Hence
+\(Q_LP-I\in\Psi^{-\infty}\).  (Using only the principal parts \(q_{-m}\)
+in each chart, the same formula gives an error \(R\) of order \(-1\); the
+asymptotic Neumann series \(\bigl(\sum_kR^k\bigr)Q_L\), Borel-summed, then
+again gives a parametrix modulo \(\Psi^{-\infty}\).)
+The analogous right recursion, globalized in the same way as
+\(\sum_i\psi_iQ_i'\varphi_i\), gives a right parametrix \(Q_R\):
 \[
  Q_LP=I-R_L,\qquad PQ_R=I-R_R,\qquad R_L,R_R\in\Psi^{-\infty}.
 \]
@@ -827,8 +856,16 @@ is Fredholm. Its kernel consists of smooth sections, and
 \begin{proof}
 The parametrix identities make \(P\) invertible modulo compact operators,
 so Atkinson's theorem gives Fredholmness. Elliptic regularity makes the
-kernel smooth. The cokernel is the orthogonal complement of the range,
-which is \(\ker P^*\).
+kernel smooth. For the cokernel, the range of \(P\) is closed, being of
+finite codimension. The \(L^2\) pairing identifies the dual of
+\(H^{s-m}(M;F)\) with \(H^{m-s}(M;F)\), and under this identification the
+annihilator of the range is
+\(\{v\in H^{m-s}(M;F):P^*v=0\}\). By elliptic regularity for \(P^*\), this
+is the finite-dimensional space \(\ker P^*\subset C^\infty(M;F)\), the same
+for every \(s\). Hence \(\operatorname{coker}P\cong\ker P^*\) and
+\(H^{s-m}(M;F)=\operatorname{Ran}P\oplus\ker P^*\), where the sum is direct
+and the second summand is the \(L^2\)-orthogonal complement of the range
+(not, for \(s\neq m\), the \(H^{s-m}\)-orthogonal one).
 \end{proof}
 
 \begin{theorem}[H\"ormander--Fedosov trace formula]
@@ -2330,13 +2367,23 @@ Clifford supertrace, its degree-\(n\) diagonal value is
 
 \begin{proof}[Normalization calculation]
 Formally put the skew-symmetric curvature matrix into oriented
-\(2\times2\) blocks.  If \(r\) denotes the formal curvature root of one
-block, its oscillator heat kernel at the origin contributes
+\(2\times2\) blocks
+\(\left(\begin{smallmatrix}0&\theta\\-\theta&0\end{smallmatrix}\right)\),
+where \(\theta\) is a formal \(2\)-form (an element of the commutative even
+algebra \(\Lambda^{\mathrm{ev}}T_p^*M\)).  The block has eigenvalues
+\(\pm i\theta\), and \(\det^{1/2}\) of an even function of the block is that
+function evaluated at one eigenvalue.  Write \(r=i\theta\) for this
+eigenvalue (the formal curvature root), not for the off-diagonal entry
+\(\theta\).  With this convention, the oscillator heat kernel of the block at
+the origin contributes
 \[
  (4\pi t)^{-1}\frac{tr/2}{\sinh(tr/2)}.
 \]
 Multiplying the \(m\) block formulas gives the determinant and the factor
-\((4\pi t)^{-m}\) in \eqref{eq:model-mehler}.  Because
+\((4\pi t)^{-m}\) in \eqref{eq:model-mehler}.  (In terms of the
+off-diagonal entry \(\theta\), the same factor reads
+\((t\theta/2)/\sin(t\theta/2)\): the hyperbolic sine in the eigenvalue is
+the circular sine in the entry.)  Because
 \(F^{E/S}_p\) commutes with the Clifford action, it commutes with every
 oscillator block and contributes \(e^{-tF^{E/S}_p}\).  This blockwise
 Mehler identity, including its Fourier normalization, is the analytic
@@ -2422,14 +2469,12 @@ the only surviving coefficient is the heat kernel of the curvature model.
 Lemma~\ref{lem:model} and the Clifford top-degree supertrace identify it with the
 displayed Chern--Weil form.
 
-For the remainder, choose enough terms in the heat parametrix that its
-error is \(O(t^N)\) in every required \(C^k\)-seminorm. Under
-\(x=\sqrt t\,X\), a term of Getzler order \(n-j\) gains \(t^{j/2}\).
-Terms killed by supertrace vanish identically, and every surviving term
-other than the model therefore tends to zero. The Volterra correction has
-the same estimate by the ordered-simplex bound from the heat-kernel
-construction. This proves smooth convergence of the local density, not
-merely convergence after integration.
+The convergence of the remainder is part of the imported rescaled
+heat-kernel theorem: its uniform Gaussian bounds, applied with every
+\(C^k\)-seminorm, give smooth convergence of the local density, not merely
+convergence after integration. The remark on Getzler orders above explains
+only which terms survive the supertrace; it does not re-derive the
+rescaled bounds from the ordinary heat parametrix.
 \end{proof}
 
 \begin{question}
@@ -3265,19 +3310,27 @@ complex is therefore the Koszul complex
  \xrightarrow{\;\xi^{0,1}\wedge\;}
  \Lambda^{0,\bullet+1}T_x^*M\otimes E_x.
 \]
-Contraction by the dual of \(\xi^{0,1}\), divided by
-\(|\xi^{0,1}|^2\), is a contracting homotopy. Hence the symbol complex is
+Contraction by \((\xi^\sharp)^{0,1}\), the \((0,1)\)-part of the metric
+dual of \(\xi\), divided by \(|\xi^{0,1}|^2\), is a contracting homotopy.
+(Note the order: the \(\mathbb C\)-linear dual \((\xi^{0,1})^\sharp\) of
+\(\xi^{0,1}\) lies in \(T^{1,0}M\), and contraction by it annihilates
+\(\Lambda^{0,\bullet}\).) Hence the symbol complex is
 exact.
 
 Indeed, if
 \[
- h_\xi=\frac{\iota_{(\xi^{0,1})^\sharp}}{|\xi^{0,1}|^2},
+ h_\xi=\frac{\iota_{(\xi^\sharp)^{0,1}}}{|\xi^{0,1}|^2},
 \]
 then exterior multiplication and contraction satisfy
 \[
  h_\xi(\xi^{0,1}\wedge)
- +(\xi^{0,1}\wedge)h_\xi=I.
+ +(\xi^{0,1}\wedge)h_\xi
+ =\frac{\xi^{0,1}\bigl((\xi^\sharp)^{0,1}\bigr)}{|\xi^{0,1}|^2}
+ =\frac{|\xi|^2/2}{|\xi|^2/2}=I,
 \]
+where \(\xi^{0,1}((\xi^\sharp)^{0,1})=\xi((\xi^\sharp)^{0,1})
+=g(\xi^\sharp,(\xi^\sharp)^{0,1})=|(\xi^\sharp)^{0,1}|^2=|\xi|^2/2\), in
+agreement with \(c(\xi)^2=-|\xi|^2\) above.
 For a nonzero real covector \(\xi\), its \((0,1)\)-part cannot vanish:
 complex conjugation would also make its \((1,0)\)-part vanish. Thus the
 homotopy is defined at every point of \(T^*M\setminus0\).
@@ -3450,8 +3503,25 @@ disk about \(p\), choose a nonvanishing holomorphic frame \(e_p\) and write
  f_p=z^{m_p}g_p,
  \qquad g_p(0)\ne0.
 \]
-The first Chern number is the sum of the winding numbers of these clutching
-functions.  With the complex boundary orientation,
+Choose a Hermitian metric \(h\) on \(L\) and use the Chern connection, so
+that \(c_1(L)=\frac{i}{2\pi}F\).  On the complement \(X_\varepsilon\) of
+the disks of radius \(\varepsilon\), \(s\) is a holomorphic frame, the
+connection form is \(\partial\log|s|_h^2\), and
+\(F=\bar\partial\partial\log|s|_h^2=d\,\partial\log|s|_h^2\).  Since
+\(\frac{i}{2\pi}=-\frac1{2\pi i}\) and \(\partial X_\varepsilon\) is the union
+of the circles \(|z|=\varepsilon\) with the \emph{negative} orientation,
+Stokes' theorem gives
+\[
+ \int_{X_\varepsilon}c_1(L)
+ =\sum_p\frac{1}{2\pi i}\int_{|z|=\varepsilon}\partial\log|s|_h^2.
+\]
+On the disk about \(p\),
+\(\log|s|_h^2=\log f_p+\log\bar f_p+\log|e_p|_h^2\), and
+\(\partial\log\bar f_p=0\), so
+\(\partial\log|s|_h^2=d\log f_p+\partial\log|e_p|_h^2\).  The last term is
+smooth on the disk, so its integral over the circle tends to zero, as does
+the integral of the smooth form \(c_1(L)\) over the disks.  Letting
+\(\varepsilon\to0\),
 \[
  \int_Xc_1(L)
  =\sum_p\frac{1}{2\pi i}
@@ -3530,6 +3600,24 @@ with the chosen complex orientation. Its formal-adjoint identity is
  \bar\partial_{K_X\otimes L^{-1}}(\bar *_{L}\alpha)
  =-\bar *_{L}(\bar\partial_L^*\alpha).
 \]
+Here \(\bar *_L\) on sections \(v\in\Gamma(L)\) is defined in the same way,
+\(u\wedge\bar *_Lv=\langle u,v\rangle\,d\operatorname{vol}\), so that
+\(\bar *_Lv\in\Omega^{1,1}(L^*)\). To prove the identity, let
+\(u\in\Gamma(L)\). Since \(u\wedge\bar *_L\alpha\) is a scalar
+\((1,0)\)-form, \(d(u\wedge\bar *_L\alpha)=\bar\partial(u\wedge\bar
+*_L\alpha)\), and the Leibniz rule for the Chern connections on \(L\) and
+\(L^*\) gives
+\[
+ \int_X\langle u,\bar\partial_L^*\alpha\rangle\,d\operatorname{vol}
+ =\int_X\bar\partial_Lu\wedge\bar *_L\alpha
+ =\int_Xd(u\wedge\bar *_L\alpha)
+ -\int_Xu\wedge\bar\partial(\bar *_L\alpha)
+ =-\int_Xu\wedge\bar\partial(\bar *_L\alpha),
+\]
+by Stokes' theorem. The left side is
+\(\int_Xu\wedge\bar *_L(\bar\partial_L^*\alpha)\). As \(u\) is arbitrary
+and the pairing \(L\otimes L^*\to\C\) is nondegenerate, the identity
+follows.
 Thus a harmonic \(\alpha\) determines the holomorphic section
 \(s_\alpha=\bar *_{L}\alpha\). Conversely,
 \(\bar *_{L}^{-1}\) sends a holomorphic section to a top-degree

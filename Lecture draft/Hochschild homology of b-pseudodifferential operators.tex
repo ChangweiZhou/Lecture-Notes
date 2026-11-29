@@ -413,7 +413,9 @@ Hilbert--Schmidt property of the inclusions
 Lemma~\ref{lem:cech-descent}. The Rees--Fedosov discussion
 (Section~\ref{sec:rees}) is heuristic.
 
-Dependencies: (i) uses (C3). (ii) and (iii) use (Q0)--(Q2) and (C3).
+Dependencies: (i) uses (C3). (ii) uses (Q0)--(Q2) and (C3). (iii) uses
+(Q0), (Q1), (C3), (i) and (ii), so it inherits (Q2) through (ii)
+(Theorem~\ref{thm:Laurentres}).
 Parts (v) and (vi) use the complete-symbol calculus (Q0), (C3), and
 the fixed coefficient stage argument. Part (iv) also uses (Q1).
 Parts (vii) and (viii) use (ii), the symbol calculations for
@@ -447,12 +449,12 @@ Figure~\ref{fig:inputs} tabulates these dependencies.
    \node[anchor=east,font=\footnotesize] at (0.4,\r) {\t};
  % filled: used directly; open: only through part (ii)
  \foreach \c/\r in {1/-3,
-   2/0,2/-1,2/-2,2/-3, 3/0,3/-1,3/-2,3/-3,
+   2/0,2/-1,2/-2,2/-3, 3/0,3/-1,3/-3,
    4/0,4/-1,4/-3, 5/0,5/-3, 6/0,6/-3,
    7/0,7/-1,7/-3, 8/0,8/-1,8/-3,
    9/0,9/-1,9/-3, 10.55/0,10.55/-3}
    \fill[blue!70!black] (\c,\r) circle (3.2pt);
- \foreach \c in {7,8}
+ \foreach \c in {3,7,8}
    \draw[blue!70!black,thick,fill=white] (\c,-2) circle (3pt);
 \end{tikzpicture}
 \caption[Quoted inputs used by each result]{The quoted inputs used by the
@@ -461,8 +463,8 @@ parts of Theorem~\ref{thm:full} and by the index formula
 of Section~\ref{subsec:status}: (Q0) small b-composition, (Q1) excision, (Q2) crossed products,
 (C3) standard analysis and topology. A filled dot means that the input is
 used; an open dot means that it
-enters only through part (ii), on which parts (vii) and (viii) rely. Part
-(iii) also uses (i) and (ii), and part (ix) also uses (i) and
+enters only through part (ii), on which parts (iii), (vii) and (viii)
+rely. Part (iii) also uses (i) and (ii), and part (ix) also uses (i) and
 Theorem~\ref{thm:WH}. The optional \v Cech route and the Rees--Fedosov
 discussion are not used.}
 \label{fig:inputs}
@@ -617,8 +619,8 @@ piece, and there is a canonical isomorphism
  \HH_k^{\mathrm{cont}}(\cA_{b,L}(X;E))
  \cong H_L^{2n-k}(Y\times S^1_\sigma;\C).}
 \end{equation}
-The answer is independent of \(E\). If \(X\) has one embedded boundary
-hypersurface, then
+The answer is independent of \(E\). If \(X\) is a compact manifold with
+boundary (no corners; \(\partial X\) may be disconnected), then
 \begin{align}\label{eq:expanded}
  \HH_k^{\mathrm{cont}}(\cA_{b,L}(X;E))
  \cong{}& H^{2n-k}(Y)
@@ -1140,16 +1142,18 @@ To see this differential directly, insert the order-one-lower part of
 boundary. The symmetric terms cancel after HKR antisymmetrization, while the
 commutator terms combine to \eqref{eq:poisson-boundary}.
 
-Let \(N=2n\) be the dimension of \(\Tbstar\), put
-\(\mu_b=\omega_b^n/n!\), and let
+The manifold \(\Tbstar\) has dimension \(2n\). Put
+\(\mu_\omega=\omega_b^n/n!\) for its symplectic volume form (not to be
+confused with the b-density \(\mu_b\) on \(X\) used from
+Section~\ref{sec:bconv} on), and let
 \(\pi_b^\sharp\alpha\) be defined on covectors by
 \(\beta(\pi_b^\sharp\alpha)=\pi_b(\beta,\alpha)\), and extend by exterior
 powers. For multivectors we use \(\iota_{U\wedge V}=\iota_V\iota_U\). Symplectic duality is the map
 \[
  *_b:\Omega_L^j(\Tbstar\setminus0)
  \longrightarrow
- \Omega_L^{N-j}(\Tbstar\setminus0),
- \qquad *_b\alpha=\iota_{\pi_b^\sharp\alpha}\mu_b,
+ \Omega_L^{2n-j}(\Tbstar\setminus0),
+ \qquad *_b\alpha=\iota_{\pi_b^\sharp\alpha}\mu_\omega,
 \]
 and \(*_b^2=1\) up to the standard degree sign. Applying the two sides to a
 monomial in the Darboux b-frame
@@ -1167,10 +1171,10 @@ b-frame, and both operators preserve finite Laurent pole order. Therefore a
 degree \(2n-j\), while boundaries are carried to exact forms.
 
 The operator \(*_b\) also shifts fiber weight. Since \(\alpha_b\) and hence
-\(\omega_b\) have weight \(1\), \(\mu_b\) has weight \(n\) and \(\pi_b\) has
+\(\omega_b\) have weight \(1\), \(\mu_\omega\) has weight \(n\) and \(\pi_b\) has
 weight \(-1\). Contracting a \(j\)-form of weight \(w\) with \(\pi_b\) in
 each slot gives a \(j\)-vector of weight \(w-j\), and contracting this
-into \(\mu_b\) gives
+into \(\mu_\omega\) gives
 \begin{equation}\label{eq:weight-shift}
  *_b:\Omega_L^j(\Tbstar\setminus0)_{(w)}
  \xrightarrow{\;\cong\;}
@@ -1247,8 +1251,8 @@ cohomology class.
 
 \section{Laurent cohomology and the boundary face}\label{sec:laurent}
 
-Let \(V\) be a compact manifold with one embedded boundary hypersurface and
-defining function \(x\). The Laurent de Rham complex is
+Let \(V\) be a compact manifold with boundary (no corners; \(\partial V\)
+may be disconnected) with boundary defining function \(x\). The Laurent de Rham complex is
 \[
  \Omega_L^j(V)=\bigcup_{\ell\geq0}x^{-\ell}\Omega^j(V),
  \qquad d:\Omega_L^j(V)\to\Omega_L^{j+1}(V).
@@ -1497,7 +1501,7 @@ Convergence to homology is proved in Section~\ref{subsec:conv}.
   \node[font=\footnotesize,anchor=west,text width=3.6cm] at (.5,1.75)
     {finitely many steps (P) bring a cycle down to order \(k-n\)};
   \node[font=\footnotesize,anchor=west] at (.5,0)
-    {\(\Theta[c]=[c_{k-n}]\in E^2_{k-n,k}\)};
+    {\(\Theta[c]=[c_{k-n}]\in E^2_{k-n,n}\)};
   \node[font=\footnotesize,anchor=west,text width=3.6cm] at (.5,-1.6)
     {below \(k-n\): steps (P) stay in one stage
      \(A_{L,M}\widehat\otimes B^{\widehat\otimes k}\), and their sum
@@ -3351,7 +3355,7 @@ Assume the filtration is complete and that, for some integer \(n\),
 \(E^2_{p,k}=0\) whenever \(p\neq k-n\). Then every class in \(H_k(C,b)\)
 has a representative in \(F_{k-n}C_k\), and
 \[
- \Theta:H_k(C,b)\to E^2_{k-n,k},\qquad[c]\mapsto[c_{k-n}],
+ \Theta:H_k(C,b)\to E^2_{k-n,n},\qquad[c]\mapsto[c_{k-n}],
 \]
 is an isomorphism. All differentials \(d^r\), \(r\geq2\), vanish.
 \end{proposition}
@@ -4117,14 +4121,14 @@ connecting maps are
 \]
 Here the boundary generator is written on the left, as in
 Lemma~\ref{lem:formal}. The orientations of \(Y\) and \(Z_H\) are
-given by \(\iota_{\mathcal E}\mu_b\) on \(r=1\) and the induced
+given by \(\iota_{\mathcal E}\mu_\omega\) on \(r=1\) and the induced
 boundary orientation, respectively.
 \end{proposition}
 
 \begin{proof}
 On the component \(H\) write \(\vartheta=dx/x\) and
 \(v=(d\eta\wedge dy)^d/d!\), where the power is that of the tangential
-symplectic form. Thus \(\mu_b=d\xi\wedge\vartheta\wedge v\).
+symplectic form. Thus \(\mu_\omega=d\xi\wedge\vartheta\wedge v\).
 We have \(\pi_b^\sharp\vartheta=-\partial_\xi\) and
 \(\pi_b^\sharp d\xi=x\partial_x\). Take the \(x\)-weight-zero
 part of the HKR form \(\theta\), as allowed by Lemma~\ref{lem:formal}.
@@ -4168,7 +4172,7 @@ converges absolutely: homogeneity gives
 g(y,\eta,\xi)\,d\xi=O(|\eta|^{-n})\).
 
 At the boundary the contraction in the outward normal direction gives
-\(\iota_{-x\partial_x}\iota_{\mathcal E}\mu_b
+\(\iota_{-x\partial_x}\iota_{\mathcal E}\mu_\omega
 =-\iota_{\mathcal E}(d\xi\wedge v)\).
 The radial projection pulls \(\iota_{\mathcal E}(d\xi\wedge v)\)
 on \(r=1\) back to \(r^{-n}\xi v\) on \(\xi=\pm1\). The
@@ -4677,7 +4681,10 @@ is invertible only on a strip. The following classes contain everything
 we need.
 
 \begin{definition}\label{def:K}
-Fix \(\varepsilon_0>0\) and \(0<\delta\leq\varepsilon_0/4\). Let
+Fix \(\varepsilon_0>0\) and \(0<\delta\leq\min(\varepsilon_0/4,1)\).
+(The bound \(\delta\leq1\) is used in Lemma~\ref{lem:Kclass}(ii), where an
+operator gaining one power of \(x\) must land in \(\mathcal R_\delta\),
+that is, \(a+1\geq\min(a+\delta,2\delta)\).) Let
 \(\chi_H\in C^\infty(X)\) be supported in the collar of \(H\) and equal to
 \(1\) near \(H\).
 \begin{enumerate}
@@ -4839,7 +4846,8 @@ cases used in these notes.
 
 \begin{theorem}[b-trace defect]\label{thm:defectK}
 Let \(A\in\Psi_b^{m'}(X)\) and \(F\in\mathcal K^{-k}_\delta\) with
-\(k>2(n+m'+1)\). Then \(\Tr(x^w[A,F])\) is holomorphic near \(w=0\), and
+\(k>2(n+\max(m',0)+1)\). Then \(\Tr(x^w[A,F])\) is holomorphic near
+\(w=0\), and
 \[
  {}^b\Tr([A,F])=\sum_H\frac{i}{2\pi}\int_{\mathbb R}
  \Tr_H\bigl(\partial_\lambda I_H(A,\lambda)\,I_H(F,\lambda)\bigr)\,d\lambda .
@@ -4855,7 +4863,8 @@ By Lemmas~\ref{lem:Kclass} and~\ref{lem:Ktrace}, for
 \(x^wF\) with a Hilbert--Schmidt inclusion as in the proof of
 Lemma~\ref{lem:Ktrace} shows that its kernel lies in the Hilbert tensor
 product of \(x^{r}H^{k/2}_b\) and \(x'^{r/2}H^{k/2-n/2-1}_b\), where
-\(r=\operatorname{Re}w/2\). Since \(k/2-n/2-1>n/2+m'\), both traces are
+\(r=\operatorname{Re}w/2\). Since \(k/2-n/2-1>n/2+\max(m',0)\), which
+exceeds \(n/2\) and absorbs the order of \(A\) when \(m'>0\), both traces are
 continuous functions of the kernel for this topology. They agree on the
 dense set of finite sums \(\varphi\otimes\psi\) with
 \(\varphi,\psi\in\dot C^\infty\), by the definition of the transpose. As in Theorem~\ref{thm:defect},

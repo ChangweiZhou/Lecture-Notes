@@ -197,7 +197,8 @@ In particular, if \(M\) is connected and \(n\ge2\), then \(\HH_0(\cP)\cong
 \]
 is a trace on \(\cP\). Here \(a_{-n}\) is the term of homogeneity \(-n\) in
 the full symbol of \(A\), \(\omega\) is the symplectic form and \(R\) is the
-radial vector field. Every trace on \(\cP\) is a multiple of \(\res\).
+radial vector field. If \(M\) is connected and \(n\ge2\), every trace on
+\(\cP\) is a multiple of \(\res\).
 \end{theorem}
 
 The theorem is proved in Theorems~\ref{thm:HHP}, \ref{thm:HCP},
@@ -919,7 +920,7 @@ basis \(e_{i_1}\wedge\dots\wedge e_{i_k}\), and
  f\,e_{i_1}\wedge\dots\widehat{e_{i_j}}\dots\wedge e_{i_k},
 \]
 augmented by \(K_0=A^e\to A\), \(f\mapsto f(x,x)\). In the variables
-\(w=x-y\), \(v=y\), \(\pa\) is contraction with \(\sum_iu_i\,\pa/\pa e_i\).
+\(w=x-y\), \(v=y\), \(\pa\) is contraction with \(\sum_iw_i\,\pa/\pa e_i\).
 Let \(h(f\,e_I)=\sum_i\frac{\pa f}{\pa w_i}e_i\wedge e_I\). Then
 \(\pa h+h\pa\) multiplies \(f\,e_I\) by (degree of \(f\) in \(w\)) \(+|I|\),
 the usual Euler identity. So \(K\) is exact except in degree \(0\), where
@@ -1044,8 +1045,8 @@ tensor product \(\hot\). For manifolds,
 \]
 and the face maps become restrictions to diagonals:
 \[
- (d_iu)(z_0,\dots,z_{k-1})=c(z_0,\dots,z_i,z_i,\dots,z_{k-1})\ (i<k),\qquad
- (d_ku)(z_0,\dots,z_{k-1})=c(z_0,\dots,z_{k-1},z_0).
+ (d_ic)(z_0,\dots,z_{k-1})=c(z_0,\dots,z_i,z_i,\dots,z_{k-1})\ (i<k),\qquad
+ (d_kc)(z_0,\dots,z_{k-1})=c(z_0,\dots,z_{k-1},z_0).
 \]
 The HKR map extends by continuity. In local coordinates
 \[
@@ -1481,7 +1482,7 @@ well-defined surjection \(F_pH_k\to E^2_{p,k}\) with kernel \(F_{p-1}H_k\);
 \(E^2_{q,k+1}\). By (S) there is a cycle \(z\in F_qC_{k+1}\) with the same class,
 that is \(z_q-e_q=b_1x+b_0y\) with \(x\) a \(b_0\)-cycle of order \(q+1\) and \(y\) of
 order \(q\). Then \(e'=e-z+b(x+y)\) lies in \(F_{q-1}\), because its components of
-orders \(q+1\) and \(q\) are \(-b_0x=0\) and \(e_q-z_q+b_1x+b_0y=0\); and \(be'=be\).
+orders \(q+1\) and \(q\) are \(b_0x=0\) and \(e_q-z_q+b_1x+b_0y=0\); and \(be'=be\).
 Repeating, we reach \(q\le p+1\).
 \emph{Surjective}: this is (S) at \((p,k)\). \emph{Kernel}: if \([c_p]=0\),
 Lemma~\ref{lem:stepP} gives a homologous cycle in \(F_{p-1}\); conversely a
@@ -3235,8 +3236,8 @@ continuous on each \(\CI_{(j)}(Y)\).
 \end{lemma}
 
 \begin{proof}
-Let \(c=\sum_{q\le Q}c_q\in\Chat_1\). Then \(\tau(bu)=\sum_{m<p\le Q}\tau((bu)_p)\) is a finite sum,
-and \((bu)_p=\sum_lb_lu_{p+l}\) is finite. Each \(c_q\) is a finite sum of elements of
+Let \(c=\sum_{q\le Q}c_q\in\Chat_1\). Then \(\tau(bc)=\sum_{m<p\le Q}\tau((bc)_p)\) is a finite sum,
+and \((bc)_p=\sum_lb_lc_{p+l}\) is finite. Each \(c_q\) is a finite sum of elements of
 \(\CI_{(I)}(Y^2)\), on which \(\tau\circ b_l\) is continuous, and on the dense subspace of
 algebraic tensors \(\tau\circ b\) vanishes since \(b(a\otimes a')=[a,a']\).
 \end{proof}
@@ -4242,7 +4243,7 @@ Let \(D_i=\{z_i=z_{i+1}\}\subset M^{k+1}\) for \(0\le i<k\), and \(D_k=\{z_k=z_0
  N_k=\{c\in C_k:\ c|_{D_i}=0,\ 0\le i<k\},\qquad M_k=\{c\in N_k:\ c|_{D_k}=0\},\qquad
  B_k=d_{k+1}(N_{k+1}),
 \]
-with \(N_0=M_0=C_0\). If \(c\in N_k\), then \(d_iu=0\) for \(i<k\), so \(bu=(-1)^kd_ku\), and \(d_ku\in N_{k-1}\). So
+with \(N_0=M_0=C_0\). If \(c\in N_k\), then \(d_ic=0\) for \(i<k\), so \(bc=(-1)^kd_kc\), and \(d_kc\in N_{k-1}\). So
 \(N\) is a subcomplex; its \(k\)-cycles are \(M_k\), and its \(k\)-boundaries are \(B_k\subset M_k\).
 The same definitions apply to polynomial algebras, with \(\CI(M^{k+1})\) replaced by
 polynomials in \(z_0,\dots,z_k\).
@@ -4259,10 +4260,10 @@ definitions that each \(J^j\) is a subcomplex, \(J^0=C\), and \(J^j_m=N_m\) for 
 \(c''\) vanishes on \(D_j\), so \(c''\in J^{j+1}_m\), and \(c'\) lies in the space \(V^j_m\) of elements of
 \(J^j_m\) independent of \(z_{j+1}\) (\(V^j_m=0\) for \(m\le j\)). The decomposition is unique, so
 \(J^j=J^{j+1}\oplus V^j\). On \(V^j\), \(d_i=0\) for \(i<j\) and \(d_j=d_{j+1}\), so
-\(bu=\sum_{i\ge j+2}(-1)^id_iu\in V^j\): \(V^j\) is a subcomplex. Let
-\((Hu)(z_0,\dots,z_{m+1})=c(z_0,\dots,z_{j+1},z_{j+3},\dots,z_{m+1})\), inserting a dummy variable in
+\(bc=\sum_{i\ge j+2}(-1)^id_ic\in V^j\): \(V^j\) is a subcomplex. Let
+\((Hc)(z_0,\dots,z_{m+1})=c(z_0,\dots,z_{j+1},z_{j+3},\dots,z_{m+1})\), inserting a dummy variable in
 position \(j+2\). Then \(d_{j+2}H=1\), \(d_iH=Hd_{i-1}\) for \(i\ge j+3\), and the faces \(d_i\), \(i\le j+1\),
-of \(Hu\) vanish or cancel as before. So \(bH+Hb=(-1)^j\) on \(V^j\), \(V^j\) is contractible, and
+of \(Hc\) vanish or cancel as before. So \(bH+Hb=(-1)^j\) on \(V^j\), \(V^j\) is contractible, and
 \(J^{j+1}\subset J^j\) is a quasi-isomorphism. Hence \(H_k(C)\cong H_k(J^{k+1})=H_k(N)\).
 \end{proof}
 
@@ -4443,13 +4444,27 @@ under left multiplication by \(\cP\), and that right multiplication by \(\cA_N\)
 \(P^{(\nu)}\) into \(P^{(\nu+N)}\).
 
 \emph{The comparison map \(g:Q\to P\).} Put \(g_{-1}=1\) and \(g_0=1\) (\(P_0=Q_0\)). Let \(k\ge1\) and
+write \(P_{\mu,\nu,j}=\cA_\mu\hot\mathfrak B^{\hot j}\hot\cA_\nu\) for the Fr\'echet stages of \(P_j\), and
 suppose that bimodule maps \(g_j\), \(j<k\), are constructed with \(b'g_j=g_{j-1}b'\), and that
-\(g_{k-1}\) maps \(1\otimes W_{k-1,N}\otimes1\) continuously into \(P^{(\nu(k-1,N))}\). For \(w\in W_{k,N}\),
+\(g_{k-1}\) maps \(1\otimes W_{k-1,N}\otimes1\) continuously into the single stage
+\(P_{\mu(k-1,N),\nu(k-1,N),k-1}\), where \(\mu(0,N)=\nu(0,N)=0\). Both orders must be tracked: the
+left slot order \(\mu\) as well as the right slot order \(\nu\), so that the values land in one
+Fr\'echet stage. For \(w\in W_{k,N}\),
 \(b'(1\otimes w\otimes1)\) is a sum of terms \(a\cdot(1\otimes w'\otimes1)\cdot a'\) with \(a,a'\in\cA_N\cup\{1\}\) and
-\(w'\in\cA_{2N}^{\hot(k-1)}\). Hence \(z(w)=g_{k-1}b'(1\otimes w\otimes1)\) lies in \(P^{(\nu)}\),
-\(\nu=\nu(k,N)=N+\max_{N'\le2N}\nu(k-1,N')\). It is a cycle of the augmented complex:
+\(w'\in\cA_{2N}^{\hot(k-1)}=\bigoplus_{N'\le2N}W_{k-1,N'}\). Left multiplication by \(a\in\cA_N\) raises the
+left order by at most \(N\), and right multiplication by \(a'\) raises the right order by at most
+\(N\). Hence \(z(w)=g_{k-1}b'(1\otimes w\otimes1)\) lies in the stage \(P_{\mu,\nu,k-1}\), and depends
+continuously on \(w\), where
+\[
+ \mu=\mu(k,N)=N+\max_{N'\le2N}\mu(k-1,N'),\qquad
+ \nu=\nu(k,N)=N+\max_{N'\le2N}\nu(k-1,N').
+\]
+In particular \(z(w)\in P^{(\nu)}\). It is a cycle of the augmented complex:
 \(b'z(w)=g_{k-2}b'b'(1\otimes w\otimes1)=0\) if \(k\ge2\), and \(\mu z(w)=\mu b'(1\otimes w\otimes1)=0\) if \(k=1\). Put
-\(g_k(1\otimes w\otimes1)=h_\nu(z(w))\). Then \(b'g_k(1\otimes w\otimes1)=z(w)-h_\nu b'z(w)=z(w)\), so the
+\(g_k(1\otimes w\otimes1)=h_\nu(z(w))\). Since \(h_\nu\) does not touch the left slot, replaces the right
+slot \(a\in\cA_\nu\) by \(aT^\nu\in\mathfrak B\), and appends \(T^{-\nu}\in\cA_\nu\), it maps
+\(P_{\mu,\nu,k-1}\cap P^{(\nu)}\) continuously into \(P_{\mu,\nu,k}\); so \(g_k\) maps \(1\otimes W_{k,N}\otimes1\)
+continuously into the single stage \(P_{\mu(k,N),\nu(k,N),k}\), as the induction requires. Then \(b'g_k(1\otimes w\otimes1)=z(w)-h_\nu b'z(w)=z(w)\), so the
 bimodule maps \(b'g_k\) and \(g_{k-1}b'\) agree on generators, hence everywhere.
 
 \emph{The homotopy \(K\) on \(Q\).} Let \(\iota:P\to Q\) be the inclusion. Put \(K_{-1}=K_0=0\);
@@ -4463,8 +4478,9 @@ not a bimodule map, but it is only applied to the value on a generator). Then
 \emph{The homotopy \(H\) on \(P\).} The generators of \(P_k\) are \(1\otimes\beta\otimes1\) with
 \(\beta\in\mathfrak B^{\hot k}=W_{k,0}\). With \(H_{-1}=H_0=0\) and, inductively,
 \(y=(g\iota-1-H_{k-1}b')(1\otimes\beta\otimes1)\), the same computation shows that \(y\) is a cycle. It lies
-in \(P^{(\nu)}\) for some \(\nu\) depending only on \(k\): \(g\iota(1\otimes\beta\otimes1)\in P^{(\nu(k,0))}\), and the
-faces of \(1\otimes\beta\otimes1\) only multiply by elements of \(\mathfrak B=\cA_0\). Put
+in a single stage \(P_{\mu,\nu,k}\cap P^{(\nu)}\) with \(\mu,\nu\) depending only on \(k\):
+\(g\iota(1\otimes\beta\otimes1)\in P_{\mu(k,0),\nu(k,0),k}\), and the faces of \(1\otimes\beta\otimes1\) only
+multiply by elements of \(\mathfrak B=\cA_0\), which do not raise either order. Put
 \(H_k(1\otimes\beta\otimes1)=h_\nu(y)\). Then \(b'H+Hb'=g\iota-1\).
 
 \emph{Descent.} The map \(\rho(a_0\otimes w\otimes a)=aa_0\otimes w\) sends \(Q_k\) onto the Model I chains
