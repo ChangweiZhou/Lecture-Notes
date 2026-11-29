@@ -114,11 +114,25 @@ section of \(\fA\to\fA/J\) is needed; the Taylor maps of the notes have
 none.
 
 \begin{definition}\label{ha:def:Hunital}
-\(J\) is \emph{topologically H-unital} if there are continuous maps
-\(E:J_N^{\hot(k+1)}\to J_N^{\hot(k+2)}\), for all \(N\) and \(k\ge0\), with
-\(b'E+Eb'=1\) (where \(b'=0\) on \(C_0\)). We call \(E\) an \emph{extra
-degeneracy} if moreover \(d_0E=1\) and \(d_{i+1}E=Ed_i\) for \(0\le i<k\);
-then \(b'E+Eb'=1\) holds automatically.
+\(J\) is \emph{topologically H-unital} if there are a function
+\(N\mapsto N'\ge N\) and continuous maps
+\(E_N:J_N^{\hot(k+1)}\to J_{N'}^{\hot(k+2)}\), for all \(N\) and
+\(k\ge0\), such that:
+\begin{enumerate}
+\item the \(E_N\) are compatible with the inclusions: if \(N\le M\), then
+\(E_M\) restricted to \(J_N^{\hot(k+1)}\) is \(E_N\) followed by the
+inclusion \(J_{N'}^{\hot(k+2)}\to J_{M'}^{\hot(k+2)}\), so that they
+define a map \(E:C_k(J)\to C_{k+1}(J)\) of the direct limits;
+\item \(b'E+Eb'=1\) on \(C_\bullet(J)\) (where \(b'=0\) on \(C_0\)).
+\end{enumerate}
+Since \(b'\) itself maps \(J_N^{\hot(k+1)}\) to \(J_{2N}^{\hot k}\), the
+identity in (2) is one between maps \(J_N^{\hot(k+1)}\to
+J_{M}^{\hot(k+1)}\) for \(M\) large (\(M=\max(N',(2N)')\) will do). The
+level shift is needed for \(\Id\), where \(N'=2N\)
+(Proposition~\ref{prop:Idpoint}); for the contractions of
+Lemmas~\ref{lem:Hunital} and~\ref{lem:flatHunital}, \(N'=N\). We call \(E\) an \emph{extra degeneracy} if moreover \(N'=N\),
+\(d_0E=1\) and \(d_{i+1}E=Ed_i\) for \(0\le i<k\); then \(b'E+Eb'=1\)
+holds automatically.
 \end{definition}
 
 A unital algebra has the extra degeneracy \(E(c)=1\otimes c\). The
@@ -1631,7 +1645,7 @@ the same forms and the same \(\delta\).
 \begin{corollary}[(B10) for \(n=1\)]\label{ha:cor:n1}
 For \(n=1\), \(\Theta\) is an isomorphism for \(\As\) and for \(\Ads\).
 Propositions~\ref{prop:As}, \ref{prop:Ads} and~\ref{prop:boundaryLES}
-hold for \(n=1\) without quoted input.
+hold for \(n=1\) without quoting (B9) or (B10).
 \end{corollary}
 
 \begin{proof}

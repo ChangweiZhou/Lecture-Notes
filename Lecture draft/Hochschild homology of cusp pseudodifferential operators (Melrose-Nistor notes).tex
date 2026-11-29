@@ -1256,10 +1256,19 @@ Lemma~\ref{cc:lem:residual} (the ideal \(\cI\)). There kernels are
 normalized by the right cusp density \(\nu_c\), equal to
 \(x^{-2}dx\,\nu_\partial\) near \(\partial X\)
 (Section~\ref{cc:subsec:conventions}); MN use half-densities
-\cite[(118)]{MN}. Passing from one to the other multiplies the kernel by
-\((\nu_c(z')/\nu_c(z))^{1/2}\). Near \(\mathrm{ff}_c\) this is
-\(1-x\mu\) times a smooth positive function of \((y,y')\), and at the other
-faces it grows at most polynomially, where the kernels vanish to infinite
+\cite[(118)]{MN}, \(\kappa(z,z')\,|\nu_c(z)\nu_c(z')|^{1/2}\). If
+half-densities are identified with functions through \(\nu_c^{1/2}\), then
+\(\kappa=K_A\) and there is nothing to compare. If they are identified
+through a smooth positive density \(\nu\) on \(X\) (\(u\mapsto
+u\,\nu^{1/2}\)), write \(\nu_c=h\nu\); then the operator on functions has
+\(K_A(z,z')=(h(z)/h(z'))^{1/2}\kappa(z,z')\), so passing from \(\kappa\) to
+\(K_A\) multiplies by \((h(z)/h(z'))^{1/2}\), a ratio of functions, not of
+densities at different points. With \(\nu=dx\,\nu_\partial\) in the
+collar, \(h=x^{-2}\) there and the factor is \(x'/x=(1-x\mu)^{-1}\)
+(\(\mu=1/x-1/x'\)); in general it is this times the lift of a smooth
+positive function on \(X^2\). Near \(\mathrm{ff}_c\) it is smooth and
+positive and equal to \(1\) at \(x=0\), and at the other faces it and its
+inverse grow at most polynomially, where the kernels vanish to infinite
 order. So the two conventions define the same spaces of operators.
 
 \emph{Cut-offs and pseudolocality.} We often multiply operators by
@@ -1383,7 +1392,10 @@ kernel at \(\mathrm{ff}_c\) then gives \cite[Prop.~25]{MN}
 \end{equation}
 Here \(\Psis^{\Z}(\partial X)\Lser{x}=\bigcup_m\Psis^m(\partial X)\Lser{x}\)
 consists of the Laurent series \emph{whose coefficients have bounded
-order}, the powers of \(x\) are written \emph{on the left}, and MN write
+order}; for \(\partial X=\bigsqcup_jH_j\), \(\Psis(\partial X)\) means
+\(\bigoplus_j\Psis(H_j)\), with no blocks between different components
+(Section~\ref{cc:subsec:conventions}). The powers of \(x\) are written
+\emph{on the left}, and MN write
 \(A_{-j}\) for our \(A_{(j)}\) \cite[(53)]{MN}. The product on the right
 is not the naive one, because \(x\) does not commute with \(\Psis\); with
 the twisted product of Proposition~\ref{cc:prop:taylor}, \(\mathsf T\) is
@@ -1438,8 +1450,13 @@ variable'' \(x\) is the function \(1/t\) on the suspension line, and the
 coefficients are functions of \(D_t\). So these algebras are
 quantizations of functions of \((t,\tau)\) near \(t=+\infty\), and \(t\)
 and \(\tau\) are canonically conjugate. In a Laurent series in \(x\), a
-derivative in \(\tau\) costs one power of \(x\). This is why the
-associated graded algebra is commutative and why the first differential
+derivative in \(\tau\) costs one power of \(x\). This is why \(x\) is central in the associated graded algebra
+\(\Psis(\partial X)[x,x^{-1}]\), which is commutative when
+\(\partial X\) is a point (and for \(\Ad\) modulo \(\Psis^{-\infty}\),
+that is, on full symbols); for \(\dim\partial X\ge1\) the coefficients
+\(\Psis(\partial X)\) still do not commute, and for \(\Id\) they are
+removed by Morita invariance (Section~\ref{subsec:Idgeneral}). It is also
+why the first differential
 of the \(x\)-adic spectral sequence is a Poisson differential, exactly as
 for the order filtration (Section~\ref{sec:indicial}). In the b-calculus
 the corresponding relation is \(x^{-1}Ax=\alpha(A)\), where \(\alpha\) is
@@ -1482,8 +1499,8 @@ and~\ref{lem:commutators}): for \(a\) of \(x\)-degree zero,
 \(x^kax^{-k}=a+ik\,x\,a'+O(x^2)\), where \(a'\) has indicial family
 \(\partial_\tau\In(a,\tau)\). The correction (dashed) is a derivative in
 \(\tau\) and costs one power of \(x\), so it disappears in the associated
-graded algebra, which is commutative with Poisson bracket
-\(\{t,\tau\}=1\). Right, the b-case: conjugation by \(x_b\) evaluates the
+graded algebra. For a boundary point that algebra is commutative, with
+Poisson bracket \(\{t,\tau\}=1\); in general \(x\) is central in it. Right, the b-case: conjugation by \(x_b\) evaluates the
 indicial family on the line \(\operatorname{Im}\lambda=-1\). This is a
 finite shift, an automorphism that survives in the associated graded
 algebra (Section~\ref{sec:comparison}).}
@@ -1629,7 +1646,8 @@ Lemma~\ref{ha:lem:exact} for a proof that needs no continuous section of
 \subsection{H-unitality and excision}\label{subsec:excision}
 An algebra \(J\) is \emph{H-unital} if its bar complex \((C_\bullet(J),b')\)
 is acyclic \cite{Wodzicki}. It is \emph{topologically} H-unital if there is
-a continuous contraction \(E\) with \(b'E+Eb'=1\). A unital algebra is
+a continuous contraction \(E\) with \(b'E+Eb'=1\), allowed to raise the
+filtration level by a fixed rule (Definition~\ref{ha:def:Hunital}). A unital algebra is
 H-unital, with \(E(a_0\otimes\dots\otimes a_k)=1\otimes a_0\otimes\dots
 \otimes a_k\).
 
@@ -2571,17 +2589,63 @@ is a cycle by Lemma~\ref{lem:commutators}(1). By Lemma~\ref{lem:twist}(3),
 This is non-zero for suitable \(a,b\), so \(i_{\lx}\Trd\) is a non-zero
 class (it is a cocycle by Lemma~\ref{lem:iD}).
 
-\emph{H-unitality.} The same filtration applied to the bar complex has
-\(E^1\) equal to the bar homology of the commutative graded algebra. That
-algebra is H-unital: it is \(\cS(\R)\otimes\C[x,x^{-1}]\), and
-\(\cS(\R)=\cS(\R)\cdot\cS(\R)\) has the contraction
-\((Ef)(\tau',\tau_0,\dots)=\phi(\tau'-\tau_0)f(\tau_0,\dots)\) with
-\(\phi\in\cS(\R)\) equal to \(1\) near \(0\). Hence \(E^1=0\), and the bar
-complex of \(\Id\) is acyclic by completeness. With \(\phi\equiv1\) near
-\(0\), the same \(E\) is in fact a contraction for the twisted product:
-all derivatives of \(\phi(\tau'-\tau_0)\) vanish on the diagonal, so the
-twist corrections of Lemma~\ref{lem:twist} do not contribute to
-\(d_0E\).
+\emph{H-unitality.} Filter by poles: \(J_N=x^{-N}\cS(\R_\tau)[[x]]\), so
+that \(J_NJ_M\subset J_{N+M}\). By (F3) of Section~\ref{ha:subsec:facts}, \(J_N^{\widehat\otimes(k+1)}\) is the product,
+over the powers \((j_0,\dots,j_k)\) with all \(j_i\ge-N\), of
+\(x^{j_0}\otimes\dots\otimes x^{j_k}\,\cS(\R^{k+1})\), and only finitely
+many of these powers have a given sum. Choose \(\phi\in\CI_c(\R)\) equal
+to \(1\) near \(0\) and put
+\[
+ (Ef)(\tau',\tau_0,\dots,\tau_k)=\phi(\tau'-\tau_0)f(\tau_0,\dots,\tau_k),
+\]
+with power \(0\) in the new slot \(0\) and the powers of \(f\) in the
+others. For the commutative graded algebra
+\(\cS(\R)\otimes\C[x,x^{-1}]\) this is an extra degeneracy, exactly as in
+Lemma~\ref{lem:flatHunital}. For the twisted product it is not. By
+Lemma~\ref{lem:twist}(2), \(a\,x^k=x^ka-ik\,x^{k+1}a'+O(x^{k+2})\), and in
+general the corrections to the product \((x^ja)(x^kb)\) involve
+\(\tau\)-derivatives of the left factor \(a\) only. Hence:
+\begin{itemize}
+\item \(d_0E=1\): the left factor is \(\phi(\tau'-\tau_0)\) as a function
+of \(\tau'\), and all its derivatives vanish at \(\tau'=\tau_0\);
+\item \(d_{i+1}E=Ed_i\) for \(i\ge1\), since these faces do not touch the
+slots \(0\) and \(1\) of \(Ef\);
+\item \(d_1E\ne Ed_0\): the face \(d_1\) multiplies the slot \(1\) of
+\(Ef\), which is \(\phi(\tau'-\tau_0)f_0(\tau_0)\) as a function of
+\(\tau_0\), into slot \(2\), and the corrections differentiate
+\(\phi(\tau'-\tau_0)\) in \(\tau_0\), away from the diagonal. For
+\(f=h_0\otimes xh_1\),
+\begin{align*}
+ (d_1E-Ed_0)f&=-i\,x^2\,\partial_{\tau_0}\bigl(\phi(\tau'-\tau_0)\bigr)
+ h_0(\tau_0)h_1(\tau_0)+O(x^3)\\
+ &=i\,x^2\phi'(\tau'-\tau_0)\,h_0(\tau_0)h_1(\tau_0)+O(x^3),
+\end{align*}
+which is not zero.
+\end{itemize}
+The computation at the end of the proof of Lemma~\ref{lem:flatHunital}
+therefore gives
+\[
+ b'E+Eb'=1-R,\qquad R=d_1E-Ed_0\quad(R=0\text{ on }C_0).
+\]
+In power \(0\) of the corrections the product is pointwise, and there
+\(d_1E=Ed_0\). So \(R\) raises the total power of \(x\) by at least one.
+Since slot \(0\) of \(Ef\) has power \(0\), \(R\) maps
+\(J_N^{\widehat\otimes(k+1)}\) into \(V_N=J_0\widehat\otimes J_{2N}\widehat\otimes J_N^{\widehat\otimes(k-1)}\) and
+\(V_N\) into itself. In \(V_N\subset J_{2N}^{\widehat\otimes(k+1)}\) a given total
+power again involves only finitely many \((j_0,\dots,j_k)\), so
+\(\sum_{m\ge0}R^m\) converges factor by factor and defines a continuous
+map \((1-R)^{-1}:J_N^{\widehat\otimes(k+1)}\to J_{2N}^{\widehat\otimes(k+1)}\), compatible
+with the inclusions \(J_N\subset J_{N+1}\). Because \(b'^2=0\), \(R=1-
+(b'E+Eb')\) commutes with \(b'\), and so does \((1-R)^{-1}\) (\(b'\) is
+continuous from each stage to the next). Hence
+\[
+ E_\infty=E(1-R)^{-1}=\sum_{m\ge0}ER^m:\ J_N^{\widehat\otimes(k+1)}\to
+ J_{2N}^{\widehat\otimes(k+2)},\qquad b'E_\infty+E_\infty b'=(b'E+Eb')(1-R)^{-1}=1 .
+\]
+So \(\Id\) is topologically H-unital in the sense of
+Definition~\ref{ha:def:Hunital}, with the level shift \(N\mapsto2N\).
+The map \(E\) itself is a contraction only modulo higher powers of \(x\);
+the correction \(\sum_{m\ge1}ER^m\) is needed for an exact identity.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -2624,7 +2688,19 @@ only in \(y\). Hence, componentwise,
 Since \(\Psi^{-\infty}(H)=\CI(H)\widehat\otimes\CI(H)\) is of the form
 in Lemma~\ref{lem:Hunital}, Morita invariance for smoothing kernels
 (Lemma~\ref{ha:lem:morita}) removes it. MN use the Künneth formula
-\cite{Karoubi} for the same purpose.
+\cite{Karoubi} for the same purpose. For H-unitality, let \(E_K\) be
+the extra degeneracy of Lemma~\ref{lem:Hunital} for
+\(\mathcal K=\Psi^{-\infty}(H_j)\), and \(E\), \(R\) as at the end of the
+proof of Proposition~\ref{prop:Idpoint}. The faces of
+\(\mathcal K\widehat\otimes(\cS(\R_\tau)\Lser{x})\) are tensor products of faces, so
+\(E_K\otimes E\) satisfies \(d_0(E_K\otimes E)=1\),
+\(d_{i+1}(E_K\otimes E)=(E_K\otimes E)d_i\) for \(i\ge1\), and
+\[
+ b'(E_K\otimes E)+(E_K\otimes E)b'=1-(E_Kd_0)\otimes R .
+\]
+The error \((E_Kd_0)\otimes R\) again raises the power of \(x\) by at
+least one and maps the stages as \(R\) does, so the same Neumann series
+corrects \(E_K\otimes E\) to a continuous contraction.
 
 \begin{proposition}[MN Proposition 6, for \(N\) components]\label{prop:Id}
 \(\Id\) is H-unital, and
@@ -3474,9 +3550,34 @@ and a boundary indicial term (Section~\ref{sec:index}).
 \subsection{The full operator algebra}
 The ideal \(\cI\) is H-unital with \(\HH_*(\cI)=\C\) in degree \(0\)
 (Proposition~\ref{prop:I}). The connecting map
-\(\HH_1(\cA)\to\HH_0(\cI)=\C\) is the index functional, which is non-zero:
-there are fully elliptic operators of non-zero index
-(Example~\ref{ex:interval-index}). Hence
+\(\partial_{\cA}:\HH_1(\cA)\to\HH_0(\cI)=\C\) is the index functional
+(Lemma~\ref{lem:fedosov} and the remark after it). It is non-zero for every \(X\) with
+\(N\ge1\), by naturality. The inclusion \(\iota:\Id\to\cA\) is covered by
+the inclusion \(x^{-\Z}\Psic^{-\infty}(X)\subset x^{-\Z}\Psic^{\Z}(X)\),
+which is the identity on \(\cI\). This is a morphism from the extension
+\(0\to\cI\to x^{-\Z}\Psic^{-\infty}\to\Id\to0\) to
+\(0\to\cI\to x^{-\Z}\Psic^{\Z}\to\cA\to0\), hence of the short exact
+sequences \eqref{eq:chainses}, and the snake lemma gives
+\(\partial_{\cA}\circ\iota_*=\partial_{\Id}\) on \(\HH_1(\Id)\). By
+Proposition~\ref{prop:I}, \(\langle\Tr,\partial_{\Id}[c]\rangle=
+-\sum_j(i_{\lx}\Tr_{\partial,j})(c)\). Explicitly, fix \(\psi\in\CI(H_1)\)
+with \(\int_{H_1}|\psi|^2=1\), put \(e=\psi\otimes\bar\psi\in
+\Psi^{-\infty}(H_1)\), and let \(f\in\cS(\R_\tau)\) be real and not zero.
+In the collar of \(H_1\) let \(c=(ef')\otimes(ef)\), a chain of \(x\)-degree
+zero. It is a cycle, \(bc=e^2[f',f]=0\), by
+Lemma~\ref{lem:commutators}(1). Lift its entries to \(A,B\in
+\Psic^{-\infty}(X)\), supported in the collar. Then \([A,B]\in\cI\), and
+by Lemma~\ref{lem:conn} and the proof of Proposition~\ref{prop:I},
+\[
+ \partial_{\cA}(\iota_*[c])=\Tr([A,B])=\Tr_c([A,B])=-\Trd(A[\lx,B])
+ =-\Tr(e)\,\frac i{2\pi}\int_{\R}f'(\tau)^2\,d\tau\ne0 ,
+\]
+using \(\Tr(e)=1\), \([\lx,ef]=e[\lx,f]\) in a product collar, and
+Proposition~\ref{prop:Idpoint} for the last step. Thus \(\IF\ne0\)
+on \(\iota_*\HH_1(\Id)\subset\HH_1(\cA)\), for every \(n\ge1\), with no
+bundles and no appeal to a particular operator. (Fully elliptic
+operators of non-zero index, as in Example~\ref{ex:interval-index}, give
+other classes with \(\IF\ne0\).) Hence
 \(\HH_k(x^{-\Z}\Psic^{\Z}(X))\cong\HH_k(\cA)\) for \(k\ne1\), and
 \(\HH_1(x^{-\Z}\Psic^{\Z}(X))=\ker\IF\subset\HH_1(\cA)\). This completes
 the proof of Theorem~\ref{thm:main}.
@@ -3918,8 +4019,11 @@ sketch). The parity hypothesis on \(Q\) is needed: for \(n=1\),
 \(A=\partial_t+a\) and \(Q\) with indicial symbol
 \(\langle\tau\rangle+\tau/2\) one finds \(\delta_Q=i\log3/\pi\neq0\) at
 that end;
-\item when \(A_0=\sigma(i\tau+B_\partial)\) is in APS normal form and
-\(Q_0^{-s}=(D_t^2+B_\partial^2)^{-s/2}\) (Proposition~\ref{tr:prop:etabar}(ii));
+\item when \(A_0=\sigma(i\tau+B_\partial)\) is in APS normal form,
+\(B_\partial^2\) has scalar principal symbol (e.g.\ \(B_\partial\) of Dirac
+type), and \(Q_0^{-s}=(D_t^2+B_\partial^2)^{-s/2}\)
+(Proposition~\ref{tr:prop:etabar}(ii)); the scalar hypothesis makes \(Q\)
+admissible;
 \item when \(A\) is a Dirac operator compatible with a Clifford structure
 and \(Q=(A^*A+1)^{1/2}\) (Remark~\ref{tr:rem:plusone}, quoting
 Bismut--Freed \cite{BismutFreed}).
@@ -3976,7 +4080,8 @@ elliptic differential operator on \(\partial X\) with
 APS normal form \(\sigma(\partial_u+B_\partial)\) in the inward normal
 variable \(u=-t\). Then \(\eta(A_0)=\eta_{\mathrm{APS}}(B_\partial)=
 \sum_\lambda\sgn\lambda\) (regularized). If \(Q\) is as in
-Proposition~\ref{prop:eta}(3) or~(4), then also \(\etab(A)=
+Proposition~\ref{prop:eta}(3) (which requires \(B_\partial^2\) to have
+scalar principal symbol) or~(4), then also \(\etab(A)=
 \eta_{\mathrm{APS}}(B_\partial)\).
 \end{corollary}
 
@@ -4025,8 +4130,10 @@ contribution.
 
 \begin{lemma}[MN Lemma 16]\label{lem:betaQ}
 Suppose that \(A\in\Psic^m(X;E)\), \(m>0\), is fully elliptic and normal to
-first order at the boundary: \([A^*,A]\in x^2\Psic^{2m-1}(X;E)\). Let
-\(Q=(A^*A+1)^{1/2m}\). Then \([\lQ,A]\in x^2\Psic^{m-1}\), so
+first order at the boundary: \([A^*,A]\in x^2\Psic^{2m-1}(X;E)\), and that
+\(A^*A\) has scalar principal symbol (as for operators of Dirac or Laplace
+type), so that \(Q=(A^*A+1)^{1/2m}\) has scalar principal symbol and is an
+admissible regularizer in the sense of Definition~\ref{tr:def:cuspfam}. Then \([\lQ,A]\in x^2\Psic^{m-1}\), so
 \(\beta_Q(A)=0\), and the integral defining \(\bAS(A)\) converges without
 regularization.
 \end{lemma}
@@ -4046,9 +4153,14 @@ in the interior and vanishes near the boundary \cite[p.~33]{MN}.
 \begin{theorem}[Reduced index theorem, MN (99)--(100), corrected]
 \label{thm:reduced}
 Let \(A\in\Psic^m(X;E)\) be fully elliptic and translation invariant near
-the boundary, with normal indicial family \(A_0\). Let \(Q=(A^*A+1)^{1/2m}\); it is positive,
-translation invariant near the boundary and commutes with \(A\) there.
-(The proof uses Lemma~\ref{lem:betaQ}, which is specific to this \(Q\).)
+the boundary, with normal indicial family \(A_0\), and assume that \(A^*A\)
+has scalar principal symbol. Let \(Q=(A^*A+1)^{1/2m}\); it is positive,
+translation invariant near the boundary, commutes with \(A\) there, and is
+admissible because its principal symbol is scalar.
+(The proof uses Lemma~\ref{lem:betaQ}, which is specific to this \(Q\).
+Without the scalar-symbol hypothesis \(Q\) need not be admissible, and the
+regularization lemmas would have to be extended to non-scalar regularizers;
+we do not do this here.)
 Then
 \begin{gather*}
  \Ind(A)=\AS(A)-\tfrac12\bigl(\eta(A_0)+\delta_Q(A)\bigr),\\
@@ -4284,7 +4396,7 @@ summarizes the differences.
  conjugation by \(x\) & \(x^{-1}Ax=A+O(x)\): a \emph{derivation} at leading
  order, \([x,\partial_t]=x^2\) & \(I(x^{-1}Ax,\lambda)=I(A,\lambda-i)\): an
  \emph{automorphism}\\
- graded algebra of \(\Id\) & commutative, Poisson & skew Laurent series\\
+ graded algebra of \(\Id\) & \(x\) central; commutative, Poisson, for \(\partial X\) a point (in general after Morita) & skew Laurent series\\
  method for \(\Id\) & \(x\)-adic spectral sequence & weight decomposition,
  crossed products\\
  invertibility in \(\cA\) & \(\In(A,\tau)\) invertible for \(\tau\in\R\) &
@@ -4301,8 +4413,12 @@ summarizes the differences.
 \subsection{Derivation twist versus automorphism twist}
 In the cusp calculus, Lemma~\ref{lem:twist} shows that commuting \(x\) past
 an indicial operator produces terms of \emph{higher} order in \(x\),
-governed by the derivation \(\partial_\tau\). The associated graded
-algebra is therefore commutative, with Poisson bracket \(\{t,\tau\}=1\).
+governed by the derivation \(\partial_\tau\). In the associated graded
+algebra \(x\) is therefore central; for a boundary point, the case to
+which Morita invariance reduces \(\Id\) (Section~\ref{subsec:Idgeneral}),
+the graded algebra is commutative, with Poisson bracket \(\{t,\tau\}=1\).
+For \(\dim\partial X\ge1\) the graded algebra
+\(\Psis^{-\infty}(\partial X)[x,x^{-1}]\) is not commutative.
 The \(x\)-adic spectral sequence is then a Brylinski--Getzler computation on
 \(\R_\tau\times\Sd\) (Proposition~\ref{prop:Idpoint}). In the b-calculus,
 \(x^{-1}Ax\) has indicial family \(I(A,\lambda-i)\). The complex shift by

@@ -404,7 +404,7 @@ supported in \([0,\epsilon)\times V\), with \(\psi=1\) near \(\supp\phi\). If
 \begin{equation}\label{tr:eq:Opc}
 \begin{gathered}
  \phi A\psi=\phi\,\trOpc(x^pb)\,\psi+R,\\
- \trOpc(a)u(t,y)=(2\pi)^{-n}\!\int\! e^{i(t-t')\tau+i(y-y')\cdot\eta}
+ \trOpc(a)u(t,y)=(2\pi)^{-n}\!\int\! e^{-i(t-t')\tau+i(y-y')\cdot\eta}
  a(1/t,y,\tau,\eta)\,u(t',y')\,dt'\,dy'\,d\tau\,d\eta .
 \end{gathered}
 \end{equation}
@@ -1215,9 +1215,15 @@ functional of the boundary symbols. By Remark~\ref{tr:rem:parity} it
 vanishes when \(n\) is odd, \(A\) is a differential operator and
 \(Q_0(s)\) has parity type \(+1\) (sketch); without the parity hypothesis
 on \(Q\) it need not vanish.
-\item In the situation of Theorem~\ref{tr:thm:Dirac}, suppose that
-\(Q_0(s)=(D_t^2+B^2)^{-s/2}\) on \(E\) and
-\(\sigma(D_t^2+B^2)^{-s/2}\sigma^{-1}\) on \(F\). Then
+\item In the situation of Theorem~\ref{tr:thm:Dirac}, suppose in addition
+that \(B^2\) has scalar principal symbol, \(\sigma_2(B^2)=|\eta|^2_g\,
+\mathrm{Id}\) for a metric \(g\) on \(H\) (for instance \(B\) of Dirac
+type), and that \(Q_0(s)=(D_t^2+B^2)^{-s/2}\) on \(E\) and
+\(\sigma(D_t^2+B^2)^{-s/2}\sigma^{-1}\) on \(F\). (Without the extra
+hypothesis \(Q_0(s)\) has principal symbol
+\((\tau^2+\sigma_1(B)^2)^{-s/2}\), which need not be scalar, and no
+admissible \(Q\) in the sense of Definition~\ref{tr:def:cuspfam} has this
+Taylor series.) Then
 \(\etab(A)=\eta(A_0)=\eta_B(0)\). Such \(Q\) exist if one quotes the fact
 that \((D_t^2+B^2)^{-s/2}\) is an entire family in \(\Psis^{-s}(H)\)
 (Seeley's complex powers \cite{Seeley} with the parameter \(\tau\),
@@ -1250,13 +1256,18 @@ Correction~\ref{tr:corr:Prop8} (before the comparison with \(\bTr\)),
 \(\hTrd(A^{-1}[\lx,A])=\hTrd([\lx,A]A^{-1})=-\frac12\eta_B(0)\). So
 \(\etab(A)=\eta_B(0)\), which is \(\eta(A_0)\) by
 Theorem~\ref{tr:thm:Dirac}. For the construction of \(Q\): the family is
-admissible since \(\tilde\omega\omega=\omega\), and the term
+admissible since \(\tilde\omega\omega=\omega\) and, by the extra
+hypothesis, its principal symbol \(\omega(\tau^2+|\eta|_g^2)^{-s/2}+(1-\omega)
+q_s\), with \(q_s\) that of \(Q_X(s)\), is scalar; the term
 \(Q_X(s)(1-\omega)\) has kernel supported away from the front face.
 \end{proof}
 
 \begin{remark}[The regularizer \((A^*A+1)^{1/2}\) (sketch)]\label{tr:rem:plusone}
 Theorem~\ref{thm:reduced} uses \(Q=(A^*A+1)^{1/2m}\), whose indicial family
-is \((D_t^2+B^2+1)^{1/2}\) for \(A\) as in Theorem~\ref{tr:thm:Dirac}.
+is \((D_t^2+B^2+1)^{1/2}\) for \(A\) as in Theorem~\ref{tr:thm:Dirac}. As in
+Proposition~\ref{tr:prop:etabar}(ii), this is admissible only if the
+principal symbol of \(A^*A\) is scalar, which holds for the Dirac
+operators below.
 Expanding \((1+(\tau^2+B^2)^{-1})^{-s/2}\) binomially in the computation
 above (for \(|\lambda|>1\)) gives
 \[

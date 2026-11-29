@@ -65,7 +65,26 @@ The cusp cotangent coordinates are \((x,y,\tau,\eta)\) as in
 Orders are integers, as in \cite{MN}. Nothing changes for real orders.
 
 We write the proofs for scalar operators and connected \(\partial X\).
-Several boundary components are handled one at a time. For bundles \(E\),
+Several boundary components are handled one at a time. Precisely, if
+\(\partial X=\bigsqcup_\alpha H_\alpha\) (for instance whenever \(n=1\) and
+\(X\) is an interval), the collar is \(\bigsqcup_\alpha[0,\epsilon)\times
+H_\alpha\), a collar term \(\iota_*B\) is a sum \(\sum_\alpha\iota_*B_\alpha\)
+with \(B_\alpha\in\PsicT^m(\R\times H_\alpha)\), and kernels between the
+collars of two different components are part of \(K_0+K_R\), so they
+vanish to infinite order at the boundary. Accordingly, throughout the
+notes
+\[
+ \Psis^m(\partial X)=\bigoplus_\alpha\Psis^m(H_\alpha),\qquad
+ \ccK^m(\partial X)=\bigoplus_\alpha\ccK^m(H_\alpha),
+\]
+without smoothing blocks \(H_\alpha\to H_\beta\), \(\alpha\ne\beta\). This
+matches the double space of Section~\ref{subsec:double} and
+\cite[App.~A]{MN}, in which only the corners \(H_\alpha\times H_\alpha\)
+are blown up, so that \(\ffc\) lies over these alone. With the full algebra of convolution
+operators on \(\R\times\partial X\) in place of the direct sum, the
+normal operator of Proposition~\ref{cc:prop:indicial} would not be onto,
+and Morita invariance would give one boundary trace instead of \(N\)
+(Correction~\ref{corr:components}). For bundles \(E\),
 we trivialize \(E\) over the collar as the pull-back of
 \(E|_{\partial X}\); kernels then take values in
 \(\operatorname{Hom}(E)\), and every argument below applies entrywise.
@@ -1261,10 +1280,15 @@ by Lemma~\ref{cc:lem:local}(4). The kernel of \(R'GR\) is
  (z,z')\longmapsto\int_XK_{R'}(z,w)\,\bigl(G\,K_R(\cdot,z')\bigr)(w)\,
  \nu_c(w).
 \]
-Here \(z'\mapsto K_R(\cdot,z')\) and \(z\mapsto K_{R'}(z,\cdot)\) are smooth
-maps into \(L^2(\nu_c)\) all of whose derivatives vanish to infinite order
-at \(\partial X\), and \(G\) is bounded on \(L^2(\nu_c)\). So this kernel
-lies in \(\dCI(X^2)\). Hence
+Since \(K_R,K_{R'}\in\dCI(X^2)=\dCI(X)\widehat\otimes\dCI(X)\) and
+\(\dCI(X)\subset x^rH^s_c\) continuously for all \(r,s\), the maps
+\(z'\mapsto K_R(\cdot,z')\in L^2(\nu_c)\) and \(z\mapsto K_{R'}(z,\cdot)\in
+H^{-m}_c\) are smooth, with all derivatives vanishing to infinite order
+at \(\partial X\). The operator \(G\) is bounded \(L^2_c\to H^m_c\) (this is
+not boundedness on \(L^2(\nu_c)\) when \(m<0\)), and the integral is the
+\(L^2(\nu_c)\) pairing of \(H^{-m}_c\) with \(H^m_c\), which is continuous
+by the duality in Lemma~\ref{cc:lem:sobolev}(3). So this kernel lies in
+\(\dCI(X^2)\). Hence
 \(G\in Q+\dCI(X^2)\subset\Psic^{-m}\). Put \(B_0=Gx^p\in x^p\Psic^{-m}\).
 Then \(B_0A=GA'=1-\Pi_0\) and \(AB_0=x^{-p}A'Gx^p=1-x^{-p}\Pi_1'x^p\). The
 kernel of \(x^{-p}\Pi'_1x^p\) is \(x^{-p}\Pi'_1(z,z')x'^p\), which still
