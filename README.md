@@ -9,7 +9,11 @@ maintained:
 - `Lecture draft/Atiyah-Singer index theorem.tex`: elliptic operators,
   K-theoretic push-forward, heat kernels, Clifford modules, the local index
   theorem, Gauss--Bonnet, the signature theorem, almost Hermitian and almost
-  Kähler geometry, the almost Dolbeault operator, and Riemann--Roch.
+  Kähler geometry, the almost Dolbeault operator, and Riemann--Roch. A final
+  chapter explains how the K-theoretic and heat-kernel proofs act on one
+  deformation, Connes' tangent groupoid, with Getzler rescaling as a
+  construction on it (Higson--Yi). It checks the picture on the circle, the
+  two-sphere and the complex projective plane.
 - `Lecture draft/Hochschild homology of b-pseudodifferential operators.tex`:
   the Hochschild homology of the full b-calculus x^{-Z}Ψ_b^Z(X), the
   b-analogue of Melrose--Nistor's computation for the cusp calculus. It covers:
