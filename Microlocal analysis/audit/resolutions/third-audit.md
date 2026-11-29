@@ -34,3 +34,15 @@
 | L3 e^{x_1} sign (15-eta) | ambiguous rather than wrong: the stated -i d_{xi_1} is correct for e^{-x_1}Ae^{x_1}, wrong for e^{x_1}Ae^{-x_1} | made explicit: e^{-x_1}Ae^{x_1}, with symbol expansion sum (-i)^k/k! d_{xi_1}^k a, from D_{x_1}e^{x_1}=e^{x_1}(D_{x_1}-i) |
 | L3 eta:fig:variation | yes | beta changed to B in figure and caption (matching eta:thm:variation) |
 | L3 families:fig:relative | yes (rendered: arrowhead ended at radius ~1.46, inside the annulus, not on the boundary circle r=1.6) | endpoint changed to (1.585,0.22), on the thick boundary circle; re-rendered and checked |
+
+## Items 8-14 (07-boundary, 08b-hamilton-jacobi, 11-index, 12-bott, 13-product)
+
+| item | verified? | fix |
+|---|---|---|
+| 8 (07-boundary L1024) | yes: xi_pm is a symbol of order 1 in eta, so only the eta-derivative is O(1) | `\pa_{z,\eta}\xi_\pm` changed to `\pa_\eta\xi_\pm` |
+| 9 (hj:thm:travelling) | yes: G~ is only defined near x-bar, and P v for v in C^{-infty}(O_1) needed a definition | statement now gives neighbourhoods O ⋐ O_1, with G~ defined in O_1, and u ∈ I^m(O_1, G~∩O_1; Ω^{1/2}) with compact support in O_1, extended by zero; proof defines Pv mod C^∞ on O_1 by patching P(χ_x v) (pseudolocality, partition of unity); smooth correction w taken in C_c^∞(O_1) |
+| 10 (11-index L484-487) | yes | now requires b smooth into \Lin(L^2) (inversion is smooth/analytic, f smooth into \Lin(L^2)) and uses continuity of the trilinear map Ψ^{-∞}×\Lin(L^2)×Ψ^{-∞}→Ψ^{-∞} |
+| 11 (index:rem:classifying) | yes | preview now shows G^{-∞}_T(S^1×Y;E) → G^0_T(S^1,Y;E) → Q with a \cref to bott:thm:classifying; explains that Q is the full-symbol group (leading term a pointed winding-zero loop, higher terms a vector space), not a loop group, with [X;Q] ≅ K~^0(X) the analogue of G^{-∞}_{(1),0} |
+| 12 (bott:prop:even-sl, proj-model) | yes | even-sl: for general X the map is defined on projection data modulo the moves of proj-model(i); only for compact X does it define K_c^0(R^{2n}×X) → K^0(X). Atiyah-K Ch. II citation replaced: the converse (same class ⇒ related by moves after stabilization) is stated as the standard picture of K_0(C_0(M)), not proved, with a plain-text Notes reference to Rørdam–Larsen–Laustsen, Ch. 4 (not in bibliography.tex). bott:rem:sl-iso-general now notes that for non-compact X the even map must first be defined on all of K_c^0 |
+| 13 (bott:thm:classifying) | yes | the lifting criterion is now item (iv) (for connected X, a smooth q: X → Q equals Φ∘f for a smooth f: X → G^0_T iff [q] = 0 in K~^0(X)); the proof paragraph is relabelled (iv); the Question/Answer points to (iv) |
+| 14 (product:lem:fibre-bounds(ii)) | yes | (ii) strengthened to joint smoothness in (y,r,η̂) ∈ O×[0,1)×S^{b-1}, with bounds for ∂_y^γ ∂_r^j R (R a product of rotation fields Ω_il); proof added (y-derivatives keep the form of b; Ω_il acts as q_i∂_{q_l}-q_l∂_{q_i}, smooth on RC V and tangent to the boundary); Step 2 of product:thm:composition now cites the joint smoothness. Not edited (outside my files): 15-eta.tex L1435-1437 uses only "r ↦ k(y,η̂/r) smooth" to conclude classicality and should say jointly smooth in (y,r,η̂) |

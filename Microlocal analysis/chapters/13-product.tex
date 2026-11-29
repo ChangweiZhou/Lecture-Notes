@@ -1881,9 +1881,12 @@ Let $k\in S^{m,m'}(O;Z;E_0,F_0)$ and $K\subset O$ compact.
 \ang\eta^{-m+|\beta|}\pa_y^\gamma\pa_\eta^\beta k(y,\eta),\quad y\in K,\ \eta\in\R^b,
 \end{equation*}
 is bounded in $\Psido{m'-m+|m-|\beta||}(Z;E_0,F_0)$.
-\item If $k$ is classical, then for $\hat\eta\in\Sphere^{b-1}$ the family
-$r^mk(y,\hat\eta/r)$ is smooth in $r\in[0,1)$ with values in
-$\Psido\infty(Z;E_0,F_0)$, its $j$-th derivative in $r$ being bounded in
+\item If $k$ is classical, then the family $r^mk(y,\hat\eta/r)$ is smooth jointly in
+$(y,r,\hat\eta)\in O\times[0,1)\times\Sphere^{b-1}$ with values in
+$\Psido\infty(Z;E_0,F_0)$. More precisely, for $y\in K$ the derivatives
+$\pa_y^\gamma\pa_r^jR\,\bigl(r^mk(y,\hat\eta/r)\bigr)$, where $R$ is any product of the
+rotation vector fields $\Omega_{il}=\hat\eta_i\pa_{\hat\eta_l}-\hat\eta_l\pa_{\hat\eta_i}$
+(which span the tangent spaces of $\Sphere^{b-1}$), are bounded in
 $\Psido{m'-m+|m|+j}(Z;E_0,F_0)$. In particular
 \begin{equation}\label{product:eq:base-limit}
 \beta(k)(y,\eta)=\lim_{t\to\infty}t^{-m}k(y,t\eta)
@@ -1909,7 +1912,14 @@ smooth function of $\zeta\in\RC U$, $1/|q|=r\ang\zeta$ and $q/|q|=\hat\eta$, whi
 where $|q|$ is bounded we have $r\ang\zeta\ge c>0$ and
 $|\pa_rq|=|q|/r\le C\ang\zeta$. In either case each $r$-derivative produces at
 most a factor $\ang\zeta$ (also when it falls on $(1+r^2\ang\zeta^2)^{m/2}$), which
-gives the stated bounds; setting $r=0$ gives $\ang\zeta^{m'-m}b(\zeta,\infty\hat\eta)$,
+gives the stated bounds for $\pa_r^j$. The other derivatives cost nothing: $b$
+depends smoothly on $(z,y)$, so $\pa_y^\gamma b$ is of the same form as $b$; and
+since $q=\hat\eta/(r\ang\zeta)$, the rotation field $\Omega_{il}$ in $\hat\eta$ acts on
+$b(\zeta,q)$ as $q_i\pa_{q_l}-q_l\pa_{q_i}$, which is homogeneous of degree $0$ in $q$
+and so extends to a smooth vector field on $\RC V$, tangent to $\pa\RC V$. Hence
+$\Omega_{il}b$ is again smooth on $\RC U\times\RC V$, and the argument for $\pa_r^j$
+applies to $\pa_y^\gamma Rb$ for every $\gamma$ and $R$, which gives the joint
+smoothness and the bounds. Setting $r=0$ gives $\ang\zeta^{m'-m}b(\zeta,\infty\hat\eta)$,
 which is the symbol $\sigma_V(a)(\cdot,\hat\eta)$ of order $m'-m$, classical since
 $b$ is smooth on $\RC U\times SV$. The smooth parts are classical in $\eta$ by
 (a).
@@ -2150,8 +2160,8 @@ pieces, say $\psi_pk_1\psi_q$, has a smooth kernel, then the product has kernel
 $(z,z')\mapsto(k_2(y,\eta)^t(\psi_pk_1\psi_q)(z,\cdot))(z')$, which by
 \cref{product:lem:fibre-bounds} is a classical symbol of order $m_1+m_2$ in $\eta$
 with values in $\CI(Z^2)$: the factor $\ang\eta^{m_2}$ comes from (i), and
-classicality from (ii), since the smooth kernel absorbs the loss of orders in the
-$r$-derivatives. If both pieces are near the diagonal but $\supp\psi_p$ and
+classicality from the joint smoothness in $(y,r,\hat\eta)$ in (ii), since the
+smooth kernel absorbs the loss of orders in the $r$-derivatives. If both pieces are near the diagonal but $\supp\psi_p$ and
 $\supp\psi_s$ are far apart then the product vanishes by the choice of supports.
 Summing all pieces proves the claim.
 
