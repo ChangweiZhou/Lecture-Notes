@@ -4,9 +4,9 @@ TEXDIR := Lecture draft
 BUILDDIR := tmp/pdfs
 PDFDIR := output/pdf
 
-.PHONY: all as aps hochschild microlocal clean
+.PHONY: all as aps hochschild mn bg microlocal clean
 
-all: as aps hochschild microlocal
+all: as aps hochschild mn bg microlocal
 
 as:
 	mkdir -p "$(BUILDDIR)/as" "$(PDFDIR)"
@@ -22,6 +22,16 @@ hochschild:
 	mkdir -p "$(BUILDDIR)/hochschild" "$(PDFDIR)"
 	$(LATEXMK) $(FLAGS) -outdir="$(BUILDDIR)/hochschild" "$(TEXDIR)/Hochschild homology of b-pseudodifferential operators.tex"
 	cp "$(BUILDDIR)/hochschild/Hochschild homology of b-pseudodifferential operators.pdf" "$(PDFDIR)/Hochschild homology of b-pseudodifferential operators.pdf"
+
+mn:
+	mkdir -p "$(BUILDDIR)/mn" "$(PDFDIR)"
+	$(LATEXMK) $(FLAGS) -outdir="$(BUILDDIR)/mn" "$(TEXDIR)/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).tex"
+	cp "$(BUILDDIR)/mn/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).pdf" "$(PDFDIR)/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).pdf"
+
+bg:
+	mkdir -p "$(BUILDDIR)/bg" "$(PDFDIR)"
+	$(LATEXMK) $(FLAGS) -outdir="$(BUILDDIR)/bg" "$(TEXDIR)/Hochschild homology of pseudodifferential symbols (Brylinski-Getzler notes).tex"
+	cp "$(BUILDDIR)/bg/Hochschild homology of pseudodifferential symbols (Brylinski-Getzler notes).pdf" "$(PDFDIR)/Hochschild homology of pseudodifferential symbols (Brylinski-Getzler notes).pdf"
 
 microlocal:
 	mkdir -p "$(BUILDDIR)/microlocal" "$(PDFDIR)"

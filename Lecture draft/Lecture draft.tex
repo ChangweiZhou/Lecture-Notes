@@ -5,14 +5,12 @@
 \usepackage{mathpazo}
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
-\usepackage{graphicx}
-\graphicspath{{Lecture draft/}}
 \usepackage{tikz-cd}
-\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,positioning,patterns}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,decorations.markings,positioning,patterns}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Notes on the b-Calculus and the APS Index Theorem},
-  pdfauthor={Changwei Zhou}
+  pdfauthor={Based on lectures by Paul Loya; notes taken by Changwei Zhou}
 }
 
 \DeclareMathOperator{\Tr}{Tr}
@@ -35,7 +33,7 @@
 \newenvironment{answer}{\begin{proof}[Answer]}{\end{proof}}
 
 \title{Notes on the b-Calculus and the APS Index Theorem}
-\author{Changwei Zhou}
+\author{Based on lectures by Paul Loya\\[2pt] \small Notes taken by Changwei Zhou}
 \date{}
 
 \begin{document}
@@ -54,6 +52,11 @@
 \clearpage
 \pagenumbering{arabic}
 \setcounter{page}{1}
+
+These notes originate in Paul Loya's lectures on the b-calculus; the
+sections on the b-heat kernel, the eta invariant, and the heat proof of
+the APS theorem were written in 2026 to complete the material, since the
+original Lectures 20--24 were never transcribed.
 
 The argument is organized by dependency.  We first isolate the failure of
 closed-manifold Fredholm theory on a cylinder.  We then construct the
@@ -161,8 +164,13 @@ This proves elliptic regularity because \(Q\) gains \(m\) derivatives and
 \(R_L\) is smoothing. On a closed manifold, a smoothing operator factors
 through \(H^{s+N}\hookrightarrow H^s\), which is compact by Rellich's
 lemma. Thus \(P\) is invertible modulo compact operators and is Fredholm
-by Atkinson's theorem. The orthogonal complement of its closed range is
-\(\ker P^*\), giving the cokernel statement.
+by Atkinson's theorem. Its range in \(H^{s-m}\) is closed. Under the
+\(L^2\) pairing, which identifies the dual of \(H^{s-m}\) with
+\(H^{m-s}\), the annihilator of the range is
+\(\{v\in H^{m-s}:P^*v=0\}\), and this is \(\ker P^*\subset C^\infty\) by
+elliptic regularity for \(P^*\). Thus \(\operatorname{coker}P\cong\ker
+P^*\), and \(\ker P^*\) is a complement of the range that is
+\(L^2\)-orthogonal to it (in general not \(H^{s-m}\)-orthogonal).
 \end{proof}
 
 The analytic index
@@ -194,9 +202,17 @@ Let \(G\) be the generalized inverse of \(P\), equal to the inverse from
 \]
 Hence
 \(\operatorname{ind}P=\Tr(\Pi_0)-\Tr(\Pi_1)\).
-Subtracting these identities from the identities for \(Q\) shows that
-\((Q-G)P\) and \(P(Q-G)\) are trace class. Cyclicity gives them equal
-traces, so
+Subtracting these identities from the identities for \(Q\) gives
+\[
+ (Q-G)P=\Pi_0-S_L,\qquad P(Q-G)=\Pi_1-S_R.
+\]
+Before using cyclicity we check that \(Q-G\) itself is trace class.
+Since \(S_LG=G-QPG=G-Q(I-\Pi_1)\),
+\[
+ Q-G=Q\Pi_1-S_LG,
+\]
+a finite-rank operator plus a trace-class operator times a bounded one.
+As \(P\) is bounded, \(\Tr((Q-G)P)=\Tr(P(Q-G))\), so
 \[
  \Tr(S_L)-\Tr(S_R)
  =\Tr(\Pi_0)-\Tr(\Pi_1).
@@ -213,9 +229,10 @@ infinity, through the normal operator.
 \end{discussion}
 
 \section{From the closed index theorem to the APS formula}
+\label{sec:closed-to-APS}
 
-Let $X$ be a compact even-dimensional Riemannian manifold with boundary
-$Y$. Assume that the metric and all bundle data are of product type on a
+Let $X$ be a compact Riemannian manifold with boundary $Y$, of even
+dimension \(n=\dim X\); this \(n\) is fixed throughout. Assume that the metric and all bundle data are of product type on a
 collar $[0,1)_u\times Y$. Let $E=E^+\oplus E^-$ be a graded Hermitian
 Clifford module. Write the chiral operator as
 \[
@@ -241,6 +258,73 @@ Thus \(c(du)\) carries the \(\lambda\)-eigenspace of \(A^+\) to the
 \(-\lambda\)-eigenspace of \(A^-\). The eta invariant in the APS formula
 is always that of \(A^+\), not that of the total block operator
 \(\mathcal A\), whose two spectra cancel.
+
+\subsection{Conventions}\label{subsec:conventions}
+
+\emph{Cylinder coordinate.} The collar coordinate \(u\geq0\) is extended
+to \(u\leq0\) on the attached cylinder \((-\infty,0]_u\times Y\), and the
+compactifying boundary defining function is
+\[
+ x=e^{u},\qquad u=\log x,\qquad x\partial_x=\partial_u,\qquad
+ \frac{dx}x=du .
+\]
+The cylindrical end is \(u\to-\infty\), i.e.\ \(x\to0\). This is the only
+cylinder convention used below; the letter \(t\) is reserved for heat time.
+
+\emph{Characteristic forms.} Let \(R\) be the Riemannian curvature of
+\(\nabla^{TX}\). The Clifford connection on \(E\) has curvature
+\[
+ F^E=R^S+F^{E/S},\qquad
+ R^S(V,W)=\frac14\sum_{j,k}\langle R(V,W)e_j,e_k\rangle c(e_j)c(e_k),
+\]
+where \(R^S\) is the action of \(R\) through the spin representation and
+the \emph{twisting curvature} \(F^{E/S}\) commutes with Clifford
+multiplication. Locally \(E=S\otimes W\) with \(S\) the graded spinor
+bundle, \(W=\operatorname{Hom}_{\mathrm{Cl}}(S,E)\), and
+\(F^{E/S}=1\otimes F^W\); the \emph{relative supertrace}
+\(\operatorname{Str}_{E/S}\) on \(\operatorname{End}_{\mathrm{Cl}}(E)\) is
+the supertrace on \(W\), and is globally defined. We normalize
+\[
+ \widehat A(TX,\nabla^{TX})
+ ={\det}^{1/2}\!\left(\frac{R/4\pi i}{\sinh(R/4\pi i)}\right),
+ \qquad
+ \operatorname{ch}(E/S,\nabla^{E/S})
+ =\operatorname{Str}_{E/S}\exp\!\left(-\frac{F^{E/S}}{2\pi i}\right),
+\]
+so that the factors of \(2\pi i\) are already included; with the
+normalization of Berline--Getzler--Vergne, which omits them, every
+index formula below acquires the factor \((2\pi i)^{-n/2}\). For the spin
+Dirac operator twisted by \(W\), \(\operatorname{ch}(E/S)=\operatorname{ch}(W)\).
+We write \(\widehat A(TX)\operatorname{ch}(E/S)\) when the connections are
+understood, and \([\,\cdot\,]_{[n]}\) for the degree-\(n\) component.
+
+\emph{Calculus vocabulary.} The small calculus \(\Psi_b^m\) is defined in
+Section~\ref{sec:small-calculus}; a \emph{suspended} operator on \(Y\) is
+a translation-invariant operator on \(\mathbb R\times Y\), equivalently,
+after Fourier transform in \(\mathbb R\), a parameter-dependent family on
+\(Y\) (Section~\ref{sec:normal-op}). An \emph{index set} is a discrete set
+\(\mathcal E\subset\mathbb C\times\mathbb N_0\) with
+\(\operatorname{Re}z\to\infty\) along it, closed under
+\((z,k)\mapsto(z,k-1),(z+1,k)\); an \emph{index family} assigns an index
+set to each boundary hypersurface, and a function is polyhomogeneous with
+that index family if it has expansions
+\(\sum_{(z,k)\in\mathcal E}\rho^z(\log\rho)^ka_{z,k}\) at each face. The
+\emph{full calculus} consists of the sums of small-calculus operators and
+operators whose kernels are polyhomogeneous on \(X_b^2\) with prescribed
+index families. Following Melrose, an operator is \emph{residual}, or
+lies in \(\Psi_b^{-\infty,\mathcal E}(X)\), if its kernel has no
+singularity at the lifted diagonal: it is smooth up to \(\mathrm{ff}\) and
+polyhomogeneous at \(\mathrm{lb}\), \(\mathrm{rb}\) with index sets
+\(\mathcal E_{\mathrm{lb}},\mathcal E_{\mathrm{rb}}\)
+\cite[Chapters~4--5]{Melrose}. Its normal operator, the restriction to
+\(\mathrm{ff}\), need not vanish; when it does, the kernel vanishes at
+\(\mathrm{ff}\) and we say the residual operator has \emph{zero normal
+operator}. A \emph{generalized b-Laplacian} is a
+second-order b-differential operator \(L\) with
+\({}^b\sigma_2(L)(\zeta)=|\zeta|^2_g\operatorname{Id}\) for a b-metric
+\(g\); it is of \emph{product type} if near \(\partial X\) it equals
+\(-(x\partial_x)^2+L_\partial\) with \(L_\partial\) independent of \(x\),
+as \(\mathcal D^2\) is under the present assumptions.
 
 \subsection{Closed manifolds}
 
@@ -274,7 +358,7 @@ for every $t>0$. The local heat expansion then gives
 
 \subsection{The cylindrical end}
 
-Attach $(-\infty,0]\times Y$ to $X$ and extend (P) and
+Attach $(-\infty,0]_u\times Y$ to $X$ and extend \(P\) and
 \(\mathcal D\) by their product formulas. The resulting complete manifold
 is denoted $X_\infty$. The
 operator
@@ -288,15 +372,87 @@ is Fredholm precisely when $A^+$ is invertible. Expand a section in an
 eigenbasis of \(A^+\). On the mode with eigenvalue \(\lambda\), the operator
 on the end reduces to \(\partial_u+\lambda\). A spectral gap gives uniform
 exponential estimates.
-If \(0\in\operatorname{spec}(A^+)\), translates of a fixed cutoff in a zero
-mode form a Weyl sequence at zero.
+If \(0\in\operatorname{spec}(A^+)\), translates of a \emph{fixed} cutoff
+in a zero mode do not suffice: \(D^+\) applied to each translate has the
+same nonzero norm. Instead let \(\phi_0\in\ker A^+\) be a unit
+vector, fix \(0\neq\chi\in C_c^\infty((-1,-\tfrac12))\), and put
+\[
+ w_R(u,y)=R^{-1/2}\chi(u/R)\phi_0(y),\qquad R\geq1 .
+\]
+Then \(\lVert w_R\rVert_{L^2}=\lVert\chi\rVert_{L^2}\),
+\(\lVert w_R\rVert_{H^1}\) is bounded,
+\(D^+w_R=R^{-3/2}c(du)\chi'(u/R)\phi_0\) has norm
+\(R^{-1}\lVert\chi'\rVert_{L^2}\to0\), and \(w_R\rightharpoonup0\)
+because the supports \(\{-R<u<-R/2\}\) escape. If \(D^+\) were Fredholm,
+a parametrix would give \(w=QD^+w+Kw\) with \(Q\) bounded and \(K\)
+compact, so \(\lVert w_R\rVert\leq C\lVert D^+w_R\rVert+\lVert Kw_R\rVert\to0\),
+a contradiction. Thus \(\{w_R\}\) is a Weyl sequence at zero and
+\(D^+\) is not Fredholm.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.78\textwidth]{drawing38.png}
-\caption[Cylinder compactification]{The infinite cylinder becomes a boundary hypersurface under
-\(x=e^{-t}\).  The original compact piece is on the right; translation
-along the attached cylinder becomes dilation toward \(x=0\).}
+\begin{tikzpicture}[>=Latex,thick,font=\small,
+ cpiece/.pic={
+  \draw[fill=gray!8]
+    (0,.75) .. controls (1.2,.75) and (1.5,1.2) .. (2.6,1.15)
+    .. controls (3.9,1.08) and (3.9,-1.08) .. (2.6,-1.15)
+    .. controls (1.5,-1.2) and (1.2,-.75) .. (0,-.75);
+  \draw[fill=white] (1.55,.1) .. controls (1.95,-.38) and (2.6,-.38) .. (3.0,.1)
+    .. controls (2.6,.3) and (1.95,.3) .. cycle;
+  \draw (1.55,.1) .. controls (1.42,.16) .. (1.4,.24);
+  \draw (3.0,.1) .. controls (3.13,.16) .. (3.15,.24);
+  \node at (2.3,.75) {\(X\)};
+ },
+ xsec/.style={blue!70!black}]
+ % ---------- top: the complete manifold X_infty ----------
+ \begin{scope}[yshift=3.6cm]
+  \fill[blue!4] (-6.3,-.75) rectangle (0,.75);
+  \draw (-5.6,.75)--(0,.75) (-5.6,-.75)--(0,-.75);
+  \draw[dashed] (-6.4,.75)--(-5.6,.75) (-6.4,-.75)--(-5.6,-.75);
+  \pic {cpiece};
+  \foreach \k/\p in {0/0,-1/-1.35,-2/-2.7,-3/-4.05,-4/-5.4}{
+    \draw[xsec] (\p,.75) arc[start angle=90,end angle=270,
+      x radius=.2,y radius=.75];
+    \draw[xsec,densely dashed,thin] (\p,-.75) arc[start angle=-90,
+      end angle=90,x radius=.2,y radius=.75];
+    \node[font=\footnotesize,below] at (\p,-.78) {\(u=\k\)};
+  }
+  \node[above] at (-1.3,.75) {\((-\infty,0]_u\times Y\)};
+  \draw[->,thin] (-4.0,1.0)--(-5.8,1.0) node[left,font=\footnotesize]
+    {\(u\to-\infty\)};
+  \node[anchor=west] at (3.9,0) {\(X_\infty\)};
+ \end{scope}
+ % ---------- arrow between rows ----------
+ \draw[->] (-4.55,2.45)--(-4.55,1.65) node[midway,right] {\(x=e^{u}\)};
+ % ---------- bottom: the compactification ----------
+ \fill[blue!4] (-6,-.75) rectangle (0,.75);
+ \draw (-6,.75)--(0,.75) (-6,-.75)--(0,-.75);
+ \pic {cpiece};
+ % cross-sections u=0,-1,-2,-3,-4 drawn at -6+6x, x=e^u
+ \foreach \p in {0,-3.793,-5.188,-5.701,-5.890}{
+   \draw[xsec] (\p,.75) arc[start angle=90,end angle=270,
+     x radius=.2,y radius=.75];
+   \draw[xsec,densely dashed,thin] (\p,-.75) arc[start angle=-90,
+     end angle=90,x radius=.2,y radius=.75];
+ }
+ \draw[red!70!black,very thick,fill=red!8] (-6,0) ellipse (.2 and .75);
+ \node[font=\footnotesize,below] at (0,-.78) {\(x=1\)};
+ \node[font=\footnotesize,below] at (-3.793,-.78) {\(x=e^{-1}\)};
+ \node[font=\footnotesize,below] at (-5.188,-.78) {\(x=e^{-2}\)};
+ \node[red!70!black,anchor=east,align=right] at (-6.3,0)
+   {\(\{x=0\}\)\\\(\cong Y\)};
+ \node[above] at (-1.9,.75) {collar \([0,1)_x\times Y\)};
+ \node[anchor=west] at (3.9,0) {\(\overline{X}_\infty\)};
+\end{tikzpicture}
+\caption[Cylinder compactification]{Top: the complete manifold
+\(X_\infty\), with the cylinder \((-\infty,0]_u\times Y\) attached to the
+compact manifold \(X\) and running off to the left; the cross-sections
+\(u=0,-1,\dots,-4\) are equally spaced.  Bottom: under \(x=e^{u}\) the same
+cross-sections accumulate at \(x=0\), and in the compactification
+\(\overline{X}_\infty\) (diffeomorphic to \(X\)) the end \(u\to-\infty\)
+becomes the boundary hypersurface \(\{x=0\}\cong Y\).  Translation
+\(u\mapsto u-c\) along the cylinder becomes the dilation \(x\mapsto
+e^{-c}x\) toward \(x=0\).}
 \end{figure}
 
 Although $D^+$ is Fredholm when $A^+$ is invertible, the two heat
@@ -305,23 +461,30 @@ translation invariant to leading order on the infinite cylinder. Their
 graded difference is handled by the $b$-trace introduced below.
 
 For $\Re s$ large, define the eta function
-\[
+\begin{equation}\label{eq:eta-def}
  \eta_{A^+}(s)=\sum_{\lambda\in\operatorname{spec}(A^+)\setminus\{0\}}
    \operatorname{sgn}(\lambda)|\lambda|^{-s}.
-\]
-Its Mellin representation is
-\[
+\end{equation}
+Since \(\int_0^\infty t^{(s-1)/2}\lambda e^{-t\lambda^2}dt
+=\Gamma(\tfrac{s+1}2)\operatorname{sgn}(\lambda)|\lambda|^{-s}\), it has the
+Mellin representation
+\begin{equation}\label{eq:eta-mellin}
  \eta_{A^+}(s)=\frac{1}{\Gamma\!\left(\frac{s+1}{2}\right)}
  \int_0^\infty t^{(s-1)/2}\Tr(A^+e^{-t(A^+)^2})\,dt.
-\]
-The right side extends meromorphically and is regular at $s=0$. With
-$h=\dim\ker A^+$, the Atiyah--Patodi--Singer formula is
+\end{equation}
+The right side extends meromorphically and is regular at $s=0$; this is
+proved in Section~\ref{sec:eta} (Theorem~\ref{thm:eta-regular}). With
+$h=\dim\ker A^+$, the Atiyah--Patodi--Singer formula \cite{APS} is
 \[
  \operatorname{ind}D_{\mathrm{APS}}^+
  =\int_X
   \left[\widehat A(TX)\operatorname{ch}(E/S)\right]_{[n]}
   -\frac{\eta_{A^+}(0)+h}{2}.
 \]
+Here \(D^+_{\mathrm{APS}}\) is \(D^+\) acting on sections \(\phi\) that
+satisfy the APS spectral boundary condition
+\(\Pi_{\geq0}(A^+)(\phi|_Y)=0\); this realization is defined precisely in
+Section~\ref{sec:APS-realization}.
 When $A^+$ is invertible, $h=0$, and this equals the $L^2$ index on
 $X_\infty$.
 
@@ -336,8 +499,9 @@ difficulty into a translation-invariant form. On the compact manifold
 with boundary, the APS condition is the nonlocal projection determined by
 the spectrum of \(A^+\). On the cylinder, the same condition is encoded by
 square integrability. Indeed, on an \(A^+\)-eigenvector with eigenvalue
-\(\lambda\), the equation \((\partial_u+A^+)u=0\) becomes an elementary ODE,
-and exactly one spectral half gives decaying solutions on the outward end.
+\(\lambda\), the equation \((\partial_u+A^+)\phi=0\) has the solution
+\(e^{-\lambda u}\phi(0)\), which decays as \(u\to-\infty\) exactly when
+\(\lambda<0\): one spectral half gives decaying solutions on the end.
 Thus the APS projection and the \(L^2\) condition select the same boundary
 data. The remaining translation-invariant part is what the normal operator
 and the \(b\)-trace measure.
@@ -351,7 +515,11 @@ A smooth $n$-manifold with corners is locally modelled on
  \qquad 0\leq k\leq n,
 \]
 with smooth transition maps in the usual extension sense. A boundary
-hypersurface is a connected codimension-one boundary face. At a point
+hypersurface is a connected codimension-one boundary face; following
+\cite[Lecture~2, \S1]{MelroseBlowup}, every boundary hypersurface \(H\) is
+required to be embedded, i.e.\ \(H=\{\rho_H=0\}\) for some
+\(\rho_H\in C^\infty(X)\) with \(\rho_H\geq0\) and \(d\rho_H\neq0\) on
+\(H\). At a point
 $p$, the codimension is the number of independent boundary defining
 functions that vanish at $p$.
 
@@ -364,11 +532,14 @@ $S^+NS$. The blow-down map
 is a diffeomorphism away from the new boundary hypersurface and
 collapses that hypersurface onto $S$.
 
-For a compact manifold $X$ with boundary, the $b$-double space is
+For a compact manifold $X$ with connected boundary, the $b$-double space is
 \[
  X_b^2=[X^2;\partial X\times\partial X].
 \]
-Its boundary hypersurfaces are the front face $\mathrm{ff}$ and the
+If \(\partial X\) has components \(H_1,\ldots,H_N\), one blows up only the
+mutually disjoint products \(H_j\times H_j\), so that
+\(X_b^2=[X^2;H_1\times H_1;\ldots;H_N\times H_N]\), independently of the
+order \cite[(2.28), (2.29)]{MelroseBlowup}. Its boundary hypersurfaces are the front face $\mathrm{ff}$ and the
 lifts $\mathrm{lb}$ and $\mathrm{rb}$ of
 $\partial X\times X$ and $X\times\partial X$. The lifted diagonal
 $\Delta_b$ is the closure of the interior diagonal.
@@ -406,11 +577,53 @@ so that $\Delta_b=\{z=0,\;Y=0\}$.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.48\textwidth]{drawing5.png}
-\caption[Blow-up of the boundary corner]{Blowing up the boundary corner replaces one point of approach by
-the quarter-sphere of inward normal directions.  Projective coordinates
-on this front face retain the limiting ratio \(x/x'\); the lifted diagonal
-meets it transversely.}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \begin{scope}
+  \fill[gray!8] (0,0) rectangle (3.2,3.2);
+  \draw[->] (0,0)--(3.5,0) node[right] {\(x\)};
+  \draw[->] (0,0)--(0,3.5) node[above] {\(x'\)};
+  \draw[blue!70!black,very thick] (0,0)--(3.0,3.0)
+    node[above right,inner sep=1pt] {\(\Delta\)};
+  \fill[red!70!black] (0,0) circle (2.5pt);
+  \node[red!70!black,below left,inner sep=1pt] at (0,0) {\((0,0)\)};
+  \node at (1.6,-.85) {\([0,\infty)^2_{x,x'}\)};
+ \end{scope}
+ \draw[->] (4.1,1.6)--(5.3,1.6) node[midway,above,font=\footnotesize] {blow up};
+ \begin{scope}[xshift=6.6cm]
+  \fill[gray!8] (0,1.1) arc[start angle=90,end angle=0,radius=1.1]
+    --(3.2,0)--(3.2,3.2)--(0,3.2)--cycle;
+  \draw (0,1.1)--(0,3.2) (1.1,0)--(3.2,0);
+  \draw[->,gray] (3.2,0)--(3.5,0) node[right,black] {\(x\)};
+  \draw[->,gray] (0,3.2)--(0,3.5) node[above,black] {\(x'\)};
+  \draw[red!70!black,line width=1.4pt]
+    (0,1.1) arc[start angle=90,end angle=0,radius=1.1];
+  \draw[blue!70!black,very thick] ({1.1*cos(45)},{1.1*sin(45)})--(3.0,3.0)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] ({1.1*cos(45)},{1.1*sin(45)}) circle (1.8pt);
+  % polar coordinate decorations
+  \draw[->,thin] (1.75,.42) arc[start angle=13.5,end angle=38,radius=1.8]
+    node[pos=.45,right,font=\footnotesize] {\(\theta\)};
+  \draw[->,thin] ({1.35*cos(70)},{1.35*sin(70)})--({2.25*cos(70)},{2.25*sin(70)})
+    node[above,font=\footnotesize] {\(r\)};
+  \node[red!70!black] at (.3,.3) {\(\mathrm{ff}\)};
+  \node[anchor=east] at (-.05,2.15) {\(\mathrm{lb}\)};
+  \node[anchor=north] at (2.15,-.05) {\(\mathrm{rb}\)};
+  \node at (1.6,-.85) {\(\bigl[[0,\infty)^2;\{(0,0)\}\bigr]\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[Blow-up of the boundary corner]{Left: the quadrant
+\([0,\infty)^2_{x,x'}\) of the two boundary defining functions, with the
+diagonal \(\Delta=\{x=x'\}\) and the corner \(\{x=x'=0\}\).  Right: the blow-up
+\([[0,\infty)^2;\{(0,0)\}]\), written in polar coordinates
+\(x=r\cos\theta\), \(x'=r\sin\theta\).  The corner is replaced by the front
+face \(\mathrm{ff}=\{r=0\}\), the quarter-circle of inward directions
+\(\theta\in[0,\pi/2]\); it records the limiting ratio
+\(x/x'=\cot\theta\).  The side faces \(\mathrm{lb}\) and \(\mathrm{rb}\) are
+the lifts of \(\{x=0\}\) and \(\{x'=0\}\) (the ends \(\theta=\pi/2\) and
+\(\theta=0\) of \(\mathrm{ff}\)), and the lifted diagonal
+\(\Delta_b\) meets \(\mathrm{ff}\) transversally at the interior point
+\(\theta=\pi/4\).}
+\label{fig:blowup-corner}
 \end{figure}
 
 \begin{question}
@@ -431,16 +644,17 @@ boundary faces.
 
 \subsection{A one-dimensional model}
 
-On the full cylinder \(\mathbb R_t\), consider
+On the full line \(\mathbb R_u\), consider
 \[
- P=-\partial_t^2+\epsilon^2,\qquad \epsilon>0.
+ P=-\partial_u^2+\epsilon^2,\qquad \epsilon>0.
 \]
-Near the end \(t=-\infty\), use the compactifying coordinate \(x=e^t\).
+Near the end \(u=-\infty\), use the compactifying coordinate \(x=e^u\)
+of Section~\ref{subsec:conventions}.
 Then
 \[
- \partial_t=x\partial_x,\qquad dt=\frac{dx}{x}.
+ \partial_u=x\partial_x,\qquad du=\frac{dx}{x}.
 \]
-With respect to \(dt'=dx'/x'\), the inverse of \(P\) has kernel
+With respect to \(du'=dx'/x'\), the inverse of \(P\) has kernel
 \[
  K_{P^{-1}}(x,x')
  =\frac{1}{2\epsilon}
@@ -455,28 +669,138 @@ On $X_b^2$ this kernel is conormal to $\Delta_b$, smooth across the
 front face away from $\Delta_b$, and vanishes to order $\epsilon$ at
 $\mathrm{lb}$ and $\mathrm{rb}$. This model explains why the
 $b$-calculus resolves the simultaneous limit $x,x'\to0$ while retaining
-the translation-invariant variable $\log(x/x')$.
+the translation-invariant variable $\log(x/x')$; see
+Figure~\ref{fig:model-kernel}.
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[c]{.29\textwidth}
- \centering
- \includegraphics[width=\linewidth]{drawing15.png}
-\end{minipage}\hfill
-\begin{minipage}[c]{.29\textwidth}
- \centering
- \includegraphics[width=\linewidth]{drawing16.png}
-\end{minipage}\hfill
-\begin{minipage}[c]{.29\textwidth}
- \centering
- \includegraphics[width=\linewidth]{drawing18.png}
-\end{minipage}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- (a) the kernel on X_b^2 ----------
+ \begin{scope}
+  \def\R{1.1}\def\W{3.4}
+  \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+    --(\W,0)--(\W,\W)--(0,\W)--cycle;
+  \foreach \a in {10,22,34,56,68,80}
+    \draw[gray!55,thin] (\a:\R)--({\a}:{min(\W/cos(\a),\W/sin(\a))});
+  \draw (0,\R)--(0,\W) (\R,0)--(\W,0);
+  \draw[red!70!black,line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+  \draw[blue!70!black,very thick] (45:\R)--(\W,\W)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] (45:\R) circle (1.6pt);
+  \draw[->,gray] (\W,0)--(\W+.3,0) node[right,black] {\(x\)};
+  \draw[->,gray] (0,\W)--(0,\W+.3) node[above,black] {\(x'\)};
+  \node[anchor=east] at (-.05,2.4) {\(\mathrm{lb}\)};
+  \node[anchor=north] at (2.4,-.05) {\(\mathrm{rb}\)};
+  \node[red!70!black,anchor=north east,inner sep=1pt] at (45:{\R-.05}) {\(\mathrm{ff}\)};
+  \node[fill=gray!8,inner sep=1pt,font=\footnotesize] at (1.0,2.75)
+    {\(\tfrac1{2\epsilon}\bigl(\tfrac{x}{x'}\bigr)^{\epsilon}\)};
+  \node[fill=gray!8,inner sep=1pt,font=\footnotesize] at (2.75,.95)
+    {\(\tfrac1{2\epsilon}\bigl(\tfrac{x'}{x}\bigr)^{\epsilon}\)};
+  \node at (1.7,-.85) {(a) \(K_{P^{-1}}\) on \(X_b^2\)};
+ \end{scope}
+ % ---------- (b) restriction to ff ----------
+ \begin{scope}[xshift=7.6cm,yshift=.35cm]
+  \draw[->,gray] (-3,0)--(3.1,0) node[right,black] {\(z\)};
+  \draw[->,gray] (0,0)--(0,2.4);
+  \draw[red!70!black,very thick,domain=-2.9:0,samples=40]
+    plot (\x,{1.8*exp(.8*\x)});
+  \draw[red!70!black,very thick,domain=0:2.9,samples=40]
+    plot (\x,{1.8*exp(-.8*\x)});
+  \fill[blue!70!black] (0,1.8) circle (1.8pt);
+  \node[anchor=east,font=\footnotesize] at (-.08,1.95) {\(\tfrac1{2\epsilon}\)};
+  \draw[blue!70!black,thin] (0,-.08)--(0,.08);
+  \node[blue!70!black,below,font=\footnotesize] at (0,-.05) {\(0\)};
+  \draw[<-,thin] (.07,1.82)--(.55,2.15) node[right,font=\footnotesize,inner sep=1pt] {kink at \(\Delta_b\)};
+  \node[font=\footnotesize] at (-1.6,1.05) {\(\tfrac{e^{\epsilon z}}{2\epsilon}\)};
+  \node[font=\footnotesize] at (1.6,1.05) {\(\tfrac{e^{-\epsilon z}}{2\epsilon}\)};
+  \node[font=\footnotesize,below] at (-2.5,-.05) {\(\to\mathrm{lb}\)};
+  \node[font=\footnotesize,below] at (2.5,-.05) {\(\to\mathrm{rb}\)};
+  \node at (0,-1.2) {(b) \(e^{-\epsilon|z|}/(2\epsilon)\) along \(\mathrm{ff}\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[The model kernel on the b-double space]{The inverse of
+\(P=-\partial_u^2+\epsilon^2\) as a kernel on \(X_b^2\).  (a) The kernel
+depends only on \(z=\log(x/x')\), so it is constant on the grey level sets
+of \(z\); it equals \((x/x')^\epsilon/(2\epsilon)\) on the side
+\(x\leq x'\) of \(\Delta_b\) containing \(\mathrm{lb}\) and
+\((x'/x)^\epsilon/(2\epsilon)\) on the side containing \(\mathrm{rb}\).
+Hence it is \(O(\rho_{\mathrm{lb}}^\epsilon)\) at \(\mathrm{lb}\) and
+\(O(\rho_{\mathrm{rb}}^\epsilon)\) at \(\mathrm{rb}\).  (b) Its restriction
+to \(\mathrm{ff}\), as a function of \(z\in\mathbb R\), is
+\(e^{-\epsilon|z|}/(2\epsilon)\): smooth away from \(z=0\), and Lipschitz
+with a kink (a jump of \(\partial_z\)) at \(z=0\), where \(\Delta_b\) meets
+\(\mathrm{ff}\).  Thus the kernel is conormal to \(\Delta_b\) and smooth up
+to \(\mathrm{ff}\) away from \(\Delta_b\).}
+\label{fig:model-kernel}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- (a) the (x,x') quadrant ----------
+ \begin{scope}
+  \draw[->] (0,0)--(2.9,0) node[right] {\(x\)};
+  \draw[->] (0,0)--(0,2.9) node[above] {\(x'\)};
+  \foreach \a in {18,31,59,72}
+    \draw[gray!60,thin] (0,0)--(\a:2.55);
+  \draw[blue!70!black,very thick] (0,0)--(45:2.75)
+    node[above right,inner sep=1pt] {\(z=0\)};
+  \node[fill=white,inner sep=1pt] at (.62,1.5) {\(z<0\)};
+  \node[fill=white,inner sep=1pt] at (1.5,.62) {\(z>0\)};
+  \draw[->,red!70!black,thin] (84:2.3) arc[start angle=84,end angle=6,
+    radius=2.3];
+  \node[red!70!black,font=\footnotesize,anchor=west] at (24:2.35)
+    {\(z\) increases};
+  \node at (1.3,-.8) {(a) \(z=\log(x/x')\)};
+ \end{scope}
+ % ---------- (b) poles and the real contour ----------
+ \begin{scope}[xshift=6.2cm,yshift=1.4cm]
+  \draw[->,gray] (-1.75,0)--(1.75,0) node[right,black] {\(\operatorname{Re}\lambda\)};
+  \draw[->,gray] (0,-1.6)--(0,1.75) node[above,black] {\(\operatorname{Im}\lambda\)};
+  \draw[blue!70!black,very thick,
+    postaction={decorate},decoration={markings,
+    mark=at position .7 with {\arrow{Latex}}}] (-1.65,0)--(1.65,0);
+  \foreach \y/\l in {.85/{i\epsilon},-.85/{-i\epsilon}}{
+    \draw[red!70!black,line width=1.1pt] (-.09,\y-.09)--(.09,\y+.09)
+      (-.09,\y+.09)--(.09,\y-.09);
+    \node[red!70!black,right] at (.1,\y) {\(\l\)};
+  }
+  \node[blue!70!black,below,font=\footnotesize] at (-1.2,0) {\(\lambda\in\mathbb R\)};
+  \node at (0,-2.2) {(b) poles of \(I(P,\lambda)^{-1}\)};
+ \end{scope}
+ % ---------- (c) closing the contour ----------
+ \begin{scope}[xshift=10.9cm,yshift=1.4cm]
+  \draw[->,gray] (-1.75,0)--(1.75,0) node[right,black] {\(\operatorname{Re}\lambda\)};
+  \draw[->,gray] (0,-1.6)--(0,1.75) node[above,black] {\(\operatorname{Im}\lambda\)};
+  \draw[blue!70!black,very thick,postaction={decorate},
+    decoration={markings,mark=at position .25 with {\arrow{Latex}},
+    mark=at position .7 with {\arrow{Latex}}}]
+    (-1.35,.04)--(1.35,.04) arc[start angle=0,end angle=180,radius=1.35];
+  \draw[red!70!black,very thick,dashed,postaction={decorate},
+    decoration={markings,mark=at position .7 with {\arrow{Latex}}}]
+    (1.35,-.04) arc[start angle=0,end angle=-180,radius=1.35];
+  \foreach \y/\l in {.65/{i\epsilon},-.65/{-i\epsilon}}{
+    \draw[line width=1.1pt] (-.09,\y-.09)--(.09,\y+.09)
+      (-.09,\y+.09)--(.09,\y-.09);
+    \node[right,font=\footnotesize] at (.1,\y) {\(\l\)};
+  }
+  \node[blue!70!black,font=\footnotesize] at (-1.4,1.3) {\(z>0\)};
+  \node[red!70!black,font=\footnotesize] at (-1.4,-1.3) {\(z<0\)};
+  \node at (0,-2.2) {(c) closing the contour};
+ \end{scope}
+\end{tikzpicture}
 \caption[Projective and Mellin pictures of the one-dimensional model]{
-Left: the projective variable separates the regions \(z<0\), \(z=0\),
-and \(z>0\), where \(z=\log(x/x')\).  Center and right: the poles
-\(\lambda=\pm i\epsilon\) determine which residue is enclosed when the
-Fourier--Mellin contour is closed.  The two residues give the two branches
-of \(e^{-\epsilon|z|}/(2\epsilon)\).}
+(a) In the \((x,x')\) quadrant the variable \(z=\log(x/x')=u-u'\) is
+constant on rays through the corner (grey); the diagonal \(z=0\) separates
+\(\{z<0\}=\{x<x'\}\) from \(\{z>0\}=\{x>x'\}\), and \(z\) increases from
+\(-\infty\) on \(\{x=0\}\) to \(+\infty\) on \(\{x'=0\}\).  (b) The indicial
+family \(I(P,\lambda)=\lambda^2+\epsilon^2\) has inverse with poles at
+\(\lambda=\pm i\epsilon\), off the real integration line.  (c) In
+\(\frac1{2\pi}\int_{\mathbb R}e^{i\lambda z}(\lambda^2+\epsilon^2)^{-1}d\lambda\) the
+contour is closed in the upper half-plane for \(z>0\) (solid), enclosing
+\(\lambda=i\epsilon\), and in the lower half-plane for \(z<0\) (dashed,
+negatively oriented), enclosing \(\lambda=-i\epsilon\).  The two residues
+give the two branches of \(e^{-\epsilon|z|}/(2\epsilon)\).}
 \end{figure}
 
 \subsection{General and iterated blow-ups}
@@ -506,7 +830,58 @@ On their overlap,
  s'=s^{-1},\qquad x'=sx.
 \]
 These transition functions are smooth where \(s,s'>0\), and the front
-face is \(x=0\) in the first chart and \(x'=0\) in the second.
+face is \(x=0\) in the first chart and \(x'=0\) in the second; see
+Figure~\ref{fig:proj-charts}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \def\R{1.2}\def\W{4.2}
+ \pgfmathsetmacro{\ta}{atan(3)}  % s = 3
+ \pgfmathsetmacro{\tb}{atan(1/3)}% s' = 3
+ % U_x : x' <= 3x
+ \fill[blue!70!black,opacity=.13] (\R,0) arc[start angle=0,end angle=\ta,radius=\R]
+   --({\W/3},\W)--(\W,\W)--(\W,0)--cycle;
+ % U_{x'} : x <= 3x'
+ \fill[red!70!black,opacity=.13] (0,\R) arc[start angle=90,end angle=\tb,radius=\R]
+   --(\W,{\W/3})--(\W,\W)--(0,\W)--cycle;
+ % level sets of s
+ \foreach \a in {8,18.43,30,45,60,71.57,82}
+   \draw[gray!70,thin] (\a:\R)--({\a}:{min(\W/cos(\a),\W/sin(\a))});
+ \draw[blue!70!black,thin,dashed] (\ta:\R)--({\W/3},\W);
+ \draw[red!70!black,thin,dashed] (\tb:\R)--(\W,{\W/3});
+ \node[blue!70!black,font=\footnotesize,anchor=south] at ({\W/3},\W) {\(s=C\)};
+ \node[red!70!black,font=\footnotesize,anchor=west] at (\W,{\W/3}) {\(s'=C\)};
+ % faces
+ \draw (0,\R)--(0,\W) (\R,0)--(\W,0);
+ \draw[line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+ \node[anchor=east] at (-.05,2.7) {\(\mathrm{lb}\)};
+ \node[anchor=north] at (2.7,-.05) {\(\mathrm{rb}\)};
+ \node[anchor=north east,inner sep=1pt] at (45:{\R-.05}) {\(\mathrm{ff}\)};
+ \draw[->,gray] (\W,0)--(\W+.35,0) node[right,black] {\(x\)};
+ \draw[->,gray] (0,\W)--(0,\W+.35) node[above,black] {\(x'\)};
+ % chart labels
+ \node[blue!70!black,fill=white,inner sep=1.5pt,align=left,font=\footnotesize]
+   at (3.35,.75) {\(U_x\colon(x,s)\)};
+ \node[red!70!black,fill=white,inner sep=1.5pt,align=left,font=\footnotesize]
+   at (.95,3.45) {\(U_{x'}\colon(s',x')\)};
+ \node[fill=white,inner sep=1.5pt,font=\footnotesize] at (2.65,2.2)
+   {\(U_x\cap U_{x'}\)};
+\end{tikzpicture}
+\caption[Projective charts on the b-double space]{The two projective
+charts near the corner of \(X_b^2\) (tangential variables suppressed),
+with \(C>1\) fixed.  The chart \(U_x=\{x'\leq Cx\}\) (blue), with
+coordinates \((x,s=x'/x)\), contains \(\mathrm{rb}\) and the part of
+\(\mathrm{ff}\) where \(s\leq C\), but not \(\mathrm{lb}\); the chart
+\(U_{x'}=\{x\leq Cx'\}\) (red), with coordinates \((s'=x/x',x')\),
+contains \(\mathrm{lb}\) but not \(\mathrm{rb}\).  The grey curves are the
+level sets of \(s\); each meets \(\mathrm{ff}\) transversally in one
+point, so \(s\) restricts to a coordinate on \(\mathrm{ff}\).  In \(U_x\),
+\(\mathrm{ff}=\{x=0\}\) and \(\mathrm{rb}=\{s=0\}\); in \(U_{x'}\),
+\(\mathrm{ff}=\{x'=0\}\) and \(\mathrm{lb}=\{s'=0\}\); on the overlap
+\(s'=s^{-1}\).}
+\label{fig:proj-charts}
+\end{figure}
 
 \[
 \begin{tikzcd}[column sep=huge,row sep=large]
@@ -545,18 +920,35 @@ coordinate change lifts smoothly, and the lifted changes satisfy the
 same cocycle identities.
 \end{proof}
 
-Iterated blow-ups are used for \(X_b^3\) and \(X_{b,h}^2\). If two
-centers are disjoint or meet transversely, their blow-ups commute. If one
-center is contained in another, blowing up the smaller center first makes
-the lift of the larger one a p-submanifold. These facts justify the rule
-used below: blow up nested centers in increasing order of dimension and
-then blow up the transverse lifts.
+Iterated blow-ups are used for \(X_b^3\) and \(X_{b,h}^2\). The
+commutation results below are those of
+\cite[Lecture~2, \S\S3, 5]{MelroseBlowup}. They concern \emph{joint}
+p-submanifolds \(S,T\): near each point of \(S\cap T\) there is a single
+adapted coordinate system in which both are coordinate subspaces. For such
+a pair the lift of \(T\) to \([Z;S]\) (the preimage \(\beta^{-1}(T)\) if
+\(T\subset S\), otherwise the closure of \(\beta^{-1}(T\setminus S)\)) is
+again a p-submanifold, so both iterated blow-ups \([Z;S;T]\) and
+\([Z;T;S]\) are defined. They are canonically diffeomorphic when \(S\) and
+\(T\) are disjoint, transversal, or nested (\(S\subset T\) or
+\(T\subset S\)), and not otherwise. The case that requires care is two
+centers that intersect but are neither transversal nor nested: then
+\([Z;S;T]\) and \([Z;T;S]\) are in general different manifolds. The remedy
+used below is to blow up the intersection first: after the blow-up of
+\(S\cap T\) the lifts of \(S\) and \(T\) are disjoint, so
+\([Z;S\cap T;S;T]=[Z;S\cap T;T;S]\) \cite[(2.15)]{MelroseBlowup}.
 
 \begin{discussion}
-The order is geometric, not cosmetic. Blowing up a larger center first can
-destroy the product structure of a smaller center and make its lift
-ill-defined. The triple-space construction specifies the order precisely
-so that all three lifted projections become b-fibrations.
+The order is geometric, not cosmetic. In \(X^3\) the three codimension-two
+corners \(\partial X\times\partial X\times X\),
+\(\partial X\times X\times\partial X\), and
+\(X\times\partial X\times\partial X\) meet pairwise in the triple corner
+\((\partial X)^3\), which has codimension three rather than four, so they
+do not meet transversally, and none contains another. Blowing up
+\((\partial X)^3\) first makes their lifts disjoint; they can then be
+blown up in any order, which gives \(X_b^3\)
+\cite[(2.31)]{MelroseBlowup}. The result is symmetric under permutation of
+the three factors, so the three lifted projections to \(X_b^2\) are on an
+equal footing.
 \end{discussion}
 
 \section{The b-tangent and b-cotangent bundles}
@@ -591,16 +983,73 @@ A positive $b$-density is locally
  dy_1\cdots dy_{n-k}\right|,
  \qquad a>0.
 \]
-Under the cylindrical variables $x_j=e^{t_j}$, this is the ordinary
-product density $a\,|dt\,dy|$.
+Under the cylindrical variables $x_j=e^{u_j}$, this is the ordinary
+product density $a\,|du\,dy|$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.63\textwidth]{drawing40.png}
-\caption[The b-tangent anchor at the boundary]{A b-vector field is tangent to the boundary. The normal generator
-\(x\partial_x\) becomes the translation generator \(\partial_s\) for
-\(s=-\log x\).  It is nonzero in \({}^bTX\), although its anchor image
-in \(TX\) vanishes at \(x=0\).}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- left: the cylindrical end ----------
+ \begin{scope}
+  \fill[blue!4] (-4.6,-.9) rectangle (0,.9);
+  \draw (-4.0,.9)--(0,.9) (-4.0,-.9)--(0,-.9);
+  \draw[dashed] (-4.6,.9)--(-4.0,.9) (-4.6,-.9)--(-4.0,-.9);
+  \draw[fill=gray!8]
+    (0,.9) .. controls (.9,.9) and (1.1,1.15) .. (1.6,1.1)
+    .. controls (2.5,1.0) and (2.5,-1.0) .. (1.6,-1.1)
+    .. controls (1.1,-1.15) and (.9,-.9) .. (0,-.9);
+  \node at (1.45,0) {\(X\)};
+  \foreach \p in {-3.4,-1.9,-.4}{
+    \draw[blue!70!black,thin] (\p,.9) arc[start angle=90,end angle=270,
+      x radius=.25,y radius=.9];
+    \draw[blue!70!black,thin,densely dashed] (\p,-.9) arc[start angle=-90,
+      end angle=90,x radius=.25,y radius=.9];
+    \coordinate (q) at ($(\p,0)+(180:.25)$);
+    \fill (q) circle (1.4pt);
+    \draw[->,red!70!black] (q)--++(.85,0);
+    \draw[->,blue!70!black] (q)--++(0,.6);
+  }
+  \node[red!70!black,below,font=\footnotesize] at (-2.85,-.02) {\(\partial_u\)};
+  \node[blue!70!black,left,font=\footnotesize] at (-2.12,.45) {\(\partial_y\)};
+  \node[font=\footnotesize] at (-2.0,-1.3) {\(u\to-\infty\) to the left};
+  \node at (-2.0,-1.85) {cylindrical end \((-\infty,0]_u\times Y\)};
+ \end{scope}
+ % ---------- right: the compactified collar ----------
+ \begin{scope}[xshift=4.0cm,yshift=-.9cm,>={Latex[length=4pt]}]
+  \fill[blue!4] (0,0) rectangle (4.9,1.9);
+  \draw[->] (0,0)--(5.3,0) node[right] {\(x\)};
+  \draw[->] (0,0)--(0,2.3) node[above] {\(y\)};
+  \draw[red!70!black,line width=1.4pt] (0,0)--(0,1.9);
+  \node[red!70!black,font=\footnotesize,anchor=east] at (-.05,1.0)
+    {\(\{x=0\}\)};
+  \foreach \t/\l in {1/{0.2},2/{0.4},3/{0.6},4/{0.8}}{
+    \draw[thin] (\t*1.05,0)--(\t*1.05,-.08) node[below,font=\footnotesize]
+      {\(\l\)};
+    \foreach \y in {.45,1.25}{
+      \fill (\t*1.05,\y) circle (1.2pt);
+      \draw[->,red!70!black] (\t*1.05,\y)--++(.2*\t,0);
+      \draw[->,blue!70!black] (\t*1.05,\y)--++(0,.45);
+    }
+  }
+  \foreach \y in {.45,1.25}{
+    \fill[red!70!black] (0,\y) circle (1.6pt);
+    \draw[->,blue!70!black] (0,\y)--++(0,.45);
+  }
+  \node[red!70!black,font=\footnotesize,anchor=west] at (5.05,.45) {\(x\partial_x\)};
+  \node[blue!70!black,font=\footnotesize,anchor=west] at (4.25,1.55) {\(\partial_y\)};
+  \node at (2.45,-.95) {collar \([0,1)_x\times Y\), vectors in \(TX\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[The b-tangent anchor at the boundary]{The b-frame
+\(x\partial_x=\partial_u\), \(\partial_y\) of \({}^bTX\) near the boundary.
+Left: on the cylindrical end attached to the compact manifold \(X\) the frame
+is translation invariant, of the same length on every cross-section.
+Right: in the compactified collar with coordinates \((x,y)\), the anchor
+image of \(x\partial_x\) in \(TX\) has length proportional to \(x\) and
+vanishes on \(\{x=0\}\), while \(\partial_y\) stays tangent to the boundary
+and nonzero.  The section \(x\partial_x\) of \({}^bTX\) is nevertheless
+nonvanishing up to \(x=0\), so the anchor \({}^bTX\to TX\) drops rank
+exactly at the boundary.}
 \end{figure}
 
 \section{b-differential operators and their symbols}
@@ -725,6 +1174,7 @@ choosing local trivializations; the resulting space is independent of those
 trivializations.
 
 \section{Conormal distributions and the small b-calculus}
+\label{sec:small-calculus}
 
 Let \(Z\subset M\) be an embedded submanifold of codimension \(k\). In local
 coordinates \((x,y)\), with \(Z=\{x=0\}\), a classical conormal distribution
@@ -781,12 +1231,134 @@ continuously
 and preserve the space \(\dot{\mathcal C}^\infty(X)\) of sections vanishing
 to infinite order at the boundary.
 
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small,
+  x={(1cm,0cm)},y={(0cm,1cm)},z={(.55cm,.4cm)}]
+ \def\W{2.3}\def\L{1.4}\def\r{.8}
+ % ---------- before blow-up ----------
+ \begin{scope}
+  \fill[gray!12] (0,0,-\L)--(0,\W,-\L)--(0,\W,\L)--(0,0,\L)--cycle;
+  \fill[gray!6] (0,0,-\L)--(\W,0,-\L)--(\W,0,\L)--(0,0,\L)--cycle;
+  \draw[thin,gray] (0,\W,-\L)--(0,\W,\L) (\W,0,-\L)--(\W,0,\L)
+    (0,\W,-\L)--(0,0,-\L)--(\W,0,-\L);
+  \draw[red!70!black,line width=1.4pt] (0,0,-\L)--(0,0,\L);
+  \draw[->,thin] (0,0,\L)--(0,0,\L+.6) node[right]
+    {\(Y\)};
+  \draw[->,thin] (\W,0,-\L)--(\W+.4,0,-\L) node[right] {\(x\)};
+  \draw[->,thin] (0,\W,-\L)--(0,\W+.4,-\L) node[above] {\(x'\)};
+  \draw[blue!70!black,very thick] (0,0,0)--(1.9,1.9,0)
+    node[above right,inner sep=1pt] {\(\Delta\)};
+  \fill[blue!70!black] (0,0,0) circle (1.6pt);
+  \node[red!70!black,anchor=east,font=\footnotesize] at (-.18,.2,-.9)
+    {\(\{x=x'=0\}\)};
+  \node at (1.15,-1.15,0) {before blow-up};
+ \end{scope}
+ \draw[->] (3.7,1.0)--(4.8,1.0) node[midway,above,font=\footnotesize]
+   {blow up};
+ % ---------- after blow-up ----------
+ \begin{scope}[xshift=6.6cm]
+  \fill[gray!12] (0,\r,-\L)--(0,\W,-\L)--(0,\W,\L)--(0,\r,\L)--cycle;
+  \fill[gray!6] (\r,0,-\L)--(\W,0,-\L)--(\W,0,\L)--(\r,0,\L)--cycle;
+  \draw[thin,gray] (0,\W,-\L)--(0,\W,\L) (\W,0,-\L)--(\W,0,\L)
+    (0,\W,-\L)--(0,\r,-\L) (\r,0,-\L)--(\W,0,-\L);
+  % front face: quarter cylinder over the Y direction
+  \fill[red!10] plot[domain=0:90,samples=19] ({\r*cos(\x)},{\r*sin(\x)},-\L)
+    -- plot[domain=90:0,samples=19] ({\r*cos(\x)},{\r*sin(\x)},\L) -- cycle;
+  \draw[red!70!black] plot[domain=0:90,samples=19] ({\r*cos(\x)},{\r*sin(\x)},-\L);
+  \draw[red!70!black] plot[domain=0:90,samples=19] ({\r*cos(\x)},{\r*sin(\x)},\L);
+  \draw[red!70!black] (0,\r,-\L)--(0,\r,\L) (\r,0,-\L)--(\r,0,\L);
+  \draw[red!70!black,thin,densely dashed]
+    plot[domain=0:90,samples=19] ({\r*cos(\x)},{\r*sin(\x)},0);
+  \draw[->,thin,gray] (\W,0,-\L)--(\W+.4,0,-\L) node[right,black] {\(x\)};
+  \draw[->,thin,gray] (0,\W,-\L)--(0,\W+.4,-\L) node[above,black] {\(x'\)};
+  \draw[blue!70!black,very thick] ({\r*cos(45)},{\r*sin(45)},0)--(1.9,1.9,0)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] ({\r*cos(45)},{\r*sin(45)},0) circle (1.6pt);
+  \node[red!70!black] at (.2,.2,-\L) {\(\mathrm{ff}\)};
+  \node at (0,1.75,.4) {\(\mathrm{lb}\)};
+  \node at (1.75,0,.5) {\(\mathrm{rb}\)};
+  \node at (1.15,-1.15,0) {after blow-up};
+ \end{scope}
+\end{tikzpicture}
+\caption[Conormal kernel on the b-double space]{Schematic of the corner of
+the double space in the coordinates \((x,x',Y)\), \(Y=y-y'\), at a fixed
+\(y\).  Left: before blow-up, the corner \(\{x=x'=0\}=\partial X\times
+\partial X\) is the edge along \(Y\), and the diagonal \(\Delta=\{x=x',\,
+Y=0\}\) runs into it.  Right: after blow-up the edge is replaced by the
+front face \(\mathrm{ff}\), a quarter-cylinder over the \(Y\)-direction
+whose arcs are the quarter-circles of Figure~\ref{fig:blowup-corner}; the
+side faces are \(\mathrm{lb}=\{x=0\}\) and \(\mathrm{rb}=\{x'=0\}\) lifted.
+The lifted diagonal \(\Delta_b\) meets \(\mathrm{ff}\) transversally, in the
+middle of the arc \(Y=0\) (dashed).  A small-calculus kernel is conormal to
+\(\Delta_b\), extends smoothly up to \(\mathrm{ff}\), and vanishes to
+infinite order at \(\mathrm{lb}\) and \(\mathrm{rb}\).}
+\end{figure}
+
+The symbol of a conormal distribution lives on the conormal bundle of the
+submanifold, so the symbol of \(K_A\) lives on \(N^*\Delta_b\).  On \(X^2\)
+the map \(\alpha\mapsto\pi_L^*\alpha-\pi_R^*\alpha=(\alpha,-\alpha)\)
+identifies \(T^*X\) with \(N^*\Delta\).  Near the front face,
+\(\Delta_b=\{z=0,\ Y=0\}\) in the coordinates \((r,z,y,Y)\) introduced
+above, so \(N^*\Delta_b\) is spanned by \(dz\) and \(dY\).  In the interior
+\(dz=\pi_L^*(dx/x)-\pi_R^*(dx/x)\) and \(dY=\pi_L^*dy-\pi_R^*dy\); hence the
+same map, applied to the b-covectors \(dx/x\) and \(dy\), extends smoothly up
+to \(\mathrm{ff}\) and gives a canonical isomorphism
+\(N^*\Delta_b\cong{}^bT^*X\), under the identification
+\(\Delta_b\cong X\) (see Figure~\ref{fig:bconormal}).
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.54\textwidth]{drawing70.png}
-\caption[Conormal kernel on the b-double space]{A small-calculus kernel is conormal to the lifted diagonal,
-represented by the sheet meeting the front face in the original diagram.
-It extends to \(\mathrm{ff}\) and vanishes rapidly at the two side faces.}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- left: X^2 ----------
+ \begin{scope}
+  \def\W{3.3}
+  \fill[gray!8] (0,0) rectangle (\W,\W);
+  \draw[->,gray] (0,0)--(\W+.3,0) node[right,black] {\(x\)};
+  \draw[->,gray] (0,0)--(0,\W+.3) node[above,black] {\(x'\)};
+  \draw[blue!70!black,very thick] (0,0)--(\W-.2,\W-.2)
+    node[above right,inner sep=1pt] {\(\Delta\)};
+  \foreach \t in {.8,1.6,2.4}
+    \draw[->,red!70!black] (\t,\t)--++(.5,-.5);
+  \node[red!70!black,font=\footnotesize,anchor=north west,inner sep=1pt]
+    at (2.9,1.9) {\((\alpha,-\alpha)\)};
+  \fill[black] (0,0) circle (2pt);
+  \node at (1.65,-.75) {\(N^*\Delta\cong T^*X\)};
+ \end{scope}
+ \draw[->] (4.3,1.6)--(5.4,1.6) node[midway,above,font=\footnotesize] {blow up};
+ % ---------- right: X_b^2 ----------
+ \begin{scope}[xshift=6.5cm]
+  \def\R{1.1}\def\W{3.3}
+  \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+    --(\W,0)--(\W,\W)--(0,\W)--cycle;
+  \draw (0,\R)--(0,\W) (\R,0)--(\W,0);
+  \draw[red!70!black,line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+  \draw[blue!70!black,very thick] (45:\R)--(\W-.2,\W-.2)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] (45:\R) circle (1.6pt);
+  \foreach \t in {0,.8,1.6}
+    \draw[->,red!70!black] ($(45:\R)+(\t,\t)$)--++(.5,-.5);
+  \node[red!70!black,font=\footnotesize,anchor=north west,inner sep=1pt]
+    at (2.75,1.9) {\(dz\)};
+  \node[red!70!black,anchor=north east,inner sep=1pt] at (45:{\R-.05}) {\(\mathrm{ff}\)};
+  \node[anchor=east] at (-.05,2.4) {\(\mathrm{lb}\)};
+  \node[anchor=north] at (2.4,-.05) {\(\mathrm{rb}\)};
+  \draw[->,gray] (\W,0)--(\W+.3,0) node[right,black] {\(x\)};
+  \draw[->,gray] (0,\W)--(0,\W+.3) node[above,black] {\(x'\)};
+  \node at (1.65,-.75) {\(N^*\Delta_b\cong{}^bT^*X\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[Conormal bundle of the lifted diagonal]{Left: on \(X^2\) the
+conormal bundle of the diagonal consists of the covectors
+\((\alpha,-\alpha)=\pi_L^*\alpha-\pi_R^*\alpha\), \(\alpha\in T^*X\)
+(red arrows; tangential directions suppressed).  Right: on \(X_b^2\) the
+lifted diagonal meets \(\mathrm{ff}\) transversally, and its conormal
+bundle is spanned by \(dz\) and \(dY\), where \(dz=\pi_L^*(dx/x)-\pi_R^*(dx/x)\)
+in the interior.  The conormal covectors therefore extend smoothly up to
+the endpoint \(\Delta_b\cap\mathrm{ff}\) of the lifted diagonal, and
+\(N^*\Delta_b\) is canonically \({}^bT^*X\): this is where the b-principal
+symbol of \(A\in\Psi_b^m\) lives.}
+\label{fig:bconormal}
 \end{figure}
 
 The principal symbol is a homogeneous bundle map on
@@ -810,12 +1382,66 @@ invertible away from the zero section.
 
 Composition is most transparent on the b-triple space. Start with \(X^3\)
 and blow up the triple corner and the lifted pairwise corners in increasing
-order of dimension. The resulting manifold with corners \(X_b^3\) has
+order of dimension \cite[(2.31)]{MelroseBlowup}. The resulting manifold
+with corners \(X_b^3\) has
 b-fibrations
 \[
  \pi_{12},\pi_{23},\pi_{13}:X_b^3\longrightarrow X_b^2
 \]
 lifting the three coordinate projections.
+
+The simplest instance of this phenomenon is already visible on the double
+space.  The left projection \(X^2\to X\), \((x,x')\mapsto x\), lifts to a
+smooth map \(\pi_L:X_b^2\to X\) with \(\pi_L^*x=\rho_{\mathrm{lb}}
+\rho_{\mathrm{ff}}\) for suitable defining functions.  Its fibre over
+\(x>0\) is a copy of \(X\), while its fibre over \(x=0\) is
+\(\mathrm{lb}\cup\mathrm{ff}\), which has a corner; so \(\pi_L\) is not a
+fibration.  It is, however, a b-fibration: it is a b-submersion, and no
+boundary hypersurface is mapped into a corner of the base; see
+Figure~\ref{fig:bfibration}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \def\R{1.1}\def\W{3.6}
+ \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+   --(\W,0)--(\W,\W)--(0,\W)--cycle;
+ % fibres x = c : (R cos t + c, R sin t + c tan t)
+ \begin{scope}
+  \clip (0,0) rectangle (\W,\W);
+  \foreach \c in {.15,.4,.85,1.5,2.2}
+    \draw[blue!70!black,thin,domain=0:89,samples=60]
+      plot ({\R*cos(\x)+\c},{\R*sin(\x)+\c*tan(\x)});
+ \end{scope}
+ \draw (\R,0)--(\W,0);
+ \draw[red!70!black,line width=1.6pt] (0,\W)--(0,\R)
+   arc[start angle=90,end angle=0,radius=\R];
+ \node[red!70!black,anchor=east] at (-.05,2.5) {\(\mathrm{lb}\)};
+ \node[red!70!black,anchor=north east,inner sep=1pt] at (45:{\R-.05}) {\(\mathrm{ff}\)};
+ \node[anchor=north] at (2.9,-.05) {\(\mathrm{rb}\)};
+ \node[anchor=south east,inner sep=2pt] at (\W,\W) {\(X_b^2\)};
+ % projection
+ \draw[->] (\W+.5,1.8)--(\W+1.6,1.8) node[midway,above] {\(\pi_L\)};
+ \begin{scope}[xshift=\W cm+2.1cm,yshift=1.8cm]
+  \draw (0,0)--(3.2,0) node[right] {\([0,1)_x\)};
+  \fill[red!70!black] (0,0) circle (2.2pt);
+  \node[red!70!black,below,font=\footnotesize] at (0,-.08) {\(0\)};
+  \foreach \c in {.15,.4,.85,1.5,2.2}{
+    \fill[blue!70!black] ({.2+\c*1.15},0) circle (1.4pt);}
+  \node[blue!70!black,above,font=\footnotesize] at (1.6,.08) {\(x=c>0\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[The lifted projection as a b-fibration]{The lifted left
+projection \(\pi_L:X_b^2\to X\) near the corner (tangential variables
+suppressed).  The blue curves are the fibres \(\{x=c\}\), \(c>0\): each is
+a segment that starts on \(\mathrm{rb}\) and does not meet
+\(\mathrm{lb}\cup\mathrm{ff}\).  As \(c\downarrow0\) they collapse onto
+\(\mathrm{lb}\cup\mathrm{ff}\) (red), the fibre over \(x=0\), which has a
+corner at \(\mathrm{lb}\cap\mathrm{ff}\).  So \(\pi_L\) is not a fibration;
+it is a b-fibration, with \(\pi_L^*x=\rho_{\mathrm{lb}}\rho_{\mathrm{ff}}\)
+and \(\mathrm{rb}\) mapped onto the base.}
+\label{fig:bfibration}
+\end{figure}
 
 Their roles in composition are displayed by
 \[
@@ -902,8 +1528,8 @@ terms of \(R_1\). Borel summation produces
 
 This is a symbolic parametrix, not yet a Fredholm inverse. A residual kernel
 in the small b-calculus need not be compact on an unweighted b-Sobolev
-space: after passage to the cylindrical coordinate \(t=-\log x\), it may
-retain translation-invariant behavior as \(t\to\infty\). The normal operator,
+space: after passage to the cylindrical coordinate \(u=\log x\), it may
+retain translation-invariant behavior as \(u\to-\infty\). The normal operator,
 introduced next, detects precisely this missing boundary condition.
 
 \begin{question}
@@ -914,16 +1540,17 @@ Why is a smooth residual kernel not automatically compact?
 Compactness on a compact manifold follows from smoothing plus Rellich's
 lemma. The \(b\)-metric turns a boundary collar into an infinite cylinder,
 so translations can escape every compact set. If a residual operator has a
-nonzero translation-invariant limit \(K_\infty(t-t',y,y')\), choose a fixed
-compactly supported section \(u\) on the cylinder and translate it to
-\(u_j(t,y)=u(t-j,y)\). The sequence \(u_j\) is bounded and has no convergent
-subsequence, while \(Ku_j\) is asymptotic to the corresponding translate of
-\(K_\infty u\). Hence \(K\) is not compact unless its boundary model
-vanishes or decays.
+nonzero translation-invariant limit \(K_\infty(u-u',y,y')\), choose a fixed
+compactly supported section \(\phi\) on the cylinder and translate it to
+\(\phi_j(u,y)=\phi(u+j,y)\). The sequence \(\phi_j\) is bounded, tends weakly
+to zero, and has no convergent subsequence, while \(K\phi_j\) is
+asymptotic to the corresponding translate of \(K_\infty\phi\). Hence
+\(K\) is not compact unless its boundary model vanishes.
 \end{answer}
 
 
 \section{The normal operator and indicial family}
+\label{sec:normal-op}
 
 The principal b-symbol controls high-frequency behavior, but it does not
 control escape along the cylindrical end. The missing invariant is the
@@ -937,15 +1564,83 @@ front face.
 \end{definition}
 
 After choosing a boundary defining function \(x\) and writing
-\(t=-\log x\), the front face is modeled by
-\(\partial X\times\partial X\times\mathbb R_t\). Thus \(N(A)\) is a
-suspended pseudodifferential operator on \(\partial X\). The normal map is
+\(u=\log x\), the interior of the front face is modeled by
+\(\partial X\times\partial X\times\mathbb R_z\), \(z=\log(x/x')=u-u'\).
+Thus \(N(A)\) is a \emph{suspended} pseudodifferential operator on
+\(\partial X\): an operator on \(\mathbb R_u\times\partial X\) that commutes
+with translations in \(u\), is pseudodifferential of order \(m\), and has
+a kernel that, away from \(z=0\), is smooth and rapidly decreasing as
+\(|z|\to\infty\). The space of these operators is denoted
+\(\Psi_{\mathrm{sus}}^m(\partial X)\). The normal map is
 multiplicative:
 \[
  N(AB)=N(A)N(B).
 \]
 It follows either from restriction of the composition formula to the front
-face or from Fourier transformation in \(t\).
+face or from Fourier transformation in \(u\).  Figure~\ref{fig:normal-op}
+shows the front face opened out to the line \(\mathbb R_z\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- left: X_b^2 ----------
+ \begin{scope}
+  \def\R{1.5}\def\W{3.4}
+  \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+    --(\W,0)--(\W,\W)--(0,\W)--cycle;
+  \draw (0,\R)--(0,\W) (\R,0)--(\W,0);
+  \draw[red!70!black,line width=2pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+  \draw[blue!70!black,very thick] (45:\R)--(\W,\W)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] (45:\R) circle (1.8pt);
+  \node[blue!70!black,anchor=north east,font=\footnotesize,inner sep=1pt]
+    at (45:{\R-.04}) {\(z=0\)};
+  \node[red!70!black,anchor=east,font=\footnotesize,inner sep=2pt]
+    at (0,\R) {\(z\to-\infty\)};
+  \node[red!70!black,anchor=south west,font=\footnotesize,inner sep=1pt]
+    at (\R,0) {\(z\to+\infty\)};
+  \node[red!70!black,font=\footnotesize] at (66:{\R+.3}) {\(\mathrm{ff}\)};
+  \node[anchor=east] at (-.05,2.6) {\(\mathrm{lb}\)};
+  \node[anchor=north] at (2.6,-.05) {\(\mathrm{rb}\)};
+  \draw[->,gray] (\W,0)--(\W+.3,0) node[right,black] {\(x\)};
+  \draw[->,gray] (0,\W)--(0,\W+.3) node[above,black] {\(x'\)};
+ \end{scope}
+ \draw[->] (4.2,1.7)--(5.5,1.7) node[midway,above,font=\footnotesize]
+   {restrict}
+   node[midway,below,font=\footnotesize] {to \(\mathrm{ff}\)};
+ % ---------- right: ff opened out ----------
+ \begin{scope}[xshift=8.6cm,yshift=.9cm]
+  \draw[red!70!black,line width=2pt] (-2.8,0)--(2.8,0);
+  \draw[->,gray] (2.8,0)--(3.2,0) node[right,black] {\(z\)};
+  \node[red!70!black,font=\footnotesize,below] at (-2.4,-.05) {\(-\infty\leftarrow\)};
+  \node[red!70!black,font=\footnotesize,below] at (2.4,-.05) {\(\to+\infty\)};
+  \draw[blue!70!black,thin] (0,-.1)--(0,2.5);
+  \node[blue!70!black,font=\footnotesize,below] at (0,-.08) {\(0\)};
+  \draw[black,very thick,domain=-2.8:-.02,samples=80]
+    plot (\x,{.45*exp(-.9*\x*\x)/(sqrt(abs(\x))+.2)});
+  \draw[black,very thick,domain=.02:2.8,samples=80]
+    plot (\x,{.45*exp(-.9*\x*\x)/(sqrt(abs(\x))+.2)});
+  \node[anchor=west,font=\footnotesize] at (.3,1.4) {\(k_A(z;y,y')\)};
+  \node[font=\footnotesize] at (0,-.75)
+    {\(\mathrm{ff}^\circ\cong\partial X\times\partial X\times\mathbb R_z\)};
+  \draw[->] (1.9,-1.1)--(1.9,-1.75) node[midway,right,font=\footnotesize]
+    {Fourier in \(z\)};
+  \node at (1.9,-2.05) {\(I(A,\lambda)=\widehat{k_A}(\lambda)\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[Front-face restriction and the normal operator]{Left: in
+\(X_b^2\) the interior of the front face \(\mathrm{ff}\) (red) is
+parametrized, together with \(y,y'\), by \(z=\log(x/x')\), which tends to
+\(-\infty\) at \(\mathrm{lb}\) and to \(+\infty\) at \(\mathrm{rb}\); the
+lifted diagonal \(\Delta_b\) meets \(\mathrm{ff}\) at \(z=0\).  Right: the
+restriction of \(K_A\) to \(\mathrm{ff}\), written on
+\(\partial X\times\partial X\times\mathbb R_z\), is the convolution kernel
+\(k_A(z;y,y')\) of the normal operator \(N(A)\).  It is singular at
+\(z=0\) and, away from \(z=0\), smooth and rapidly decreasing as
+\(|z|\to\infty\).  Its Fourier transform in \(z\) is the indicial family
+\(I(A,\lambda)\).}
+\label{fig:normal-op}
+\end{figure}
 
 For a b-differential operator
 \[
@@ -956,7 +1651,7 @@ freezing the coefficients at \(x=0\) gives
 \[
  N(P)=
  \sum_{j+|\alpha|\leq m}
- a_{j\alpha}(0,y)(-\partial_t)^j\partial_y^\alpha.
+ a_{j\alpha}(0,y)\,\partial_u^j\partial_y^\alpha.
 \]
 
 \begin{definition}
@@ -970,18 +1665,99 @@ The indicial family of \(P\) is
  a_{j\alpha}(0,y)(i\lambda)^j\partial_y^\alpha.
 \]
 For a b-pseudodifferential operator, \(I(A,\lambda)\) is the Fourier
-transform of \(N(A)\) in the translation variable, with
+transform of the convolution kernel \(k_A(z)\) of \(N(A)\) in the
+translation variable \(z=\log(x/x')\), with
 \[
- \widehat f(\lambda)=\int_{\mathbb R}e^{it\lambda}f(t)\,dt.
+ \widehat f(\lambda)=\int_{\mathbb R}e^{-iz\lambda}f(z)\,dz,
+ \qquad
+ f(z)=\frac1{2\pi}\int_{\mathbb R}e^{iz\lambda}\widehat f(\lambda)\,d\lambda .
 \]
+This sign makes \(N(A)x^{i\lambda}=I(A,\lambda)x^{i\lambda}\), consistent
+with the differential case.
 \end{definition}
 
-For a general small-calculus operator this is a suspended
-pseudodifferential family on the real \(\lambda\)-axis. It is not
-automatically an entire polynomial family: holomorphic continuation to a
-strip or sector requires the support and side-face estimates supplied by
-the relevant full calculus. Differential operators are the important
-exception above, for which the family is polynomial in \(\lambda\).
+For \(A\in\Psi_b^m\) in the small calculus, \(I(A,\lambda)\) is an
+\emph{entire} family of pseudodifferential operators of order \(m\) on
+\(\partial X\). Indeed, infinite-order vanishing of \(K_A\) at
+\(\mathrm{lb}\) and \(\mathrm{rb}\) means that \(k_A(z)\) is
+\(O(e^{-N|z|})\) for every \(N\) away from \(z=0\) (in the projective
+chart, \(s=x'/x=e^{-z}\) and \(\mathrm{rb}=\{s=0\}\)), so the Fourier
+integral converges for all complex \(\lambda\). On every strip
+\(|\operatorname{Im}\lambda|\leq C\) the restricted family is a suspended
+(parameter-dependent) family of order \(m\). For differential operators it
+is polynomial in \(\lambda\). Holomorphy only in a strip, or
+meromorphy, occurs for operators of the full calculus, whose kernels have
+finite-order expansions at the side faces.  For instance, if the kernel is
+\(O(\rho_{\mathrm{lb}}^\alpha)\) and \(O(\rho_{\mathrm{rb}}^\alpha)\) with
+\(\alpha>0\), then near the front face \(\rho_{\mathrm{lb}}=x/x'=e^{z}\) as
+\(z\to-\infty\) and \(\rho_{\mathrm{rb}}=x'/x=e^{-z}\) as \(z\to+\infty\), so
+\(k_A(z)=O(e^{-\alpha|z|})\) away from \(z=0\).  Since
+\(|e^{-iz\lambda}|=e^{z\operatorname{Im}\lambda}\), the Fourier integral
+then converges, and \(I(A,\lambda)\) is holomorphic, at least in the strip
+\(|\operatorname{Im}\lambda|<\alpha\); see Figure~\ref{fig:strip}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- (a) X_b^2 ----------
+ \begin{scope}
+  \def\R{1.0}\def\W{3.0}
+  \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+    --(\W,0)--(\W,\W)--(0,\W)--cycle;
+  \draw[blue!70!black,line width=1.3pt] (0,\R)--(0,\W) (\R,0)--(\W,0);
+  \draw[red!70!black,line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+  \node[red!70!black,anchor=north east,inner sep=1pt] at (45:{\R-.05}) {\(\mathrm{ff}\)};
+  \node[blue!70!black,anchor=east,align=right,font=\footnotesize] at (-.05,2.1)
+    {\(\mathrm{lb}\):\\\(O(\rho_{\mathrm{lb}}^{\alpha})\)};
+  \node[blue!70!black,anchor=north,font=\footnotesize] at (2.0,-.05)
+    {\(\mathrm{rb}\): \(O(\rho_{\mathrm{rb}}^{\alpha})\)};
+  \node[font=\footnotesize] at (2.2,2.75) {\(X_b^2\)};
+  \node at (1.5,-1.1) {(a) side-face orders};
+ \end{scope}
+ % ---------- (b) k(z) ----------
+ \begin{scope}[xshift=6.0cm,yshift=.2cm]
+  \draw[->,gray] (-2.1,0)--(2.2,0) node[right,black] {\(z\)};
+  \draw[gray,thin,dashed,domain=-2.0:-.35,samples=40]
+    plot (\x,{1.6*exp(-1.1*abs(\x))});
+  \draw[gray,thin,dashed,domain=.35:2.0,samples=40]
+    plot (\x,{1.6*exp(-1.1*abs(\x))});
+  \draw[black,thick,domain=-2.0:-.01,samples=80]
+    plot (\x,{.5*exp(-1.1*abs(\x))/(sqrt(abs(\x))+.15)});
+  \draw[black,thick,domain=.01:2.0,samples=80]
+    plot (\x,{.5*exp(-1.1*abs(\x))/(sqrt(abs(\x))+.15)});
+  \draw[blue!70!black,thin] (0,-.1)--(0,.1);
+  \node[blue!70!black,font=\footnotesize,below] at (0,-.08) {\(0\)};
+  \node[font=\footnotesize,anchor=south east] at (-.75,.75) {\(e^{\alpha z}\)};
+  \node[font=\footnotesize,anchor=south west] at (.75,.75) {\(e^{-\alpha z}\)};
+  \node[font=\footnotesize,below] at (-1.7,-.05) {\(\mathrm{lb}\leftarrow\)};
+  \node[font=\footnotesize,below] at (1.7,-.05) {\(\to\mathrm{rb}\)};
+  \node at (0,-1.3) {(b) \(|k_A(z)|\lesssim e^{-\alpha|z|}\)};
+ \end{scope}
+ % ---------- (c) strip ----------
+ \begin{scope}[xshift=10.6cm,yshift=.2cm]
+  \fill[gray!22] (-1.6,-.6) rectangle (1.6,.6);
+  \draw[gray,thin,dashed] (-1.6,.6)--(1.6,.6) (-1.6,-.6)--(1.6,-.6);
+  \draw[->,gray] (-1.7,0)--(1.8,0) node[right,black] {\(\operatorname{Re}\lambda\)};
+  \draw[->,gray] (0,-.75)--(0,1.4) node[above,black] {\(\operatorname{Im}\lambda\)};
+  \node[font=\footnotesize,anchor=south west,inner sep=1pt] at (.05,.6) {\(\alpha\)};
+  \node[font=\footnotesize,anchor=north west,inner sep=1pt] at (.05,-.6) {\(-\alpha\)};
+  \node at (0,-1.3) {(c) \(I(A,\lambda)\) holomorphic};
+ \end{scope}
+\end{tikzpicture}
+\caption[Side-face orders and strips of holomorphy]{(a) A kernel
+vanishing to order \(\alpha>0\) at \(\mathrm{lb}\) and at
+\(\mathrm{rb}\).  (b) On the front face \(\rho_{\mathrm{lb}}=e^{z}\) as
+\(z\to-\infty\) and \(\rho_{\mathrm{rb}}=e^{-z}\) as \(z\to+\infty\), so
+away from \(z=0\) the restriction \(k_A(z)\) is bounded by a multiple of
+\(e^{\alpha z}\) at the left end and \(e^{-\alpha z}\) at the right end,
+that is, by \(e^{-\alpha|z|}\) (dashed).  (c) With
+\(\widehat k(\lambda)=\int e^{-iz\lambda}k(z)\,dz\), the integrand is
+bounded by \(e^{z\operatorname{Im}\lambda-\alpha|z|}\), so \(I(A,\lambda)\)
+is holomorphic in the strip \(|\operatorname{Im}\lambda|<\alpha\) (shaded).
+Infinite-order vanishing at both side faces, as in the small calculus,
+gives this for every \(\alpha\), so \(I(A,\lambda)\) is entire.}
+\label{fig:strip}
+\end{figure}
 
 If \(x'=e^\phi x\), then
 \[
@@ -1004,7 +1780,7 @@ The two symbol maps control complementary regimes:
    \arrow[d,"N"']
  & S^{[m]}({}^bT^*X) \\
  \Psi_{\mathrm{sus}}^m(\partial X)
-   \arrow[r,"\mathcal F_t"']
+   \arrow[r,"\mathcal F_z"']
  & \{I(A,\lambda)\}_{\lambda\in\mathbb R} .
 \end{tikzcd}
 \]
@@ -1038,13 +1814,13 @@ Fix a positive b-density and a positive b-Laplacian. For
 \(s\in\mathbb R\), the b-Sobolev space \(H_b^s(X;E)\) is defined by
 b-derivatives for integral \(s\), and by the b-pseudodifferential calculus
 for arbitrary \(s\). Near the boundary this is the ordinary Sobolev space
-in the variables \((t,y)=(-\log x,y)\).
+in the variables \((u,y)=(\log x,y)\).
 
 For \(\delta\in\mathbb R\), set
 \[
  x^\delta H_b^s(X;E)
  =
- \{x^\delta u:u\in H_b^s(X;E)\}.
+ \{x^\delta v:v\in H_b^s(X;E)\}.
 \]
 A b-operator of order \(m\) acts continuously as
 \[
@@ -1075,26 +1851,31 @@ A b-elliptic operator \(P\) is fully elliptic at weight \(\delta\) if
  I(P,\lambda)\text{ is invertible whenever }
  \operatorname{Im}\lambda=-\delta.
 \]
-For a pseudodifferential operator, this includes the uniform suspended
-parameter estimates for \(I(P,\lambda)^{-1}\) on that line; pointwise
-invertibility without those estimates is not a mapping theorem.
 \end{definition}
+
+No additional uniformity hypothesis is needed. If \(P\) is b-elliptic,
+then on the line \(\operatorname{Im}\lambda=-\delta\) the family
+\(I(P,\lambda)\) is an elliptic suspended family, whose joint symbol in
+\((\eta,\operatorname{Re}\lambda)\) is the restriction of
+\({}^b\sigma_m(P)\) to the boundary. Hence it is invertible for
+\(|\operatorname{Re}\lambda|\) large, and pointwise invertibility on the
+whole line implies that \(I(P,\lambda)^{-1}\) is a suspended family of
+order \(-m\), with the corresponding uniform estimates.
 
 For several boundary hypersurfaces, impose the corresponding condition at
 each face with a multiweight. Below, \(X\) has one boundary hypersurface.
 
 \section{Meromorphic inversion of the indicial family}
 
-In this section first suppose
-\(P\in\operatorname{Diff}_b^m(X;E,F)\) is b-elliptic. Its indicial family
-is a polynomial holomorphic family of elliptic operators on the closed
-manifold \(\partial X\). Parameter ellipticity gives Fredholm index zero
-and invertibility in suitable sectors for large modulus. Hence the family
-is invertible somewhere and the analytic Fredholm theorem applies. For a
-general \(b\)-pseudodifferential operator, every conclusion below remains
-valid only under the corresponding assumptions: a holomorphic suspended
-family, parameter ellipticity, index zero, and invertibility at one
-parameter.
+Let \(P\in\Psi_b^m(X;E,F)\) be b-elliptic, for instance a b-elliptic
+b-differential operator. Its indicial family is an entire family of
+elliptic operators of order \(m\) on the closed manifold \(\partial X\)
+(polynomial in the differential case). On each strip
+\(|\operatorname{Im}\lambda|\leq C\) it is an elliptic suspended family,
+hence invertible for \(|\operatorname{Re}\lambda|\) large in the strip.
+The Fredholm index of \(I(P,\lambda)\) is constant in \(\lambda\), so it is
+zero. Hence the analytic Fredholm theorem below applies on each strip,
+and the boundary spectrum meets each strip in a finite set.
 
 \begin{theorem}[Analytic Fredholm theorem]
 Let \(T(\lambda)\) be a holomorphic family of Fredholm operators of index
@@ -1150,8 +1931,51 @@ where \(T\) is invertible, hence on the whole overlap by the identity
 theorem.  This continues the inverse to \(U_N\).  Continuations along two
 paths agree by the same overlap argument (equivalently, by uniqueness in the
 meromorphic sheaf), so the local inverses assemble to one meromorphic inverse
-on the domain.
+on the domain; see Figure~\ref{fig:continuation}.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \fill[gray!8,draw=gray] plot[smooth cycle,tension=.8]
+   coordinates {(-.6,.2) (.4,1.9) (3,2.5) (6.2,2.4) (8.4,1.3) (8.2,-.6)
+     (5.6,-1.2) (2.8,-1.0) (.6,-1.1)};
+ \node[gray!60!black] at (6.9,-.8) {\(\Omega\)};
+ % path
+ \coordinate (p0) at (.5,.3);
+ \coordinate (p1) at (7.3,.6);
+ \foreach \c/\r in {(.5,.3)/.75,(1.65,.95)/.8,(2.95,1.15)/.75,
+   (4.25,.75)/.8,(5.45,.2)/.75,(6.5,.3)/.75,(7.3,.6)/.7}
+   \fill[blue!70!black,opacity=.10] \c circle (\r);
+ \foreach \c/\r in {(.5,.3)/.75,(1.65,.95)/.8,(2.95,1.15)/.75,
+   (4.25,.75)/.8,(5.45,.2)/.75,(6.5,.3)/.75,(7.3,.6)/.7}
+   \draw[blue!70!black,thin] \c circle (\r);
+ \draw[blue!70!black,very thick] plot[smooth,tension=.7] coordinates
+   {(.5,.3) (1.65,.95) (2.95,1.15) (4.25,.75) (5.45,.2) (6.5,.3) (7.3,.6)};
+ \fill (p0) circle (2pt) node[below left,inner sep=2pt] {\(\lambda_0\)};
+ \fill (p1) circle (2pt) node[below right,inner sep=2pt] {\(\lambda_*\)};
+ \node[blue!70!black,font=\footnotesize] at (.3,-.75) {\(U_0\)};
+ \node[blue!70!black,font=\footnotesize] at (1.65,1.95) {\(U_1\)};
+ \node[blue!70!black,font=\footnotesize] at (2.95,2.1) {\(U_2\)};
+ \node[blue!70!black,font=\footnotesize] at (4.3,-.3) {\(\cdots\)};
+ \node[blue!70!black,font=\footnotesize] at (7.55,1.5) {\(U_N\)};
+ % poles
+ \foreach \p in {(1.0,-.45),(2.3,-.55),(3.6,1.75),(4.4,.05),(5.55,-.55),
+   (6.2,1.45),(7.75,-.3),(2.25,1.6)}
+   \node[red!70!black,font=\normalsize] at \p {\(\times\)};
+\end{tikzpicture}
+\caption[Meromorphic continuation along a path]{Continuation of the
+inverse in the analytic Fredholm theorem.  A path in the connected domain
+\(\Omega\) joins the point \(\lambda_0\), where \(T(\lambda_0)\) is
+invertible, to \(\lambda_*\); it is covered by finitely many block
+neighbourhoods \(U_0,\ldots,U_N\) (blue discs) with connected nonempty
+successive overlaps.  On each \(U_j\), Cramer's rule gives a meromorphic
+inverse; its poles (\(\times\)) are discrete, so each overlap
+\(U_j\cap U_{j+1}\) contains a nonempty open set where \(T\) is invertible,
+and the inverses on \(U_j\) and \(U_{j+1}\) agree on the overlap by the
+identity theorem.}
+\label{fig:continuation}
+\end{figure}
 
 Applied to \(I(P,\lambda)\), this theorem yields a discrete set
 \[
@@ -1170,11 +1994,53 @@ direction in which the weight is moved.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.74\textwidth]{drawing96.png}
-\caption[Mellin contours and indicial roots]{Changing the weight moves the Mellin contour. The index is
-constant while the contour remains in a pole-free strip and jumps by the
-algebraic multiplicities of the enclosed indicial roots when a pole is
-crossed.}
+\begin{tikzpicture}[>=Latex,thick,font=\small,yscale=1.15]
+ \def\A{3.6}\def\C{1.9}\def\al{.45}
+ % no roots for |Re lambda| > a_1 within the strip
+ \fill[gray!10] (-5.1,-\C) rectangle (-\A,\C) (\A,-\C) rectangle (5.1,\C);
+ % root-free band |Im lambda| < alpha
+ \fill[gray!22] (-\A,-\al) rectangle (\A,\al);
+ \draw[gray,thin,dashed] (-5.1,\C)--(5.1,\C) (-5.1,-\C)--(5.1,-\C);
+ \draw[gray,thin,dashed] (-\A,-\C-.15)--(-\A,\C+.15) (\A,-\C-.15)--(\A,\C+.15);
+ \draw[->,gray] (-5.3,0)--(5.4,0) node[above right,black,inner sep=1pt]
+   {\(\operatorname{Re}\lambda\)};
+ \draw[->,gray] (0,-\C-.35)--(0,\C+.45) node[above,black] {\(\operatorname{Im}\lambda\)};
+ % indicial roots
+ \foreach \p in {(-2.9,1.35),(-2.1,.85),(-1.2,1.55),(-.55,.75),(.6,1.2),
+   (1.5,1.6),(2.2,.8),(3.0,1.3),(-3.1,-1.5),(-1.6,-1.6),(-.4,-1.65),
+   (.9,-1.55),(2.6,-1.45),(1.7,-1.75)}
+   \fill[black!75] \p circle (2.2pt);
+ \foreach \p in {(-2.4,-1.0),(-.9,-.85),(1.3,-1.1),(2.9,-.75)}
+   \fill[red!70!black] \p circle (2.6pt);
+ % admissible Mellin lines
+ \draw[blue!70!black,very thick,postaction={decorate},decoration={markings,
+   mark=at position .8 with {\arrow{Latex}}}] (-5.1,-.2)--(5.1,-.2);
+ \node[blue!70!black,anchor=west,font=\footnotesize] at (5.15,-.2)
+   {\(\operatorname{Im}\lambda=-\delta\)};
+ \draw[red!70!black,very thick,postaction={decorate},decoration={markings,
+   mark=at position .8 with {\arrow{Latex}}}] (-5.1,-1.3)--(5.1,-1.3);
+ \node[red!70!black,anchor=west,font=\footnotesize] at (5.15,-1.3)
+   {\(\operatorname{Im}\lambda=-\delta'\)};
+ % labels
+ \node[font=\footnotesize,below] at (-\A,-\C-.15) {\(-a_1\)};
+ \node[font=\footnotesize,below] at (\A,-\C-.15) {\(a_1\)};
+ \node[font=\footnotesize,anchor=east] at (-5.15,\C) {\(\operatorname{Im}\lambda=C\)};
+ \node[font=\footnotesize,anchor=east] at (-5.15,-\C) {\(\operatorname{Im}\lambda=-C\)};
+ \node[font=\footnotesize,anchor=south west,inner sep=1pt] at (-3.5,.04)
+   {\(|\operatorname{Im}\lambda|<\alpha\)};
+\end{tikzpicture}
+\caption[Mellin contours and indicial roots]{Indicial roots (dots) of a
+b-elliptic \(P\) in the strip \(|\operatorname{Im}\lambda|\leq C\); since
+\(I(P,\lambda)\) is invertible for \(|\operatorname{Re}\lambda|\) large in
+the strip, they lie in \(|\operatorname{Re}\lambda|<a_1\) (light grey
+regions are root-free).  In this example no root lies in the dark band
+\(|\operatorname{Im}\lambda|<\alpha\).  The weight \(x^\delta\) corresponds to
+the Mellin line \(\operatorname{Im}\lambda=-\delta\), which is admissible
+for every \(|\delta|<\alpha\) (blue); along such weights the index is
+constant.  Moving the weight to \(\delta'\) (red line, also admissible)
+crosses the roots with \(-\delta'<\operatorname{Im}\lambda<-\delta\) (red
+dots), and the index jumps by the sum of their algebraic multiplicities,
+with sign fixed by the direction of the move.}
 \end{figure}
 
 \section{The full b-calculus and the Fredholm parametrix}
@@ -1184,9 +2050,8 @@ remainders, but their normal operators need not vanish. Full ellipticity
 allows one to remove this boundary error.
 
 \begin{theorem}[Full b-parametrix; quoted]
-Let \(P\) be b-elliptic and fully elliptic at the admissible weight
-\(\delta\), including the uniform parameter estimates in the preceding
-definition. Then the full b-calculus contains a two-sided parametrix
+Let \(P\in\Psi_b^m(X;E,F)\) be b-elliptic and fully elliptic at the
+admissible weight \(\delta\). Then the full b-calculus contains a two-sided parametrix
 \(Q\) such that
 \[
  PQ=I-R_R,\qquad QP=I-R_L.
@@ -1240,10 +2105,14 @@ multiplicativity, and restricting to the front face gives
 \]
 If the contour is shifted, the residue theorem adds terms
 \[
- x^{i\lambda_0}(\log x)^j a_{\lambda_0,j}(y,y'),
+ \left(\frac{x}{x'}\right)^{i\lambda_0}
+ \left(\log\frac{x}{x'}\right)^j a_{\lambda_0,j}(y,y'),
+ \qquad 0\leq j\leq k-1,
 \]
-where \(\lambda_0\) is an indicial root and \(j\) is one less than the
-order of the corresponding pole. These are precisely the
+where \(\lambda_0\) is an indicial root and \(k\) is the order of the
+corresponding pole: the residue of \((x/x')^{i\lambda}F(\lambda)\) at a pole
+of order \(k\) involves the first \(k-1\) derivatives of
+\((x/x')^{i\lambda}\) in \(\lambda\). These are precisely the
 polyhomogeneous terms allowed in the full calculus.
 
 At the level of complete index families, the construction is performed on
@@ -1257,12 +2126,42 @@ parametrix below.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.43\textwidth]{drawing99.png}
-\caption[Construction of the full b-parametrix]{The full parametrix alternates interior symbol inversion with
-indicial correction at the front face.  The face labels in the original
-diagram record the resulting orders at \(\mathrm{lb}\), \(\mathrm{ff}\),
-and \(\mathrm{rb}\); positivity at the side faces is what makes the final
-residual error compact.}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \def\R{1.3}
+ \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+   --(4,0)--(4,4)--(0,4)--cycle;
+ \draw[blue!70!black,line width=1.3pt] (0,\R)--(0,4);
+ \draw[blue!70!black,line width=1.3pt] (\R,0)--(4,0);
+ \draw[red!70!black,line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,
+   radius=\R];
+ \draw[->,gray,thin] (4,0)--(4.35,0) node[right,black] {\(x\)};
+ \draw[->,gray,thin] (0,4)--(0,4.35) node[above,black] {\(x'\)};
+ \node[blue!70!black,anchor=east] at (-.08,2.65)
+   {\(\mathrm{lb}\colon\ O(\rho_{\mathrm{lb}}^{\alpha+\delta})\)};
+ \node[blue!70!black,anchor=north] at (2.65,-.08)
+   {\(\mathrm{rb}\colon\ O(\rho_{\mathrm{rb}}^{\alpha-\delta})\)};
+ \node[red!70!black,anchor=north east,align=right] at ({\R*cos(45)-.05},{\R*sin(45)-.05})
+   {\(\mathrm{ff}\colon\)\\\(O(\rho_{\mathrm{ff}}^{\alpha_0})\)};
+ \node at (2.4,2.4) {\(X_b^2\)};
+\end{tikzpicture}
+\caption[Construction of the full b-parametrix]{The corner of \(X_b^2\),
+with the left face \(\mathrm{lb}\) (the lift of \(\{x=0\}\), vertical), the
+front face \(\mathrm{ff}\) (arc), and the right face \(\mathrm{rb}\) (the
+lift of \(\{x'=0\}\), horizontal).  The labels record the orders of
+vanishing of the remainder of the full parametrix as powers of boundary
+defining functions \(\rho_{\mathrm{lb}}\), \(\rho_{\mathrm{ff}}\),
+\(\rho_{\mathrm{rb}}\) (for instance \(\rho_{\mathrm{lb}}=x/x'\) and
+\(\rho_{\mathrm{rb}}=x'/x\) near the front face).  The front-face order
+\(\alpha_0>0\) comes from the indicial correction, which makes the normal
+operator of the remainder vanish.  The side-face orders come from
+shifting the Mellin contour off \(\operatorname{Im}\lambda=-\delta\): down
+to \(\operatorname{Im}\lambda=-\delta-\alpha\) near \(\mathrm{lb}\), where
+\(|(x/x')^{i\lambda}|=(x/x')^{\delta+\alpha}\), and up to
+\(\operatorname{Im}\lambda=-\delta+\alpha\) near \(\mathrm{rb}\), where
+\(|(x/x')^{i\lambda}|=(x'/x)^{\alpha-\delta}\).  Conjugation by the weight,
+\(x^{-\delta}Rx^{\delta}\), multiplies the kernel by \((x'/x)^{\delta}\) and
+turns the pair \((\alpha+\delta,\alpha-\delta)\) into \((\alpha,\alpha)\);
+these positive orders are what make the final residual error compact.}
 \end{figure}
 
 Iterating at the interior diagonal and at the boundary faces gives
@@ -1283,19 +2182,22 @@ spaces.
 A residual kernel gains arbitrarily many b-derivatives. Vanishing of its
 normal operator removes the translation-invariant limit on the cylindrical
 end, while its positive side-face weights give uniform decay there. Cut
-the cylinder at \(t=T\). On the compact part, Rellich's lemma makes the
+the cylinder at \(u=-T\). On the compact part, Rellich's lemma makes the
 operator compact; on the tail, the operator norm tends to zero as
 \(T\to\infty\). Hence the full operator is a norm limit of compact
 operators.
 
-More explicitly, let \(\chi_T\) equal one on \(t\leq T\) and vanish on
-\(t\geq T+1\). The operator \(\chi_TR\chi_T\) factors as
+More explicitly, let \(\chi_T\) equal one on \(\{u\geq-T\}\), which
+contains the compact part, and vanish on \(\{u\leq-T-1\}\). The operator
+\(\chi_TR\chi_T\) factors as
 \[
- H_b^s\xrightarrow{\,R\,}H_b^{s+N}
+ H_b^s\xrightarrow{\,\chi_T\,}H_b^s\xrightarrow{\,R\,}H_b^{s+N}
  \xrightarrow{\,\chi_T\,}H_b^s
 \]
-for any \(N>0\); the second arrow is compact by Rellich on the truncated
-cylinder. The full-calculus residual mapping theorem, using both
+for any \(N>0\). The second arrow is merely bounded; the third arrow,
+multiplication by the compactly supported \(\chi_T\) from \(H_b^{s+N}\) to
+\(H_b^s\), is compact by Rellich's lemma on the truncated cylinder, so the
+composite is compact. The full-calculus residual mapping theorem, using both
 \(N(R)=0\) and the strictly positive side-face orders stated above, gives
 \[
  \|(1-\chi_T)R\|+\|R(1-\chi_T)\|\longrightarrow0.
@@ -1331,10 +2233,10 @@ is Fredholm.
 \end{proof}
 
 \begin{corollary}[Elliptic and polyhomogeneous regularity]
-If \(Pu=f\), where \(u\in x^\delta H_b^{s_0}\) and
-\(f\in x^\delta H_b^{s-m}\), then \(u\in x^\delta H_b^s\). If, in
+If \(Pv=f\), where \(v\in x^\delta H_b^{s_0}\) and
+\(f\in x^\delta H_b^{s-m}\), then \(v\in x^\delta H_b^s\). If, in
 addition, the coefficients of \(P\) and \(f\) are polyhomogeneous with
-compatible index families, then \(u\) is polyhomogeneous. Its exponents
+compatible index families, then \(v\) is polyhomogeneous. Its exponents
 are generated by those index families and the indicial roots; higher-order
 poles produce logarithms. In particular, a null-solution of a
 polyhomogeneous fully elliptic operator has such an expansion.
@@ -1343,7 +2245,7 @@ polyhomogeneous fully elliptic operator has such an expansion.
 \begin{proof}
 Apply the parametrix:
 \[
- u=Qf+R_Lu.
+ v=Qf+R_Lv.
 \]
 The first term gains \(m\) derivatives, and the residual term gains
 arbitrarily many. Iteration gives the Sobolev regularity. The additional
@@ -1366,27 +2268,71 @@ from the zero section. Thus \(P\) is b-elliptic. Its indicial family is
 invertible on the unweighted line if and only if
 \(A^+\) is invertible.
 
-If \(A^+\) has kernel, one may choose a small nonzero weight
-\(\delta\) whose Mellin line avoids the boundary spectrum. The resulting
-weighted realization is Fredholm, but its index depends on the side from
-which the zero indicial roots are crossed. When the contour crosses an
-indicial root, the weighted Fredholm index jumps by the full algebraic
-multiplicity of that root, with sign determined by the direction of the
-crossing.
+Since \(I(P,\lambda)=c(dx/x)(i\lambda+A^+)\), the boundary spectrum is
+\(\operatorname{Spec}_b(P)=\{\lambda=ia:a\in\operatorname{spec}(A^+)\}\),
+and the root \(\lambda=0\) has multiplicity \(h=\dim\ker A^+\) (a simple
+pole of \(I(P,\lambda)^{-1}\) with residue of rank \(h\)). If \(A^+\) has
+kernel, choose a weight \(\pm\epsilon\) with
+\(0<\epsilon<\min\{|a|:0\neq a\in\operatorname{spec}(A^+)\}\); both Mellin
+lines \(\operatorname{Im}\lambda=\mp\epsilon\) avoid the boundary spectrum
+and the realizations
+\[
+ P_{\pm\epsilon}=D^+:x^{\pm\epsilon}H_b^1(X;E^+)\longrightarrow
+ x^{\pm\epsilon}L_b^2(X;E^-)
+\]
+are Fredholm, on the manifold \(X_\infty\) compactified at
+\(x=0\).
 
-This integer jump is distinct from the half-kernel term in the APS
-formula. The latter belongs to the reduced eta invariant
+\begin{proposition}[APS index as a weighted index]\label{prop:weighted-APS}
+For \(\epsilon\) as above,
+\[
+ \operatorname{ind}D^+_{\mathrm{APS}}=\operatorname{ind}P_{+\epsilon},
+ \qquad
+ \operatorname{ind}P_{-\epsilon}-\operatorname{ind}P_{+\epsilon}=h .
+\]
+\end{proposition}
+
+\begin{proof}
+On the cylinder a null solution is a sum of modes
+\(e^{-\lambda u}\phi_\lambda\), \(\lambda\in\operatorname{spec}(A^+)\).
+Such a mode lies in \(x^{\epsilon}L_b^2=e^{\epsilon u}L^2(du\,dy)\) iff
+\(\lambda<-\epsilon\), i.e.\ iff \(\lambda<0\); so restriction to \(X\) and
+extension identify \(\ker P_{+\epsilon}\) with the kernel of the APS
+realization of Section~\ref{sec:APS-realization}, whose boundary data are
+exactly the negative modes. The cokernel of \(P_{+\epsilon}\) is the kernel
+of \(D^-\) on the dual space \(x^{-\epsilon}L_b^2\); a mode of \(A^-\) with
+eigenvalue \(\mu\) lies there iff \(\mu<\epsilon\), i.e.\ \(\mu\leq0\), which
+is the adjoint APS condition \(\Pi_{>0}(A^-)\gamma\psi=0\) of
+Section~\ref{sec:APS-realization}. The same argument for \(-\epsilon\)
+identifies \(P_{-\epsilon}\) with the realization defined by the condition
+\(\Pi_{>0}(A^+)\gamma\phi=0\), whose kernel may also contain zero modes and
+whose adjoint condition excludes them. The APS domain is a closed
+subspace of codimension \(h\) in this larger domain (the boundary values
+in \(\ker A^+\) are removed), and restricting a Fredholm operator to a
+closed subspace of codimension \(h\) lowers its index by \(h\).
+\end{proof}
+
+Consequently
+\[
+ \operatorname{ind}D^+_{\mathrm{APS}}
+ =\frac{\operatorname{ind}P_{+\epsilon}+\operatorname{ind}P_{-\epsilon}}2
+ -\frac h2 .
+\]
+The term \(-h/2\) in the APS formula is exactly half the weight jump across
+the zero indicial root; by the APS theorem proved below, the symmetric
+average of the two weighted indices is \(\int_X[\widehat A(TX)\operatorname{ch}(E/S)]_{[n]}-\eta(A^+)/2\).
+Combining the two corrections gives the reduced eta invariant
 \[
  \bar\eta(A^+)
- =\frac{\eta(A^+)+\dim\ker A^+}2
+ =\frac{\eta(A^+)+\dim\ker A^+}2 ,
 \]
-and reflects the strict/non-strict choice at the zero eigenspace. It is not
-a weighted-index jump.
+in which the strict/non-strict choice at the zero eigenspace appears as
+the choice of the weight \(+\epsilon\).
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,thick]
- \draw[->] (-4.2,0)--(4.2,0) node[right] {\(\lambda\)};
+ \draw[->] (-4.2,0)--(4.2,0) node[right] {\(\lambda\in\operatorname{spec}(A^+)\)};
  \draw[very thick,blue!70!black] (-3.8,0)--(-.18,0);
  \draw[very thick,red!70!black] (.18,0)--(3.8,0);
  \fill (0,0) circle (2.5pt);
@@ -1394,19 +2340,23 @@ a weighted-index jump.
    \fill (\x,0) circle (2pt);
  \draw[->,blue!70!black] (-2.7,.35)--(-2.7,1.2);
  \node[blue!70!black,above,align=center] at (-2.7,1.2)
-   {\(e^{\lambda t}\) decays\\APS-allowed};
+   {\(e^{-\lambda u}\) decays\\APS-allowed};
  \draw[->,red!70!black] (2.4,.35)--(2.4,1.2);
  \node[red!70!black,above,align=center] at (2.4,1.2)
-   {\(e^{\lambda t}\) grows\\projected out};
+   {\(e^{-\lambda u}\) grows\\projected out};
  \node[below,align=center] at (0,-.25)
    {zero mode\\requires a choice};
 \end{tikzpicture}
-\caption[APS splitting of cylindrical modes]{On the outward cylinder, the tangential spectrum splits boundary
-data into decaying and growing modes. The APS projection makes this split
-at \(\lambda=0\).}
+\caption[APS splitting of cylindrical modes]{On the attached cylinder,
+where \(u\to-\infty\), the null solution in the \(\lambda\)-eigenspace of
+\(A^+\) is \(e^{-\lambda u}\); the tangential spectrum splits boundary data
+into decaying (\(\lambda<0\)) and growing (\(\lambda>0\)) modes. The APS
+projection \(\Pi_{\geq0}(A^+)\) puts the zero modes on the projected-out
+side.}
 \end{figure}
 
 \section{The APS boundary realization}
+\label{sec:APS-realization}
 
 The preceding b-Fredholm theorem explains the cylindrical realization.
 We now return to the compact manifold with boundary and prove that its
@@ -1415,9 +2365,9 @@ section here avoids using the indicial family before it has been defined.
 
 Let
 \[
- \gamma:H^1(X;E^+)\longrightarrow H^{1/2}(Y;E^+|_Y)
+ \gamma:H^1(X;E^\pm)\longrightarrow H^{1/2}(Y;E^\pm|_Y)
 \]
-be the trace map. Since \(A^+\) is self-adjoint and elliptic on the closed
+be the trace maps. Since \(A^+\) is self-adjoint and elliptic on the closed
 manifold \(Y\), it has discrete real spectrum, and its spectral projections
 are order-zero pseudodifferential operators. Define
 \[
@@ -1426,14 +2376,19 @@ are order-zero pseudodifferential operators. Define
 and
 \[
 \mathcal D_{\mathrm{APS}}(D^+)
- =\left\{u\in H^1(X;E^+):
-          \Pi_{\geq0}(A^+)\gamma u=0\right\}.
+ =\left\{\phi\in H^1(X;E^+):
+          \Pi_{\geq0}(A^+)\gamma\phi=0\right\}.
 \]
 Thus the boundary value is allowed to lie only in the negative spectral
 subspace of \(A^+\). Since
 \(\Pi_{\geq0}(A^+):H^{1/2}(Y)\to H^{1/2}(Y)\) and the trace map are bounded,
 this domain is the kernel of a bounded map from \(H^1(X;E^+)\) to
-\(H^{1/2}(Y;E^+|_Y)\). It is therefore closed in the \(H^1\) graph norm.
+\(H^{1/2}(Y;E^+|_Y)\). It is therefore closed in \(H^1\).
+We write \(D^+_{\mathrm{APS}}\) for \(D^+\) with this domain, viewed as an
+unbounded operator \(L^2(X;E^+)\to L^2(X;E^-)\). Throughout this section
+\(u\in[0,1)\) is the inward collar coordinate of
+Section~\ref{subsec:conventions}, sections of \(E^+\) are denoted
+\(\phi\), and sections of \(E^-\) are denoted \(\psi\).
 
 \begin{figure}[htbp]
 \centering
@@ -1441,38 +2396,85 @@ this domain is the kernel of a bounded map from \(H^1(X;E^+)\) to
  \draw[->] (-4.3,0)--(4.3,0) node[right] {\(\operatorname{spec}(A^+)\)};
  \foreach \x in {-3.4,-2.6,-1.5,-.7,.8,1.7,2.8,3.5}
    \fill (\x,0) circle (2pt);
- \fill (0,0) circle (2.5pt);
+ \fill[red!70!black] (0,0) circle (2.7pt);
  \draw[decorate,decoration={brace,amplitude=6pt},blue!70!black]
-   (-3.8,.35)--(-.2,.35)
-   node[midway,above=7pt] {allowed boundary data};
+   (-3.8,.3)--(-.3,.3)
+   node[midway,above=8pt] {allowed boundary data: \(\lambda<0\)};
  \draw[decorate,decoration={brace,amplitude=6pt,mirror},red!70!black]
-   (.2,-.35)--(3.8,-.35)
-   node[midway,below=7pt] {removed by \(\Pi_{\geq0}\)};
- \node[red!70!black,above] at (0,.35) {zero modes};
+   (-.2,-.3)--(3.8,-.3)
+   node[midway,below=8pt] {removed by \(\Pi_{\geq0}(A^+)\)};
+ \draw[->,red!70!black,thin] (-1.9,-1.05)
+   node[left] {zero modes (removed)} to[out=0,in=-110] (-.06,-.1);
 \end{tikzpicture}
-\caption[APS spectral boundary projection]{The APS condition is nonlocal: it uses the global spectral
-decomposition of the tangential operator rather than pointwise boundary
-values.}
+\caption[APS spectral boundary projection]{The APS condition is
+nonlocal: it uses the global spectral decomposition of the tangential
+operator rather than pointwise boundary values.  The zero modes are on
+the removed side.}
 \end{figure}
 
-Green's formula determines the adjoint domain.  With inward collar
-coordinate \(r\),
+Green's formula determines the adjoint domain.  On the collar,
+\(D^-=c(du)(\partial_u+A^-)\), and
 \[
- \langle D^+u,v\rangle_X-\langle u,D^-v\rangle_X
- =-\langle c(dr)\gamma u,\gamma v\rangle_Y.
+ \langle D^+\phi,\psi\rangle_X-\langle \phi,D^-\psi\rangle_X
+ =-\langle c(du)\gamma\phi,\gamma\psi\rangle_Y,
+ \qquad \phi\in H^1(X;E^+),\ \psi\in H^1(X;E^-).
 \]
-Recall that \(A^-=-c(dr)A^+c(dr)^{-1}\) is the tangential operator on
-\(E^-|_Y\). Because Clifford multiplication sends the \(\lambda\)-space
-of \(A^+\) to the \(-\lambda\)-space of \(A^-\), Green's formula gives
-the explicit adjoint domain
+Recall that \(A^-=-c(du)A^+c(du)^{-1}\) is the tangential operator on
+\(E^-|_Y\), so Clifford multiplication sends the \(\lambda\)-space
+of \(A^+\) to the \(-\lambda\)-space of \(A^-\).
+
+\begin{lemma}[Adjoint domain]\label{lem:APS-adjoint}
+The Hilbert-space adjoint of \(D^+_{\mathrm{APS}}\) is \(D^-\) with domain
 \[
  \mathcal D((D^+_{\mathrm{APS}})^*)
- =\{v\in H^1(X;E^-):\Pi_{>0}(A^-)\gamma v=0\}.
+ =\{\psi\in H^1(X;E^-):\Pi_{>0}(A^-)\gamma\psi=0\}.
 \]
-Indeed, this condition makes \(\gamma v\) orthogonal to
-\(c(dr)\gamma u\) for every allowed negative boundary value of \(u\),
-and maximality follows from surjectivity of the trace map. The strict
-projection at zero is the source of the kernel-dimension correction.
+In particular every element of the adjoint domain lies in \(H^1\).
+\end{lemma}
+
+\begin{proof}
+If \(\psi\in H^1\) satisfies the displayed condition, then \(\gamma\psi\)
+lies in the nonpositive spectral subspace of \(A^-\), which is orthogonal
+to \(c(du)\gamma\phi\) for every allowed \(\phi\), since \(c(du)\gamma\phi\)
+lies in the positive subspace. Green's formula shows that \(\psi\) is in
+the adjoint domain.
+
+Conversely, let \(\psi\in L^2\) be in the adjoint domain, so
+\(\langle D^+\phi,\psi\rangle=\langle\phi,f\rangle\) for all
+\(\phi\in\mathcal D_{\mathrm{APS}}\), with \(f\in L^2\). Testing with
+\(\phi\in C_c^\infty(X^\circ)\) gives \(D^-\psi=f\) weakly, hence
+\(\psi\in H^1_{\mathrm{loc}}(X^\circ)\) by interior elliptic regularity.
+Fix \(\chi\in C_c^\infty([0,\varepsilon))\) equal to one near \(u=0\). Then
+\(\chi\psi\) is still in the adjoint domain, with \(f\) replaced by
+\(\chi f+c(du)\chi'\psi\in L^2\), so it suffices to treat \(\chi\psi\). Let
+\(\{e_\mu\}\) be an orthonormal eigenbasis of \(A^-\) and write
+\(\chi\psi=\sum_\mu b_\mu(u)e_\mu\), \(c(du)^{-1}(\chi f+c(du)\chi'\psi)
+=\sum_\mu g_\mu(u)e_\mu\). Testing with \(\phi=\theta(u)c(du)^{-1}e_\mu\),
+\(\theta\in C_c^\infty((0,\varepsilon))\), gives
+\(b_\mu'+\mu b_\mu=g_\mu\) in \(\mathcal D'((0,\varepsilon))\), so
+\(b_\mu\in H^1((0,\varepsilon))\), \(b_\mu(\varepsilon)=0\), and
+\(\sum_\mu\lVert g_\mu\rVert^2<\infty\). For \(\mu>0\), the section
+\(c(du)^{-1}e_\mu\) lies in the \((-\mu)\)-eigenspace of \(A^+\), so
+\(\phi=\theta(u)c(du)^{-1}e_\mu\) with \(\theta(0)=1\) is an allowed test
+section; one-dimensional integration by parts in the adjoint identity
+leaves only the boundary term, which is a nonzero multiple of
+\(\overline{b_\mu(0)}\). Hence \(b_\mu(0)=0\) for \(\mu>0\). Now
+\[
+ \int_0^\varepsilon|b_\mu'+\mu b_\mu|^2du
+ =\int_0^\varepsilon(|b_\mu'|^2+\mu^2|b_\mu|^2)du-\mu|b_\mu(0)|^2,
+\]
+and the last term is \(\geq0\) for every \(\mu\): it vanishes for \(\mu>0\)
+and has the favorable sign for \(\mu\leq0\). Summing over \(\mu\) and using
+the elliptic graph-norm equivalence for \(A^-\) on \(Y\) gives
+\(\chi\psi\in H^1\), with
+\(\lVert\chi\psi\rVert_{H^1}\leq C\bigl(\sum_\mu\lVert g_\mu\rVert^2\bigr)^{1/2}
++C\lVert\psi\rVert_{L^2}\). Thus \(\psi\in H^1\), and its boundary values
+are \(\gamma\psi=\sum_\mu b_\mu(0)e_\mu\), which satisfy
+\(\Pi_{>0}(A^-)\gamma\psi=0\).
+\end{proof}
+
+The strict projection at zero in the adjoint condition is the source of
+the kernel-dimension correction.
 
 \begin{theorem}[Fredholmness of the APS realization]
 The operator
@@ -1481,9 +2483,10 @@ The operator
  \mathcal D_{\mathrm{APS}}(D^+)
  \longrightarrow L^2(X;E^-)
 \]
-is Fredholm. If \(A^+\) is invertible, restriction to \(X\) and extension
-along the cylinder identify its kernel and cokernel with those of the
-\(L^2\) realization on \(X_\infty\). Consequently
+is Fredholm, and its cokernel is the kernel of \(D^-\) on the domain of
+Lemma~\ref{lem:APS-adjoint}. If \(A^+\) is invertible, restriction to \(X\)
+and extension along the cylinder identify its kernel and cokernel with
+those of the \(L^2\) realization on \(X_\infty\). Consequently
 \[
  \operatorname{ind}D^+_{\mathrm{APS}}
  =\operatorname{ind}_{L^2}D^+_{X_\infty}.
@@ -1491,36 +2494,36 @@ along the cylinder identify its kernel and cokernel with those of the
 \end{theorem}
 
 \begin{proof}
-Choose an orthonormal eigenbasis \(A^+\phi_\lambda=\lambda\phi_\lambda\)
+Choose an orthonormal eigenbasis \(A^+e_\lambda=\lambda e_\lambda\)
 and expand on the collar,
 \[
- u(r,y)=\sum_\lambda u_\lambda(r)\phi_\lambda(y).
+ \phi(u,y)=\sum_\lambda a_\lambda(u)e_\lambda(y).
 \]
 The product operator is the direct sum of the one-dimensional operators
-\(\partial_r+\lambda\).  For a scalar function \(f\), integration by
+\(\partial_u+\lambda\).  For a scalar function \(f\), integration by
 parts gives
 \[
- \int_0^\varepsilon|f'+\lambda f|^2dr
- =\int_0^\varepsilon(|f'|^2+\lambda^2|f|^2)dr
+ \int_0^\varepsilon|f'+\lambda f|^2du
+ =\int_0^\varepsilon(|f'|^2+\lambda^2|f|^2)du
    +\lambda|f(\varepsilon)|^2-\lambda|f(0)|^2.
 \]
 For \(\lambda\geq0\), the APS condition sets \(f(0)=0\).  For
 \(\lambda<0\), the last term has the favorable sign.  A cutoff at
-\(r=\varepsilon\), followed by summation over \(\lambda\), yields the
+\(u=\varepsilon\), followed by summation over \(\lambda\), yields the
 collar estimate below.  Here one uses
 \[
- \lVert w\rVert_{H^1(Y)}^2
- \asymp \lVert A^+w\rVert_{L^2(Y)}^2+\lVert w\rVert_{L^2(Y)}^2,
+ \lVert g\rVert_{H^1(Y)}^2
+ \asymp \lVert A^+g\rVert_{L^2(Y)}^2+\lVert g\rVert_{L^2(Y)}^2,
 \]
 the elliptic graph-norm equivalence for \(A^+\); the finitely many
 eigenvalues in a fixed bounded interval are absorbed by the \(L^2\)-term.
 Thus
 \[
- \lVert u\rVert_{H^1([0,\varepsilon)\times Y)}
+ \lVert \phi\rVert_{H^1([0,\varepsilon)\times Y)}
  \leq C\left(
- \lVert D^+u\rVert_{L^2}
- +\lVert u\rVert_{L^2}
- +\lVert u\rVert_{H^1(\{r>\varepsilon/2\})}
+ \lVert D^+\phi\rVert_{L^2}
+ +\lVert \phi\rVert_{L^2}
+ +\lVert \phi\rVert_{H^1(\{u>\varepsilon/2\})}
  \right).
 \]
 Choose a partition of unity with one function supported in the collar and
@@ -1529,37 +2532,41 @@ The ordinary interior elliptic estimate controls the interior function,
 and its compact lower-order remainder is absorbed into the \(L^2\)-term.
 This gives
 \[
- \lVert u\rVert_{H^1(X)}
- \leq C\bigl(\lVert D^+u\rVert_{L^2(X)}
-              +\lVert u\rVert_{L^2(X)}\bigr).
+ \lVert \phi\rVert_{H^1(X)}
+ \leq C\bigl(\lVert D^+\phi\rVert_{L^2(X)}
+              +\lVert \phi\rVert_{L^2(X)}\bigr).
 \]
-The same estimate holds for the adjoint problem just displayed. Rellich
+By Lemma~\ref{lem:APS-adjoint} and the same computation, the analogous
+estimate holds for \(D^-\) on the adjoint domain. Rellich
 compactness first makes each kernel finite-dimensional: the unit ball of a
 kernel is precompact in \(L^2\), and the estimate upgrades \(L^2\)
 convergence to \(H^1\) convergence.
 
 For closed range, the estimate implies the sharper bound
 \[
- \lVert u\rVert_{H^1}\leq C\lVert D^+u\rVert_{L^2},
- \qquad u\perp\ker D^+_{\mathrm{APS}}.
+ \lVert \phi\rVert_{H^1}\leq C\lVert D^+\phi\rVert_{L^2},
+ \qquad \phi\perp\ker D^+_{\mathrm{APS}}.
 \]
-Otherwise there would be \(u_j\perp\ker D^+_{\mathrm{APS}}\) with
-\(\lVert u_j\rVert_{H^1}=1\) and \(D^+u_j\to0\). Rellich gives an
+Otherwise there would be \(\phi_j\perp\ker D^+_{\mathrm{APS}}\) with
+\(\lVert \phi_j\rVert_{H^1}=1\) and \(D^+\phi_j\to0\). Rellich gives an
 \(L^2\)-convergent subsequence; applying the original estimate to
 differences makes it \(H^1\)-convergent to a unit vector in the kernel,
 contradicting orthogonality. The sharper bound makes the range closed.
-Repeating the argument for the adjoint gives finite-dimensional cokernel.
-Thus the APS realization is Fredholm.
+Since the range is closed, the cokernel is the kernel of the adjoint,
+which by Lemma~\ref{lem:APS-adjoint} is the kernel of \(D^-\) on an
+\(H^1\) domain satisfying the same estimate; it is therefore
+finite-dimensional. Thus the APS realization is Fredholm.
 
-Assume now that \(A^+\) is invertible and write the outward cylinder
-coordinate as \(t=-r\geq0\).  A solution in the \(\lambda\)-eigenspace is
+Assume now that \(A^+\) is invertible and continue \(u\) to \(u\leq0\) on
+the attached cylinder. A solution in the \(\lambda\)-eigenspace is
 \[
- u_\lambda(t)=e^{\lambda t}u_\lambda(0).
+ a_\lambda(u)=e^{-\lambda u}a_\lambda(0).
 \]
-It is square integrable exactly for \(\lambda<0\), precisely the boundary
-data allowed by the APS projection.  Restriction and extension identify
-the kernels.  The complementary projection gives the same identification
-for the adjoints, hence for the cokernels.
+It is square integrable on \(u\leq0\) exactly for \(\lambda<0\), precisely
+the boundary data allowed by the APS projection.  Restriction and extension
+identify the kernels.  The adjoint condition of
+Lemma~\ref{lem:APS-adjoint} gives the same identification for the
+adjoints, hence for the cokernels.
 \end{proof}
 
 \begin{question}
@@ -1578,6 +2585,7 @@ choice as decay on the attached cylinder.
 \end{answer}
 
 \section{The K-theoretic proof architecture}
+\label{sec:K-theory}
 
 The closed index theorem has two layers: an elliptic symbol defines a
 \(K\)-class, and the analytic index is the unique push-forward of that
@@ -1671,9 +2679,17 @@ operator on the cylinder. Put
  \qquad \Pi_0^+=\Pi_V.
 \]
 The involution \(T=-I_V\) is Loya's ideal boundary condition corresponding
-to the APS convention \(\Pi_{\geq0}(A^+)\gamma u=0\): it moves every zero
-mode to the positive side. Choose a nonnegative even Schwartz function
-\(\rho\) with \(\rho(0)=1\). Surjectivity of the residual normal map
+to the APS convention \(\Pi_{\geq0}(A^+)\gamma\phi=0\): it moves every zero
+mode to the positive side. Put
+\[
+ \rho(\lambda)=e^{-\lambda^2}.
+\]
+It is positive and even on \(\mathbb R\) with \(\rho(0)=1\), and, unlike
+a general Schwartz function, it is entire and Schwartz on every horizontal
+line; its inverse Fourier transform is a Gaussian in \(z=\log(x/x')\), which
+decays faster than every exponential. This is needed because the
+indicial family of a b-smoothing operator in the small calculus is entire
+(Section~\ref{sec:normal-op}). Surjectivity of the residual normal map
 supplies global lifts of the suspended family below; choose the
 Loya--Melrose--Piazza lift that realizes the ideal boundary condition.
 Thus there is a global chiral b-smoothing operator
@@ -1702,73 +2718,85 @@ The perturbation is smoothing in the b-calculus, but it is not a
 finite-rank or compact operator on the infinite cylinder.
 
 For this chosen lift, the ideal-boundary comparison theorem identifies the
-perturbed \(L^2\) realization with the APS realization determined by
-\(T=-I_V\): their kernels, adjoint kernels, and indices agree
-\cite{Loya,MelrosePiazza}. A different lift with the same normal family
-has the same index, but need not have canonically identical kernel spaces.
+\emph{index} of the perturbed \(L^2\) realization with that of the APS
+realization determined by \(T=-I_V\):
+\[
+ \operatorname{ind}_{L^2}P_T=\operatorname{ind}(D^+_{\mathrm{APS}})
+\]
+\cite{Loya,MelrosePiazza}. One way to see this is to homotope \(P_T\),
+through fully elliptic operators, to the conjugated operator
+\(x^{-\gamma}Px^{\gamma}\) on \(L_b^2\) (that is, \(P\) acting on
+\(x^\gamma L_b^2\)) for small \(\gamma>0\), whose index is the APS index
+\cite{Melrose}. On \(V\) the indicial families
+\(i\lambda+(1-s)\varepsilon\rho(\lambda)+s\gamma\), \(0\le s\le1\), never
+vanish, and on \(V^\perp\) the shift by \(s\gamma\) stays inside the
+spectral gap of \(A^+\). Only the index is claimed. The kernels and
+adjoint kernels are in general different spaces: when \(V\neq0\), an
+element of \(\ker(D^+_{\mathrm{APS}})^*\) may have a nonzero boundary value
+in \(\ker A^-\), so its extension along the cylinder tends to a nonzero
+constant and is not in \(L^2\), whereas \(\ker_{L^2}P_T^*\) consists of
+exponentially decaying sections. Likewise, a different lift with the same
+normal family differs from this one by a b-smoothing operator with
+vanishing normal operator, which is compact on \(L_b^2\); it has the same
+index, but in general different kernel and cokernel dimensions.
 Thus the precise stable joint-symbol class is
 \[
- [j(P_T)]\in K_1(\Sigma_b).
-\]
-
-For the geometric push-forward it is safer to retain the relative symbol
-group rather than claim a Thom map on every element of \(K_1(\Sigma_b)\).
-Let \(\mathfrak S_b\) be the stabilized continuous b-cosphere-symbol
-algebra, let \(\mathfrak S_\partial\) be its boundary restriction, and let
-\(r:\mathfrak S_b\to\mathfrak S_\partial\) be restriction. Its mapping
-cone is
-\[
- C_r=\{(a,f)\in\mathfrak S_b\oplus
- C_0([0,1),\mathfrak S_\partial): f(0)=r(a)\}.
-\]
-Write
-\[
- K^0_{\mathrm{APS}}({}^bT^*X):=K_0(C_r).
-\]
-The invertible indicial family of \(P_T\) is a boundary trivialization of
-its b-symbol and hence determines
-\(\alpha_{\mathrm{APS}}(P_T)\in K^0_{\mathrm{APS}}({}^bT^*X)\).
-The comparison theorem for the joint-symbol pullback algebra supplies a
-map
-\[
- \kappa:K^0_{\mathrm{APS}}({}^bT^*X)\longrightarrow K_1(\Sigma_b),
+ [j(P_T)]\in K_1(\Sigma_b),
  \qquad
- \kappa(\alpha_{\mathrm{APS}}(P_T))=[j(P_T)].
+ \partial[j(P_T)]=\operatorname{ind}_{L^2}P_T=\operatorname{ind}(D^+_{\mathrm{APS}}).
 \]
-This mapping-cone/joint-symbol comparison is a quoted part of the relative
-index theorem \cite{MelrosePiazza}; it is not inferred from the formal
-parametrix.
 
-A neat embedding
+\begin{discussion}[Why the boundary restriction alone is the wrong
+receptacle]
+It is tempting to encode the boundary data as a trivialization of the
+restricted cosphere symbol, that is, a class in the \(K_1\) of the mapping
+cone of the restriction \(r\) from b-cosphere symbols to their boundary
+values. That does not work. For the Dirac operator on the disk \(D^2\),
+with \(A^+=-i\partial_\theta+\tfrac12\), the restricted symbol is
+\(r(a)(\theta;\lambda,\xi)=i\lambda+\xi\) on the unit circle in
+\((\lambda,\xi)\). It has winding number one on each fibre, so it is a
+nontrivial element of \(K_1(C(S^1\times S^1))\cong\mathbb Z^2\), and there is
+no path of invertible symbols from \(r(a)\) to the identity. The invertible
+indicial family \(I(P_T,\lambda)\) is an operator family on \(\partial X\),
+not a path of symbols. The boundary data must be recorded through the
+whole suspended (indicial) algebra, as in \(\Sigma_b\), or equivalently
+through the b-groupoid \(C^*\)-algebra \cite{MNCstar,MelrosePiazza}.
+\end{discussion}
+
+The topological side is a roadmap here, not a proof. A neat embedding
 \[
  i:(X,\partial X)\hookrightarrow
  (\mathbb R_+^N,\mathbb R^{N-1})
 \]
-defines a Thom push-forward of these relative symbol classes. Normal deformation
-and collar doubling identify the target with the Bott group
+and the associated Thom (Bott) push-forward for b-operators, combined with
+normal deformation and collar doubling, define a topological index
 \[
- K_c^0(\mathbb R^{2N})\cong\mathbb Z.
+ \operatorname{t\text{-}ind}_{\mathrm{APS}}:K_1(\Sigma_b)\longrightarrow
+ K_c^0(\mathbb R^{2N})\cong\mathbb Z
 \]
-Call the resulting integer
-\(\operatorname{t\text{-}ind}_{\mathrm{APS}}\).
+on the classes of fully elliptic b-operators. The construction of this
+map, and in particular its well-definedness on such classes, is part of
+the quoted theorem below \cite{Melrose,MelrosePiazza}.
 
 \begin{theorem}[K-theoretic APS index theorem; quoted]
 For a product-type graded Dirac operator,
 \[
  \operatorname{ind}(D^+_{\mathrm{APS}})
+ =\partial[j(P_T)]
  =
  \operatorname{t\text{-}ind}_{\mathrm{APS}}
- \bigl(\alpha_{\mathrm{APS}}(P_T)\bigr).
+ \bigl([j(P_T)]\bigr).
 \]
 \end{theorem}
 
-The theorem asserts that the following diagram commutes; the left vertical
-map is the connecting-map index after comparison with the joint symbol.
+The theorem asserts that the analytic index, the connecting map
+\(\partial\) of the joint-symbol extension, agrees with the topological
+push-forward on these classes:
 \[
 \begin{tikzcd}[column sep=huge,row sep=large]
- K^0_{\mathrm{APS}}({}^bT^*X)
+ {[j(P_T)]}\in K_1(\Sigma_b)
  \arrow[r,"i_!"]
- \arrow[d,"{\partial\circ\kappa}"']
+ \arrow[d,"\partial"']
  &K_c^0(\mathbb R^{2N})
  \arrow[d,"\mathrm{Bott}"]\\
  \mathbb Z\arrow[r,equal]&\mathbb Z
@@ -1788,12 +2816,13 @@ on \(\Lambda^\bullet\nu_\mathbb C^*\), where
 Its even kernel is the Gaussian line and its odd kernel is zero.
 Taking the graded product with \(D^+_{\mathrm{APS}}\) therefore preserves
 the index. On the boundary collar the normal Bott factor is product type,
-so it carries the chosen indicial trivialization to the pushed-forward
-operator without changing which zero modes are selected. Excision removes
+so it carries the chosen invertible indicial family to that of the
+pushed-forward operator without changing which zero modes are selected. Excision removes
 the complement of the tubular neighborhood.
 
-The existence and homotopy invariance of this relative Thom map, its
-compatibility with the joint-symbol extension, and the collar-doubling
+The existence and homotopy invariance of this Thom map on joint-symbol
+classes, its compatibility with the joint-symbol extension, and the
+collar-doubling
 excision step are the K-theoretic APS push-forward theorem of Melrose and
 Melrose--Piazza \cite{Melrose,MelrosePiazza}. They are substantial inputs,
 not consequences of the displayed Bott formula alone.
@@ -1834,8 +2863,8 @@ proof explains integrality and homotopy invariance, while the heat proof
 identifies the precise spectral correction.
 
 \begin{question}
-Why can \(\bar\eta(A^+)\) vary while the \(K\)-theoretic APS index is
-constant?
+How can \(\bar\eta(A^+)\) vary continuously while the APS index, an
+integer, can change only by jumps?
 \end{question}
 
 \begin{answer}
@@ -1851,8 +2880,8 @@ the continuous real-valued refinement between jumps.
 \section{The b-trace defect}
 
 We postpone regularization until this point because the b-density,
-front-face restriction, and indicial family are now available.  Put
-\(x=e^{-t}\) on the cylindrical end.  If
+front-face restriction, and indicial family are now available.  As in
+Section~\ref{subsec:conventions}, \(x=e^{u}\) on the cylindrical end.  If
 \[
  f(x,y)=f_0(y)+O(x^\varepsilon)
 \]
@@ -1873,13 +2902,71 @@ The b-integral is the finite part
  {}^b\!\int_Xf\,d\mu_b
  :=\operatorname*{FP}_{z=0}\int_Xx^zf\,d\mu_b=G_f(0).
 \]
-Equivalently, if the cylinder is truncated at \(t=T\), then
+Equivalently, if the cylinder is truncated at \(u=-T\), then
 \[
- \int_{\{t\leq T\}}f\,d\mu_b=cT+C+o(1),
+ \int_{\{u\geq -T\}}f\,d\mu_b=cT+C+o(1),
  \qquad
  {}^b\!\int_Xf\,d\mu_b=C.
 \]
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ % ---------- left: Delta_b in X_b^2 ----------
+ \begin{scope}
+  \def\R{1.1}\def\W{3.2}
+  \fill[gray!8] (0,\R) arc[start angle=90,end angle=0,radius=\R]
+    --(\W,0)--(\W,\W)--(0,\W)--cycle;
+  \draw (0,\R)--(0,\W) (\R,0)--(\W,0);
+  \draw[red!70!black,line width=1.4pt] (0,\R) arc[start angle=90,end angle=0,radius=\R];
+  \draw[blue!70!black,very thick] (45:\R)--(\W-.2,\W-.2)
+    node[above right,inner sep=1pt] {\(\Delta_b\)};
+  \fill[blue!70!black] (45:\R) circle (2pt);
+  \draw[->,thin] (2.3,1.55)--(1.4,.65);
+  \node[font=\footnotesize,anchor=west] at (2.3,1.55) {\(x\to0\)};
+  \draw[<-,thin] ($(45:\R)+(-.08,-.08)$)--(-.2,-.35)
+    node[below,font=\footnotesize,align=center]
+    {\(f_0(y)=\operatorname{tr}k_A(0;y,y)\)};
+  \node[red!70!black,font=\footnotesize] at (18:{\R+.3}) {\(\mathrm{ff}\)};
+  \node[anchor=east] at (-.05,2.3) {\(\mathrm{lb}\)};
+  \node[anchor=north] at (2.3,-.05) {\(\mathrm{rb}\)};
+ \end{scope}
+ % ---------- right: truncated cylinder ----------
+ \begin{scope}[xshift=9.3cm,yshift=1.6cm]
+  \fill[blue!6] (-3.6,-.8) rectangle (0,.8);
+  \draw (-4.4,.8)--(0,.8) (-4.4,-.8)--(0,-.8);
+  \draw[dashed] (-5.0,.8)--(-4.4,.8) (-5.0,-.8)--(-4.4,-.8);
+  \draw[fill=gray!8]
+    (0,.8) .. controls (.8,.8) and (1.0,1.0) .. (1.4,1.0)
+    .. controls (2.2,.9) and (2.2,-.9) .. (1.4,-1.0)
+    .. controls (1.0,-1.0) and (.8,-.8) .. (0,-.8);
+  \draw[red!70!black,thick] (-3.6,.8) arc[start angle=90,end angle=270,
+    x radius=.22,y radius=.8];
+  \draw[red!70!black,thick,densely dashed] (-3.6,-.8) arc[start angle=-90,
+    end angle=90,x radius=.22,y radius=.8];
+  \node[red!70!black,above,font=\footnotesize] at (-3.6,.8) {\(u=-T\)};
+  \node[font=\footnotesize] at (-4.6,0) {\(u\to-\infty\)};
+  \node[font=\footnotesize] at (-1.7,0) {\(\{u\geq-T\}\)};
+  \node[font=\footnotesize,align=center] at (-1.6,-1.6)
+    {\(\displaystyle\int_{\{u\geq-T\}}f\,d\mu_b=cT+C+o(1)\)};
+  \node[font=\footnotesize,align=center] at (-1.6,-2.45)
+    {\(c=\int_{\partial X}f_0\,d\mu_{\partial X},\qquad
+      {}^b\!\int_Xf\,d\mu_b=C\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[The b-integral and the b-trace]{Left: the diagonal value
+\(f=\operatorname{tr}K_A(p,p)\) is the restriction of the kernel to
+\(\Delta_b\), which ends on \(\mathrm{ff}\).  As \(x\to0\) it tends to the
+value at the endpoint \(\Delta_b\cap\mathrm{ff}\), which is
+\(f_0(y)=\operatorname{tr}k_A(0;y,y)\), the normal-operator kernel at
+\(z=0\).  Right: on the cylindrical end, where \(d\mu_b=du\,d\mu_{\partial X}\),
+the integral over the part \(\{u\geq-T\}\) (shaded) grows linearly in
+\(T\), with slope \(c=\int_{\partial X}f_0\,d\mu_{\partial X}\); the
+b-integral, and for \(f=\operatorname{tr}K_A(p,p)\) the b-trace, is the
+constant term \(C\).}
+\label{fig:btrace}
+\end{figure}
 
 More generally, if the diagonal is a polyhomogeneous b-density
 \[
@@ -1893,7 +2980,12 @@ the special case needed for the trace-defect calculation; the density and
 the full diagonal index family must be specified in the general case.
 
 The constant \(c\) is determined by the translation-invariant normal
-operator.  Thus the same boundary model that obstructs trace class also
+operator.  Indeed, the leading term gives \(c=\int_{\partial X}f_0\,
+d\mu_{\partial X}\); when \(f=\operatorname{tr}K_A(p,p)\) is the diagonal
+value of a kernel, \(f_0(y)\) is the value of
+\(\operatorname{tr}K_A\) at the point of \(\Delta_b\cap\mathrm{ff}\) over
+\(y\), namely \(\operatorname{tr}k_A(0;y,y)\), the convolution kernel of
+\(N(A)\) at \(z=0\); see Figure~\ref{fig:btrace}.  Thus the same boundary model that obstructs trace class also
 determines the regularization.  The finite part depends on the defining
 function, but the change is compensated by the trace-defect term below.
 
@@ -1909,13 +3001,17 @@ finite part of the diagonal integral,
 The ordinary trace property fails because the finite part retains a
 boundary contribution.
 
-Use the Fourier convention fixed for the indicial family:
+Use the Fourier convention fixed for the indicial family in
+Section~\ref{sec:normal-op}:
 \[
- \widehat f(\lambda)=\int_{\mathbb R}e^{it\lambda}f(t)\,dt,
+ \widehat f(\lambda)=\int_{\mathbb R}e^{-iz\lambda}f(z)\,dz,
  \qquad
- f(t)=\frac1{2\pi}\int_{\mathbb R}e^{-it\lambda}
+ f(z)=\frac1{2\pi}\int_{\mathbb R}e^{iz\lambda}
  \widehat f(\lambda)\,d\lambda.
 \]
+Only the inversion constant \(1/2\pi\) enters the proof below: the
+diagonal value of a convolution kernel is
+\(k(0)=\frac1{2\pi}\int\widehat k(\lambda)\,d\lambda\) for either sign.
 
 \begin{theorem}[b-trace defect formula]
 Let \(A,B\) lie in the full b-calculus so that \(AB\) and \(BA\) are
@@ -1969,35 +3065,20 @@ changes both the finite part and the indicial family by compensating terms.
 
 \section{Dirac operators of product type}
 
-Let \(X\) be an even-dimensional compact Riemannian manifold with boundary.
-Assume that the metric and Clifford data are products near the boundary.
-Let
-\[
- E=E^+\oplus E^-
-\]
-be a graded Hermitian Clifford module with compatible connection. Its total
-Dirac operator is odd,
-\[
- \mathcal D=
- \begin{pmatrix}
- 0&P^*\\
- P&0
- \end{pmatrix},
- \qquad P=D^+,
-\]
-and near \(\partial X\) it has the form
+We use the product-type setup of Section~\ref{sec:closed-to-APS}:
+\(X\) is even-dimensional, \(E=E^+\oplus E^-\) is a graded Hermitian
+Clifford module with compatible connection, \(\mathcal D\) is the odd
+total Dirac operator with chiral part \(P=D^+\), and near \(\partial X\)
 \[
  \mathcal D=c(du)(\partial_u+\mathcal A),
  \qquad
  P=c(du)(\partial_u+A^+),
+ \qquad
+ \mathcal A=\operatorname{diag}(A^+,A^-).
 \]
-where \(u\) is the inward normal coordinate,
-\(\mathcal A=\operatorname{diag}(A^+,A^-)\), and \(A^+\) is the
-self-adjoint tangential operator on \(E^+|_Y\).
-
-Extend the collar coordinate \(u\) to negative values on the attached
-outward cylinder, put \(t=-u\geq0\), and set \(x=e^{-t}=e^u\). Then
-\(du=dx/x\) and \(\partial_u=x\partial_x\), so the product formula becomes
+With the cylinder convention \(x=e^u\) of
+Section~\ref{subsec:conventions}, \(du=dx/x\) and
+\(\partial_u=x\partial_x\), so the product formula becomes
 \[
  \mathcal D=c\!\left(\frac{dx}{x}\right)(x\partial_x+\mathcal A),
  \qquad
@@ -2044,22 +3125,24 @@ kernel as \(t\downarrow0\).
  \end{scope}
  \draw[->] (4.0,1.55)--(5.2,1.55);
  \begin{scope}[xshift=6cm]
-  \draw[fill=gray!8] (0,3.2)--(0,1)
-    arc[start angle=180,end angle=270,radius=1]--(3.6,0);
+  \fill[gray!8] (0,3.2)--(0,1)
+    arc[start angle=90,end angle=0,radius=1]--(3.4,0)--(3.4,3.2)--cycle;
   \draw[very thick,red!70!black]
-    (0,1) arc[start angle=180,end angle=270,radius=1];
+    (0,1) arc[start angle=90,end angle=0,radius=1];
   \draw[->] (1,0)--(3.6,0) node[right] {\(r\)};
-  \draw[->] (0,1)--(0,3.2) node[above] {\(\sqrt t\)};
-  \draw[blue!70!black,very thick] (.293,.293)--(2.5,2.5);
-  \node[red!70!black] at (.6,1.2) {tf};
-  \node[blue!70!black,above right] at (1.8,1.8)
+  \draw[->] (0,1)--(0,3.3) node[above] {\(\sqrt t\)};
+  \draw[blue!70!black,very thick] (.866,.5)--(3.2,1.85);
+  \node[red!70!black] at (.3,.3) {tf};
+  \node[blue!70!black,anchor=west] at (3.3,1.95)
     {\(r/\sqrt t=\mathrm{const}\)};
   \node at (1.7,-.6) {parabolic blow-up};
  \end{scope}
 \end{tikzpicture}
-\caption[Parabolic blow-up of the temporal diagonal]{The temporal diagonal is parabolically blown up. The new face
-keeps the heat variable \(r/\sqrt t\) finite and carries the Gaussian
-model.}
+\caption[Parabolic blow-up of the temporal diagonal]{The temporal
+diagonal \(\{r=0,\ t=0\}\) is blown up parabolically, i.e.\ radially in
+\((r,\sqrt t)\).  The new face \(\mathrm{tf}\) is parametrized by the heat
+variable \(r/\sqrt t\in[0,\infty]\): each line \(r/\sqrt t=\mathrm{const}\)
+meets it in one point.  It carries the Gaussian model.}
 \end{figure}
 
 At the temporal front face, the model equation is the Euclidean heat
@@ -2077,10 +3160,11 @@ intersection. They therefore determine a single leading kernel on
 \end{proposition}
 
 \begin{proof}
-Near a boundary point use b-normal coordinates
+Near a boundary point use the cylindrical coordinates
 \[
- (u,y)=(-\log x,y).
+ (u,y)=(\log x,y)
 \]
+of Section~\ref{subsec:conventions}.
 After parabolic rescaling about the diagonal, the coefficients of
 \(\mathcal D^2\)
 freeze at the base point. The temporal model is therefore the Gaussian
@@ -2116,7 +3200,7 @@ description are two coordinate versions of the same construction.  This
 observation is useful because it turns the heat equation into a pair of
 explicit model equations.
 
-Let \(n=\dim X\).  Near the temporal front face, use the rescaled
+Recall \(n=\dim X\).  Near the temporal front face, use the rescaled
 difference variable
 \[
  V=\frac{z-z'}s\in{}^bT_zX.
@@ -2250,8 +3334,8 @@ input in the recursion.
                   minimum height=.95cm,text width=3.6cm}
 ]
  \node[model] (tf) at (-4.5,1.8)
-   {temporal model\\
-    \(G(V)=(4\pi)^{-n/2}e^{-|V|^2/4}\)};
+   {temporal model \(G(V)\)\\
+    \((4\pi)^{-n/2}e^{-|V|^2/4}\)};
  \node[corner] (corner) at (0,1.8)
    {compatible jets at the\\common corner};
  \node[model] (bf) at (4.5,1.8)
@@ -2308,7 +3392,10 @@ temporal faces. Its Volterra correction is the heat kernel and remains in
 the b-heat calculus.
 \end{theorem}
 
-This is the b-heat theorem of \cite[Chapters~6--7]{Melrose}. Its proof
+This is the b-heat theorem of \cite[Chapters~6--7]{Melrose}. It is
+stated for product-type generalized b-Laplacians only; the perturbed
+operator \(\mathcal D_T^2\) used in the heat proof is handled separately
+in Section~\ref{sec:heat-proof}. Its proof
 uses the heat-space composition and push-forward theorems at every face.
 The factorial Volterra estimate below completes the final residual
 correction; it does not construct the compatible index families by itself.
@@ -2320,63 +3407,74 @@ in that recursion.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,thick,x=.78cm,y=.78cm]
+\begin{tikzpicture}[>=Latex,thick,font=\small]
  \begin{scope}
- \node[font=\bfseries] at (3.2,3.55) {collar and compact interior};
-  \draw[fill=blue!4]
-    (.2,1.25) rectangle (3.35,2.65);
+  \node[font=\small\bfseries] at (3.6,4.45) {collar and compact interior};
+  % cylindrical end
+  \draw[fill=blue!4] (0,1.6) rectangle (3.4,3.0);
+  % compact part with a hole
   \draw[fill=gray!8]
-    (3.35,1.25)
-    .. controls (4.35,.75) and (6.35,.75) .. (6.45,1.95)
-    .. controls (6.5,3.05) and (4.45,3.05) .. (3.35,2.65)
+    (3.4,1.6)
+    .. controls (4.6,1.0) and (7.0,1.0) .. (7.1,2.3)
+    .. controls (7.2,3.6) and (4.6,3.6) .. (3.4,3.0)
     -- cycle;
-  \fill[orange!12,opacity=.65] (2.55,1.05) rectangle (3.75,2.85);
-  \draw[fill=white] (4.65,1.95) ellipse (.65 and .34);
-  \draw[dashed,blue!70!black] (2.55,1.05)--(2.55,2.85);
-  \draw[dashed,red!70!black] (3.75,1.05)--(3.75,2.85);
-  \node[orange!70!black] at (3.15,2.98) {overlap};
-  \node at (1.35,1.95) {cylindrical end};
-  \node at (5.25,2.35) {compact part};
-  \draw[->] (.2,.35)--(6.55,.35) node[right] {\(u\)};
+  \draw[fill=white] (5.7,2.3) ellipse (.6 and .3);
+  % overlap band
+  \fill[orange!20,opacity=.7] (2.6,1.35) rectangle (3.95,3.25);
+  \draw[dashed,blue!70!black] (2.6,1.35)--(2.6,3.25);
+  \draw[dashed,red!70!black] (3.95,1.35)--(3.95,3.25);
+  \node at (1.3,2.3) {cylindrical end};
+  \node at (5.7,3.65) {compact part};
+  \node[orange!60!black] at (3.27,3.6) {overlap};
+  % cutoff graphs
+  \draw[->] (0,0)--(7.4,0) node[right] {\(u\)};
   \draw[blue!70!black,line width=1.1pt]
-    (.3,.78)--(2.45,.78)
-    .. controls (2.8,.78) and (3.1,.18) .. (3.45,.18)
-    --(6.4,.18);
+    (0,.9)--(2.6,.9) .. controls (3.2,.9) and (3.35,.06) .. (3.95,.06)
+    --(7.1,.06);
   \draw[red!70!black,line width=1.1pt]
-    (.3,.18)--(2.55,.18)
-    .. controls (2.9,.18) and (3.2,.78) .. (3.55,.78)
-    --(6.4,.78);
-  \node[blue!70!black,anchor=east] at (.15,.78) {\(\chi_{\rm cyl}\)};
-  \node[red!70!black,anchor=east] at (.15,.18) {\(\chi_{\rm int}\)};
+    (0,.06)--(2.6,.06) .. controls (3.2,.06) and (3.35,.9) .. (3.95,.9)
+    --(7.1,.9);
+  \node[blue!70!black,anchor=east] at (-.1,.9) {\(\chi_{\rm cyl}\)};
+  \node[red!70!black,anchor=east] at (-.1,.12) {\(\chi_{\rm int}\)};
+  \node[anchor=north,font=\footnotesize] at (.4,-.05) {\(u\to-\infty\)};
  \end{scope}
- \begin{scope}[xshift=8.3cm]
-  \node[font=\bfseries] at (1.75,3.55) {lifted support};
-  \draw (0,1.15)--(0,3.15)--(3.25,3.15)--(3.25,0)--(1.15,0);
-  \fill[blue!12]
-    (0,1.65)
-    arc[start angle=180,end angle=235,radius=1.65]
-    --(.49,.21)
-    arc[start angle=235,end angle=180,radius=1.15]
-    --cycle;
-  \draw[blue!70!black,line width=1.2pt]
-    (0,1.15) arc[start angle=180,end angle=270,radius=1.15];
-  \draw[blue!60!black]
-    (0,1.65) arc[start angle=180,end angle=235,radius=1.65];
-  \node[blue!70!black] at (1.28,1.42) {support};
-  \node[blue!70!black] at (.6,.58) {\(\mathrm{ff}\)};
-  \node[rotate=90] at (-.42,2.25) {left face};
-  \node at (2.35,-.28) {right face};
-  \draw[->,blue!70!black] (2.35,2.25)--(1.12,.32);
-  \node[align=center] at (2.38,2.52) {zero near\\the right face};
+ \begin{scope}[xshift=9.6cm]
+  \node[font=\small\bfseries] at (1.8,4.45) {lifted support on \(X_b^2\)};
+  \draw[gray!60,thin] (0,3.6)--(3.6,3.6)--(3.6,0);
+  \draw (0,1.2)--(0,3.6);
+  \draw (1.2,0)--(3.6,0);
+  \fill[blue!15]
+    ({1.9*cos(80)},{1.9*sin(80)}) arc[start angle=80,end angle=10,radius=1.9]
+    -- ({1.2*cos(10)},{1.2*sin(10)})
+    arc[start angle=10,end angle=80,radius=1.2] -- cycle;
+  \draw[blue!60!black,thin]
+    ({1.2*cos(80)},{1.2*sin(80)}) -- ({1.9*cos(80)},{1.9*sin(80)})
+    arc[start angle=80,end angle=10,radius=1.9]
+    -- ({1.2*cos(10)},{1.2*sin(10)});
+  \draw[red!70!black,line width=1.2pt]
+    (0,1.2) arc[start angle=90,end angle=0,radius=1.2];
+  \draw[dashed,thin] ({1.2*cos(45)},{1.2*sin(45)}) -- (3.3,3.3)
+    node[above right,font=\footnotesize] {\(\Delta_b\)};
+  \node[red!70!black] at (.38,.38) {\(\mathrm{ff}\)};
+  \node[rotate=90] at (-.35,2.4) {\(\mathrm{lb}\) (left face)};
+  \node at (2.4,-.35) {\(\mathrm{rb}\) (right face)};
+  \node[blue!70!black] (sup) at (3.0,1.25) {support};
+  \draw[->,blue!70!black,thin] (sup.west) to[out=180,in=20] (1.45,.6);
+  \node[align=center,font=\footnotesize] at (1.8,-.8)
+    {rapid decay at \(\mathrm{lb}\) and \(\mathrm{rb}\)};
  \end{scope}
 \end{tikzpicture}
 \caption[Cutoffs and support in the b-heat construction]{Left: compatible
-cutoffs separate the compact interior from the product cylinder while
-retaining an overlap on which the two model kernels can be compared.
-Right: after lifting to the b-double space, the boundary correction is
-supported near the front face and away from the opposite side face.  This
-support control makes the alternating temporal and boundary corrections
-compatible.}
+cutoffs \(\chi_{\rm cyl}+\chi_{\rm int}=1\) separate the compact interior
+from the product cylinder while retaining an overlap on which the two
+model kernels can be compared.  Right: after lifting to the b-double
+space, the boundary correction \(\chi_{\rm cyl}(x)K\chi_{\rm cyl}(x')\) is
+supported near the front face.  Its kernel is symmetric under
+\(x\leftrightarrow x'\), concentrated near the lifted diagonal
+\(\Delta_b\), and vanishes to infinite order at both side faces
+\(\mathrm{lb}\) and \(\mathrm{rb}\) (Gaussian decay in \(\log(x/x')\)).
+This support control makes the alternating temporal and boundary
+corrections compatible.}
 \end{figure}
 
 Starting with the Gaussian model, solve the transport equations
@@ -2395,7 +3493,7 @@ where \(R\) vanishes to infinite order at \(t=0\). The Volterra series
 converges for small \(t\), and the semigroup property extends it to all
 positive times. Here
 \[
- (K_1*K_2)(t)=\int_0^tK_1(t-s)K_2(s)\,ds.
+ (K_1*K_2)(t)=\int_0^tK_1(t-\sigma)K_2(\sigma)\,d\sigma.
 \]
 The decisive boundary term in differentiating a Volterra convolution is
 \begin{equation}\label{eq:Volterra-boundary}
@@ -2413,8 +3511,8 @@ for \(0<t\leq t_0\). If \(\|R(t)\|\leq C\), then
 \[
  R^{*k}(t)
  =
- \int_{\substack{s_j\geq0\\s_1+\cdots+s_k=t}}
- R(s_1)\cdots R(s_k)\,ds_1\cdots ds_{k-1}
+ \int_{\substack{\sigma_j\geq0\\\sigma_1+\cdots+\sigma_k=t}}
+ R(\sigma_1)\cdots R(\sigma_k)\,d\sigma_1\cdots d\sigma_{k-1}
 \]
 and the simplex has volume \(t^{k-1}/(k-1)!\). Hence
 \[
@@ -2435,7 +3533,7 @@ and is differentiable in the graph topology, then
  \frac{d}{dr}e^{-tL_r}
  =
  -\int_0^t
- e^{-(t-s)L_r}\dot L_r e^{-sL_r}\,ds.
+ e^{-(t-\sigma)L_r}\dot L_r e^{-\sigma L_r}\,d\sigma.
 \]
 Both sides solve the same inhomogeneous heat equation with zero initial
 value, which proves the identity by uniqueness.
@@ -2453,7 +3551,8 @@ For a Dirac operator, Clifford supertrace cancels all terms below total
 degree \(n\). Getzler rescaling identifies the surviving term.
 
 \begin{theorem}[Local index theorem]
-For a graded Dirac operator,
+For a graded Dirac operator, with the normalizations of
+Section~\ref{subsec:conventions},
 \[
  \lim_{t\downarrow0}
  \operatorname{Str}K(t;p,p)\,d\operatorname{vol}(p)
@@ -2486,33 +3585,22 @@ a b-integral. The heat-space expansion shows
  \right]_{[n]}.
 \]
 Because the data are of product type, no additional local boundary density
-appears.  This assertion is a corollary of the quoted b-heat/Getzler
+appears: on the product cylinder the limiting integrand is pulled back
+from \(Y\) and has degree \(n>\dim Y\), so it vanishes there, and the
+b-integral reduces to the ordinary integral over \(X\).  This assertion is a corollary of the quoted b-heat/Getzler
 theorem: the temporal-front-face supertrace is the interior Getzler model,
 while the boundary-front-face model has zero independent constant term.
 It does not follow from matching only the leading Gaussian.
 
-\section{The eta invariant}
+\section{The eta invariant}\label{sec:eta}
 
-For \(\operatorname{Re}s\) large, define
-\[
- \eta_{A^+}(s)
- =
- \sum_{\lambda\in\operatorname{Spec}(A^+)\setminus\{0\}}
- \operatorname{sign}(\lambda)|\lambda|^{-s}.
-\]
-The Mellin representation is
-\[
- \eta_{A^+}(s)
- =
- \frac1{\Gamma((s+1)/2)}
- \int_0^\infty
- t^{(s-1)/2}\Tr(A^+e^{-t(A^+)^2})\,dt.
-\]
-The large-time integral is entire after omission of the zero eigenspace.
+The eta function \(\eta_{A^+}(s)\) and its Mellin representation were
+defined in \eqref{eq:eta-def} and \eqref{eq:eta-mellin}. In
+\eqref{eq:eta-mellin} the large-time integral is entire after omission of the zero eigenspace.
 The heat expansion gives a meromorphic continuation of the small-time
 integral.
 
-\begin{theorem}
+\begin{theorem}\label{thm:eta-regular}
 The eta function of a self-adjoint elliptic differential operator \(B\) of
 positive order on a closed manifold is regular at \(s=0\).
 \end{theorem}
@@ -2535,19 +3623,21 @@ on \(\ker B^\perp\). Modulo a finite-rank operator,
 projection. The same theorem says that the noncommutative residue vanishes on the identity, on
 finite-rank operators, and on pseudodifferential projections. The possible
 residue is therefore zero. For a Dirac-type operator the same cancellation
-is visible directly in the parity of its local Clifford heat coefficients.
+is visible directly in the parity of its local Clifford heat coefficients;
+for the boundary operator \(A^+\) it also follows from the heat proof below,
+since \(F(t)\) has a finite limit as \(t\downarrow0\).
 These residue facts are quoted analytic inputs, not consequences of the
 preceding Mellin manipulation; see \cite{Melrose} for their use in the APS
 setting.
 \end{proof}
 
-For a Dirac-type operator, regularity is also visible from the parity of the
-Clifford heat coefficients. Write
+Write
 \[
  \eta(A^+)=\eta_{A^+}(0),\qquad h(A^+)=\dim\ker A^+.
 \]
 
 \section{Heat proof of the APS index theorem}
+\label{sec:heat-proof}
 
 Assume first that \(A^+\) is invertible. Set
 \[
@@ -2596,9 +3686,34 @@ gives
 \]
 This is the only place where the b-supertrace varies with \(t\).
 
-The fully elliptic large-time heat theorem and the spectral gap at the
-boundary imply that the b-heat kernel converges to the finite-rank
-\(L^2\)-kernel projections (whose b-traces are ordinary traces), hence
+The large-time limit needs a separate input, because \({}^b\Tr\) is not
+continuous in trace norm: strong or spectral convergence of
+\(e^{-t\mathcal D^2}\) to the kernel projection does not by itself control
+the b-trace.
+
+\begin{proposition}[Large-time limit; quoted]\label{prop:large-time}
+Let \(\mathcal D\) be fully elliptic at weight zero, e.g.\ \(A^+\)
+invertible, or \(\mathcal D_T\) below. Then \(\ker_{L^2}\mathcal D\) is
+finite-dimensional, its orthogonal projection \(\Pi_{\ker}\) is a
+residual operator whose kernel decays exponentially along the
+cylindrical end, and \(e^{-t\mathcal D^2}-\Pi_{\ker}\to0\) as \(t\to\infty\)
+in the topology of the b-heat calculus, in which \({}^b\Tr\) is continuous.
+Consequently
+\[
+ \lim_{t\to\infty}{}^b\Str(e^{-t\mathcal D^2})
+ =\Str(\Pi_{\ker})
+ =\dim\ker_{L^2}D^+-\dim\ker_{L^2}D^-
+ =\operatorname{ind}_{L^2}D^+ .
+\]
+\end{proposition}
+
+This is the large-time part of the b-heat calculus
+\cite[Chapter~7]{Melrose}; see also \cite{MelrosePiazza} for operators
+perturbed by b-smoothing terms such as \(\mathcal D_T\). Full ellipticity
+gives a spectral gap \((0,c)\) for \(\mathcal D^2\) on \(L^2\), and the
+convergence is \(O(e^{-ct})\). Since \(\Pi_{\ker}\) is trace class, its
+b-trace is its ordinary trace. Combined with the Fredholm theorem of
+Section~\ref{sec:APS-realization}, it gives
 \[
  \lim_{t\to\infty}F(t)=\operatorname{ind}(D^+_{\mathrm{APS}}).
 \]
@@ -2631,52 +3746,106 @@ Indeed,
  \int_0^\infty t^{-1/2}\Tr(A^+e^{-t(A^+)^2})\,dt
  =-\frac12\eta_{A^+}(0).
 \]
-At the lower endpoint, this means: first insert \(t^{s/2}\) for
-\(\operatorname{Re}s\) large, use the Mellin identity, and then continue
-to \(s=0\).
+At the upper endpoint the integrand decays exponentially. At the lower
+endpoint the integral converges as an improper integral, because \(F\) has
+a finite limit at \(t=0\); since \(\Tr(A^+e^{-t(A^+)^2})\) has an
+asymptotic expansion in powers of \(t^{1/2}\) without logarithms, the
+convergent value agrees with the continuation of the Mellin integral
+\eqref{eq:eta-mellin} to \(s=0\).
 
 If \(A^+\) has kernel, a constant shift of its zero modes along the entire
 cylinder is not a finite-rank perturbation of the cylindrical operator.
 Use instead the global chiral b-smoothing perturbation \(T_b^+\) constructed
-in the K-theoretic section. The b-heat theorem applies to
-\(\mathcal D_T\), and smoothing does not change the interior local index
-density.
+in Section~\ref{sec:K-theory}, with
+\(\mathcal T=\begin{pmatrix}0&(T_b^+)^*\\T_b^+&0\end{pmatrix}\) and
+\(\mathcal D_T=\mathcal D+\mathcal T\). Then
+\[
+ \mathcal D_T^2=\mathcal D^2+S_T,\qquad
+ S_T=\mathcal D\mathcal T+\mathcal T\mathcal D+\mathcal T^2
+ \in\Psi_b^{-\infty}(X;E),
+\]
+and \(N(S_T)\neq0\), so \(\mathcal D_T^2\) is \emph{not} a product-type
+generalized b-Laplacian and the b-heat theorem above does not apply
+directly. Its heat kernel is obtained by the same Volterra argument with
+\(R\) replaced by \(S_T\):
+\[
+ e^{-t\mathcal D_T^2}
+ =\sum_{k\geq0}(-1)^k\,e^{-t\mathcal D^2}*
+   \bigl(S_Te^{-t\mathcal D^2}\bigr)^{*k}.
+\]
+Since \(S_T\) is bounded, the simplex estimate gives convergence with
+bound \(C^kt^k/k!\); that each term lies in the b-heat calculus, with
+the expected normal operators at the boundary front face, is the
+composition theorem for the b-heat calculus with \(\Psi_b^{-\infty}\),
+which we quote from Melrose--Piazza \cite{MelrosePiazza}. Every
+correction term is \(O(t)\) at the temporal front face, so the
+perturbation does not change the interior local index density.
 
 \begin{theorem}[Ideal-boundary perturbation comparison; quoted]
 Let \(V=\ker A^+\), choose the involution \(T=-I_V\), and let \(T_b^+\)
-be a global b-smoothing realization with suspended normal family
+be the Loya--Melrose--Piazza lift chosen in Section~\ref{sec:K-theory},
+a global b-smoothing realization of the ideal boundary condition with
+suspended normal family
 \[
  I(T_b^+,\lambda)
- =c(dx/x)\varepsilon\rho(\lambda)\Pi_V.
+ =c(dx/x)\varepsilon\rho(\lambda)\Pi_V,
+ \qquad \rho(\lambda)=e^{-\lambda^2}.
 \]
-Then \(P_T=P+T_b^+\) and \(D^+_{\mathrm{APS}}\) have naturally identified
-kernels and adjoint kernels. Moreover the generalized boundary correction
-in the b-trace-defect formula for \(\mathcal D_T\) is
-\[
- \eta(A^+)-\operatorname{sign}(T)
- =\eta(A^+)+\dim V.
-\]
+Then \(\operatorname{ind}_{L^2}P_T=\operatorname{ind}(D^+_{\mathrm{APS}})\),
+where \(P_T=P+T_b^+\). (Only the indices agree; see the discussion in
+Section~\ref{sec:K-theory}.)
 \end{theorem}
 
 This is Loya's ideal-boundary comparison theorem, equivalently the
 Melrose--Piazza spectral-section comparison \cite{Loya,MelrosePiazza}.
-The sign is now explicit:
-\(\operatorname{sign}(-I_V)=-\dim V\).  Analytically, the suspended family
-is homotoped through invertibles to the direct sum of the nonzero family
-\(i\lambda+A^+\) and the finite-dimensional positive zero-mode model
-\(i\lambda+\varepsilon\); the first contributes \(\eta(A^+)\) and the
-second contributes \(\dim V\).  Applying the preceding trace-defect
-calculation to \(\mathcal D_T\) therefore gives
-\(-\bigl(\eta(A^+)+\dim V\bigr)/2\). This comparison step cannot be
-replaced by perturbing the boundary family without constructing a global
-b-operator.
 
-\begin{theorem}[Atiyah--Patodi--Singer]
+The boundary correction for \(\mathcal D_T\), on the other hand, follows
+directly from the b-trace defect formula. The indicial family of
+\(P_T\) splits along \(E^+|_{\partial X}=V\oplus V^\perp\). On \(V^\perp\)
+it is \(c(dx/x)(i\lambda+A^+)\), as before, and contributes
+\(-\frac12\eta(A^+)\). On \(V\), where \(A^+=0\), it is
+\(c(dx/x)\,a(\lambda)\) with the scalar
+\[
+ a(\lambda)=i\lambda+f(\lambda),\qquad f(\lambda)=\varepsilon\rho(\lambda)>0 .
+\]
+The same Clifford bookkeeping as in the computation of \(F'(t)\) above,
+now with \(\partial_\lambda a=i+f'(\lambda)\), gives the integrand
+\(\bar a\,\partial_\lambda a=(\lambda+ff')+i(f-\lambda f')\). The real part
+is odd in \(\lambda\) (\(f\) is even) and integrates to zero, and the
+\(V\)-contribution is
+\[
+ F_V'(t)=-\frac{\dim V}{2\pi}\int_{\mathbb R}
+ \bigl(f(\lambda)-\lambda f'(\lambda)\bigr)e^{-t(\lambda^2+f(\lambda)^2)}\,d\lambda .
+\]
+For constant \(f\equiv\mu\) this is
+\(-\frac{\mu}{2\sqrt{\pi t}}e^{-t\mu^2}\), the contribution of one
+eigenvalue \(\mu\) of \(A^+\) found above, which checks the normalization.
+Since \(\lambda^2+f(\lambda)^2\) is bounded below by a positive constant
+(by \(\varepsilon^2e^{-2}\) for \(|\lambda|\le1\) and by \(1\) otherwise),
+the integrand is absolutely integrable over \((t,\lambda)\in(0,\infty)\times
+\mathbb R\), and integrating first in \(t\) gives
+\[
+ \int_0^\infty F_V'(t)\,dt
+ =-\frac{\dim V}{2\pi}\int_{\mathbb R}
+ \frac{f-\lambda f'}{\lambda^2+f^2}\,d\lambda
+ =-\frac{\dim V}{2\pi}\Bigl[\arctan\frac{\lambda}{f(\lambda)}\Bigr]_{-\infty}^{\infty}
+ =-\frac{\dim V}{2},
+\]
+because \(\frac{d}{d\lambda}\arctan(\lambda/f)=(f-\lambda f')/(\lambda^2+f^2)\)
+and \(\lambda/f(\lambda)\to\pm\infty\) as \(\lambda\to\pm\infty\). Thus the
+total boundary correction for \(\mathcal D_T\) is
+\(-\frac12\bigl(\eta(A^+)+\dim V\bigr)=-\frac12\bigl(\eta(A^+)-\operatorname{sign}(T)\bigr)\),
+with \(\operatorname{sign}(-I_V)=-\dim V\). The global b-operator
+\(T_b^+\) is needed for this argument: perturbing only the boundary family
+does not define an operator on \(X\).
+
+\begin{theorem}[Atiyah--Patodi--Singer \cite{APS}]
 Let \(D^+\) be a product-type graded Dirac operator on an
 even-dimensional compact manifold with boundary. With APS boundary
 condition
 \[
- \Pi_{\geq0}(A^+)(u|_{\partial X})=0,
+ \Pi_{\geq0}(A^+)(\phi|_{\partial X})=0,
+ \qquad \phi\in H^1(X;E^+),
 \]
 one has
 \[
@@ -2714,25 +3883,36 @@ local index density is integrated on a manifold with boundary.
 
 \bibitem{APS}
 M.~F. Atiyah, V.~K. Patodi, and I.~M. Singer,
-\emph{Spectral asymmetry and Riemannian geometry I}.
+\emph{Spectral asymmetry and Riemannian geometry.~I},
+Math. Proc. Cambridge Philos. Soc. \textbf{77} (1975), 43--69.
 
 \bibitem{Loya}
 P.~Loya,
-\emph{Dirac operators, boundary value problems, and the b-calculus}.
+\emph{Dirac operators, boundary value problems, and the b-calculus},
+in: Spectral Geometry of Manifolds with Boundary and Decomposition of
+Manifolds, Contemp. Math. \textbf{366}, Amer. Math. Soc., Providence,
+RI, 2005.
 
 \bibitem{Melrose}
 R.~B. Melrose,
-\emph{The Atiyah--Patodi--Singer Index Theorem}.
+\emph{The Atiyah--Patodi--Singer Index Theorem},
+Research Notes in Mathematics~4, A~K Peters, Wellesley, MA, 1993.
+
+\bibitem{MelroseBlowup}
+R.~B. Melrose,
+\emph{Real blow ups: Introduction to Analysis on Singular Spaces},
+lecture notes, MSRI, September 2008 (revised 2009).
 
 \bibitem{MNCstar}
 R.~B. Melrose and V.~Nistor,
 \emph{C*-algebras of b-pseudodifferential operators and an
 \(\mathbb R^k\)-equivariant index theorem},
-arXiv:funct-an/9610003.
+preprint, 1996, arXiv:funct-an/9610003.
 
 \bibitem{MelrosePiazza}
 R.~B. Melrose and P.~Piazza,
-\emph{Families of Dirac operators, boundaries and the b-calculus}.
+\emph{Families of Dirac operators, boundaries and the b-calculus},
+J. Differential Geom. \textbf{46} (1997), 99--180.
 
 \end{thebibliography}
 

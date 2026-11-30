@@ -10,7 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Heat Kernels and Index Theory},
-  pdfauthor={Changwei Zhou}
+  pdfauthor={Based on lectures by Paul Loya; transcribed and revised by Changwei Zhou}
 }
 
 \DeclareMathOperator{\Tr}{Tr}
@@ -42,7 +42,7 @@
 \newenvironment{answer}{\begin{proof}[Answer]}{\end{proof}}
 
 \title{Heat Kernels and Index Theory}
-\author{Changwei Zhou}
+\author{Based on lectures by Paul Loya (2013)\\[2pt] \small Scribe: Mauricio \quad Transcribed and revised by Changwei Zhou}
 \date{}
 
 \begin{document}
@@ -72,13 +72,46 @@ Throughout, \(M\) is a smooth compact manifold without boundary unless
 stated otherwise. All vector bundles are finite-dimensional and smooth.
 
 \begin{discussion}[Scope of the proofs]
-These notes are proof-oriented, but three decisive results are imported with
-explicit citations.  The proof of the general Atiyah--Singer theorem uses the
-analytic push-forward theorem.  The local Dirac proof uses the rescaled
-heat-kernel convergence theorem and the blockwise scalar Mehler formula.  The
-arguments below prove the remaining reductions and identify exactly where
-each imported theorem enters; they do not present those three inputs as
-elementary consequences of the surrounding calculations.
+These notes are proof-oriented, but the following results are imported,
+with citations, and are not proved here.
+\begin{enumerate}
+\item \emph{Topological \(K\)-theory}: Bott periodicity, the Thom
+ isomorphism, and functoriality and excision of the \(K\)-theoretic
+ push-forward \cite{ASI,ABS}.
+\item \emph{The analytic push-forward theorem}
+ (Theorem~\ref{thm:pushforward}) for embeddings of closed manifolds
+ \cite{ASI}.
+\item \emph{From \(K\)-theory to cohomology}: the cohomological form of the
+ topological index obtained from the Chern character and the
+ cohomological Thom isomorphism (Theorem~\ref{thm:AS}), and the fact that,
+ rationally, symbols of twisted Dirac (indeed twisted signature) operators
+ generate \(K_c^0(T^*M)\), so that the Dirac case of the cohomological
+ formula implies the general case \cite{ASIII,LM}, \cite[Chapter~4]{BGV}.
+\item \emph{The rescaled heat-kernel theorem} for Dirac operators, including
+ Getzler's filtration bound on the heat coefficients
+ \cite[Chapters~4--5]{BGV}, \cite{Gilkey}.
+\item \emph{The blockwise scalar Mehler formula} \cite[Chapter~4]{BGV}.
+\item \emph{The Newlander--Nirenberg theorem}, used only to name integrable
+ almost complex structures.
+\item \emph{Standard facts from spin and Hermitian geometry}: the local
+ factorization of a spin\(^{c}\) spinor bundle as a locally defined spinor
+ bundle twisted by a square root of the determinant line
+ \cite{LM}; and, for an almost Hermitian manifold, the equivalence of
+ \(\nabla^{TM}J=0\) with the K\"ahler condition (\(d\omega=0\) and \(J\)
+ integrable) \cite{Wells}.
+\item \emph{For the tangent-groupoid chapter} (Chapter~\ref{ch:groupoid}),
+ which the rest of the book does not use: the identification of the groupoid
+ \(C^*\)-algebras of \(M\times M\) and \(TM\), Connes' theorem that the
+ deformation index is the analytic index \cite{Connes}, the Higson--Yi
+ rescaled heat-kernel theorem \cite{HigsonYi}, and the off-diagonal heat
+ expansion \cite{BGV}.
+\item \emph{Spectral convergence of the heat series}: on a closed manifold,
+ \(\operatorname{Tr}e^{-tD^2}=\sum_\lambda e^{-t\lambda}\dim E_\lambda\)
+ converges for \(t>0\), by Weyl's law or the smoothness of the heat kernel
+ \cite{BGV}.
+\end{enumerate}
+The arguments below prove the remaining reductions and indicate where each
+imported result enters.
 \end{discussion}
 
 \section{Connections and curvature}
@@ -220,9 +253,11 @@ in the Koszul formula gives
  \bigl(\partial_i g_{j\ell}+\partial_j g_{i\ell}
        -\partial_\ell g_{ij}\bigr).
 \]
-This both recovers the coordinate calculation in the original lectures and
-shows why geodesic normal coordinates satisfy
-\(g_{ij}(p)=\delta_{ij}\) and \(\Gamma^k_{ij}(p)=0\).
+In geodesic normal coordinates centred at \(p\), radial lines are
+geodesics, so \(\Gamma^k_{ij}(p)x^ix^j=0\) for all \(x\); by symmetry of
+\(\Gamma^k_{ij}\) in \(i,j\), \(\Gamma^k_{ij}(p)=0\), while
+\(g_{ij}(p)=\delta_{ij}\) because \(d\exp_p\) is the identity at the
+origin.
 
 The Riemann curvature tensor is
 \[
@@ -245,21 +280,34 @@ In the same convention,
 \centering
 \begin{tikzpicture}[>=Latex,thick]
  \coordinate (O) at (0,0);
- \coordinate (A) at (4,0);
- \coordinate (B) at (.9,2.3);
- \coordinate (C) at (4.9,2.3);
- \draw[->,blue!70!black] (O)--(A) node[midway,below] {\(\varepsilon X\)};
- \draw[->,blue!70!black] (A)--(C) node[midway,right] {\(\varepsilon Y\)};
- \draw[->,blue!70!black] (C)--(B);
- \draw[->,blue!70!black] (B)--(O);
- \draw[->,red!70!black,very thick] (O)--(.4,1.3)
-   node[above left] {\(Z\)};
- \draw[->,red!40!black,very thick] (O)--(.7,1.2);
- \node[red!40!black] at (2.45,-.62)
-   {returned vector: \(Z+\varepsilon^2R(X,Y)Z+O(\varepsilon^3)\)};
+ \coordinate (A) at (4.2,0);
+ \coordinate (B) at (1.2,2.4);
+ \coordinate (C) at (5.4,2.4);
+ \draw[->,blue!70!black] (O)--(A)
+   node[pos=.55,below=2pt] {\(\varepsilon X\)};
+ \draw[->,blue!70!black] (A)--(C)
+   node[pos=.5,right=3pt] {\(\varepsilon Y\)};
+ \draw[->,blue!70!black] (C)--(B)
+   node[pos=.5,above=2pt] {\(-\varepsilon X\)};
+ \draw[->,blue!70!black] (B)--(O)
+   node[pos=.42,right=4pt] {\(-\varepsilon Y\)};
+ \fill (O) circle (1.6pt) node[below left] {\(x\)};
+ \draw[->,red!70!black,very thick] (O)--(-1.25,1.05)
+   node[left] {\(Z\)};
+ \draw[->,red!40!black,very thick] (O)--(-.75,1.45)
+   node[above] {returned vector};
 \end{tikzpicture}
+
+\smallskip
+{\color{red!40!black}returned vector
+\(=Z-\varepsilon^2R(X,Y)Z+O(\varepsilon^3)\)}
 \caption[Curvature as infinitesimal holonomy]{Curvature is the second-order failure of parallel transport
-around an infinitesimal parallelogram to return a vector unchanged.}
+around an infinitesimal parallelogram to return a vector unchanged.
+Transporting \(Z\) around the loop with sides \(\varepsilon X\),
+\(\varepsilon Y\), \(-\varepsilon X\), \(-\varepsilon Y\) (commuting
+\(X,Y\)) multiplies it by \(I-\varepsilon^2R(X,Y)+O(\varepsilon^3)\); in a
+local frame this is \(\exp(-\oint\omega)\) to second order.}
+\label{fig:holonomy}
 \end{figure}
 
 With \(R(X,Y,Z,W)=g(R(X,Y)Z,W)\), it satisfies
@@ -280,6 +328,19 @@ The Ricci tensor and scalar curvature are the contractions
  \qquad
  \operatorname{scal}=\sum_j\operatorname{Ric}(e_j,e_j).
 \]
+
+\emph{Index convention.}  Throughout, in an orthonormal frame
+\(e_1,\ldots,e_n\),
+\begin{equation}\label{eq:Rijkl}
+ R_{ijk\ell}=R(e_i,e_j,e_k,e_\ell)=g\bigl(R(e_i,e_j)e_k,e_\ell\bigr).
+\end{equation}
+Thus the sectional curvature of the plane spanned by \(e_i,e_j\) is
+\(K(e_i,e_j)=R_{ijji}\), and \(\operatorname{scal}=\sum_{i,j}R_{ijji}\);
+for the unit sphere, \(R(X,Y)Z=g(Y,Z)X-g(X,Z)Y\) and \(R_{ijji}=1\) for
+\(i\ne j\).  The curvature matrix \(R^{TM}\) of the Levi--Civita connection
+in this frame has entries
+\((R^{TM})_{\ell k}=g(R(\cdot,\cdot)e_k,e_\ell)\), so that
+\(R(X,Y)e_k=\sum_\ell(R^{TM})_{\ell k}(X,Y)e_\ell\).
 
 \section{Chern--Weil forms}
 
@@ -404,6 +465,57 @@ For a complex bundle with Chern roots \(x_j\), the Todd form is
 The splitting principle makes this a well-defined polynomial in the Chern
 classes.
 
+\subsection*{Curvature roots, the Pfaffian, and the Euler form}
+
+Let \(V\to M\) be a real oriented Euclidean bundle of rank \(2m\) with a
+metric connection, and let \(R\) be its curvature matrix in an oriented
+orthonormal frame, with the matrix convention of \eqref{eq:Rijkl}.  The
+\emph{Pfaffian} of a skew-symmetric matrix \(A\) of even-degree forms is
+\[
+ \operatorname{Pf}(A)
+ =\frac{1}{2^mm!}\sum_{\sigma\in S_{2m}}\operatorname{sgn}(\sigma)
+  A_{\sigma(1)\sigma(2)}\cdots A_{\sigma(2m-1)\sigma(2m)},
+\]
+so \(\operatorname{Pf}\bigl(\begin{smallmatrix}0&a\\-a&0
+\end{smallmatrix}\bigr)=a\) and
+\(\operatorname{Pf}(gAg^{-1})=\operatorname{Pf}(A)\) for
+\(g\in SO(2m)\).  The \emph{Euler form} is
+\[
+ e(V,\nabla)=\operatorname{Pf}\!\left(\frac{R}{2\pi}\right)
+ \in\Omega^{2m}(M),
+\]
+a closed form whose class \(e(V)\) is independent of the connection by the
+transgression argument above.
+
+\emph{Curvature roots.}  By the splitting principle we may compute
+invariant polynomials of \(R\) as if \(V=L_1\oplus\cdots\oplus L_m\) were
+an orthogonal sum of oriented two-plane bundles with oriented orthonormal
+frames \(e_{2j-1},e_{2j}\) and connections preserving the sum.  Give each
+\(L_j\) the complex structure \(J e_{2j-1}=e_{2j}\).  Then the block of
+\(R/2\pi\) on \(L_j\) is
+\(\bigl(\begin{smallmatrix}0&x_j\\-x_j&0\end{smallmatrix}\bigr)\), and on
+the complex line \((L_j,J)\) the curvature acts by \(-2\pi i\,x_j\).  Thus
+\[
+ x_j=c_1(L_j,J)
+\]
+is the \(j\)-th \emph{Chern root} of \((V,J)\): the eigenvalue of
+\(iR/2\pi\) on the complex line \((L_j,J)\).  As endomorphisms of the real
+bundle, \(R/(2\pi i)\) and \(iR/2\pi\) have eigenvalues
+\(\pm x_1,\ldots,\pm x_m\).  Consequently
+\[
+ \operatorname{Pf}\!\left(\frac{R}{2\pi}\right)=\prod_{j=1}^mx_j,
+ \qquad
+ \Ahat(V)=\prod_{j=1}^m\frac{x_j/2}{\sinh(x_j/2)},
+ \qquad
+ L(V)=\prod_{j=1}^m\frac{x_j}{\tanh x_j},
+\]
+the last two because the defining power series are even.  For an oriented
+surface with Gaussian curvature \(K\), the curvature matrix in an oriented
+orthonormal frame has \((1,2)\)-entry \(K\,dA\), so
+\(x_1=e(TM)=K\,dA/2\pi\).  The Euler form is odd under reversal of
+orientation, and this is the only place where the orientation of the roots
+matters; all formulas below use this convention.
+
 \section{Differential complexes}
 
 A differential complex is a sequence
@@ -482,8 +594,7 @@ If metrics and a density are fixed, the formal adjoint satisfies
 
 \subsection*{Formal adjoints and the Hodge star}
 
-The formal-adjoint discussion in the original lectures is used repeatedly
-later, so we record it rather than hiding it in the symbol formula.  Fix
+Formal adjoints are used repeatedly below.  Fix
 Hermitian metrics on \(E,F\) and a positive smooth density on \(M\).
 There is a unique differential operator
 \[
@@ -513,10 +624,10 @@ characterized by
  =\langle\alpha,\beta\rangle\,d\operatorname{vol}.
 \]
 It satisfies \(*^2=(-1)^{k(n-k)}\) on \(k\)-forms and
-\[
+\begin{equation}\label{eq:dstar}
  d^*=(-1)^{n(k+1)+1}*d*
  \quad\text{on }\Omega^{k}(M).
-\]
+\end{equation}
 Consequently
 \[
  \sigma_1(d)(x,\xi)=i\,\varepsilon(\xi),
@@ -640,16 +751,35 @@ Therefore set
  \partial_\xi^\alpha q_{-m-k}\,D_x^\alpha p_{m-\ell}
  \right)p_m^{-1}.
 \]
-This removes the next homogeneous error.  To globalize, choose coordinate
-charts and bundle trivializations, quantize the local asymptotic inverses,
-and insert a partition of unity on both sides of each local operator.  The
-principal parts agree on overlaps because they are determined intrinsically
-by \(p_m^{-1}\); hence the first patched error has order \(-1\).  Repeating
-the same correction in the global symbol sequence removes successively all
-homogeneous errors.  Borel summation then gives a left parametrix
-\(Q_L\) and, by the analogous right recursion, a right parametrix \(Q_R\):
+This removes the next homogeneous error, and Borel summation of the
+\(q_{-m-j}\) gives, in each chart, an operator \(Q_i\) with
+\(Q_iP-I\in\Psi^{-\infty}\) over that chart.  To globalize, choose a finite
+cover by coordinate charts \(U_i\) over which \(E\) and \(F\) are trivial, a
+partition of unity \(\{\varphi_i\}\) subordinate to it, and cut-offs
+\(\psi_i\in C_c^\infty(U_i)\) with \(\psi_i\equiv1\) on
+\(\operatorname{supp}\varphi_i\).  Put
 \[
- Q_LP=I-R_L,\qquad PQ_R=I-R_R,qquad R_L,R_R\in\Psi^{-\infty}.
+ Q_L=\sum_i\varphi_i\,Q_i\,\psi_i .
+\]
+Then
+\[
+ Q_LP-I=\sum_i\varphi_iQ_i\psi_iP-\sum_i\varphi_i
+ =\sum_i\varphi_i\bigl(Q_iP-I\bigr)\psi_i
+ +\sum_i\varphi_iQ_i[\psi_i,P],
+\]
+because \(\varphi_i\psi_i=\varphi_i\).  The first sum is smoothing.  In the
+second, \([\psi_i,P]\) is a differential (or pseudodifferential) operator
+whose coefficients are supported where \(d\psi_i\neq0\), a set disjoint from
+\(\operatorname{supp}\varphi_i\); since pseudodifferential operators are
+pseudolocal, \(\varphi_iQ_i[\psi_i,P]\) is smoothing.  Hence
+\(Q_LP-I\in\Psi^{-\infty}\).  (Using only the principal parts \(q_{-m}\)
+in each chart, the same formula gives an error \(R\) of order \(-1\); the
+asymptotic Neumann series \(\bigl(\sum_kR^k\bigr)Q_L\), Borel-summed, then
+again gives a parametrix modulo \(\Psi^{-\infty}\).)
+The analogous right recursion, globalized in the same way as
+\(\sum_i\psi_iQ_i'\varphi_i\), gives a right parametrix \(Q_R\):
+\[
+ Q_LP=I-R_L,\qquad PQ_R=I-R_R,\qquad R_L,R_R\in\Psi^{-\infty}.
 \]
 The single operator
 \[
@@ -732,8 +862,16 @@ is Fredholm. Its kernel consists of smooth sections, and
 \begin{proof}
 The parametrix identities make \(P\) invertible modulo compact operators,
 so Atkinson's theorem gives Fredholmness. Elliptic regularity makes the
-kernel smooth. The cokernel is the orthogonal complement of the range,
-which is \(\ker P^*\).
+kernel smooth. For the cokernel, the range of \(P\) is closed, being of
+finite codimension. The \(L^2\) pairing identifies the dual of
+\(H^{s-m}(M;F)\) with \(H^{m-s}(M;F)\), and under this identification the
+annihilator of the range is
+\(\{v\in H^{m-s}(M;F):P^*v=0\}\). By elliptic regularity for \(P^*\), this
+is the finite-dimensional space \(\ker P^*\subset C^\infty(M;F)\), the same
+for every \(s\). Hence \(\operatorname{coker}P\cong\ker P^*\) and
+\(H^{s-m}(M;F)=\operatorname{Ran}P\oplus\ker P^*\), where the sum is direct
+and the second summand is the \(L^2\)-orthogonal complement of the range
+(not, for \(s\neq m\), the \(H^{s-m}\)-orthogonal one).
 \end{proof}
 
 \begin{theorem}[H\"ormander--Fedosov trace formula]
@@ -771,8 +909,6 @@ smoothing.  Kernel composition and Fubini's theorem give
  =\Tr(\Pi_E)-\Tr(\Pi_F)
  =\dim\ker P-\dim\ker P^*.
 \]
-This is the analytic trace formula used implicitly in the original
-heat-kernel discussion.
 \end{proof}
 
 \begin{question}
@@ -798,9 +934,9 @@ deformations, and unchanged by lower-order perturbations.
 
 \section{Hodge theory}
 
-The original lectures reached Hodge theory twice: first from an elliptic
-parametrix and later by integrating the heat parametrix.  Both viewpoints
-are useful.  The first proves closed range and finite-dimensionality; the
+Hodge theory can be reached in two ways: from an elliptic parametrix and by
+integrating the heat semigroup.  Both viewpoints are useful.  The first
+proves closed range and finite-dimensionality; the
 second identifies the Green operator geometrically.
 
 Let \((E^\bullet,D_\bullet)\) be an elliptic complex, so
@@ -986,8 +1122,7 @@ proves the smooth statement as well as the \(L^2\) statement.
 
 \subsection{The heat-kernel proof and the Green operator}
 
-The second proof in the original lectures starts from the heat operator.
-For \(t>0\), spectral calculus gives
+The second approach starts from the heat operator.  For \(t>0\), spectral calculus gives
 \[
  e^{-t\Delta_j}u
  =\sum_\nu e^{-t\lambda_\nu}\langle u,e_\nu\rangle e_\nu.
@@ -1029,14 +1164,9 @@ construct a heat parametrix first and use analytic Fredholm theory; the
 logical input is the same compactness statement.
 \end{answer}
 
-For the de Rham complex,
-\[
- d^*=(-1)^{n(k+1)+1}*d*
- \quad\text{on }\Omega^k(M),
- \qquad
- \Delta=dd^*+d^*d.
-\]
-Thus every de Rham cohomology class has a unique harmonic representative.
+For the de Rham complex, with \(d^*\) given by \eqref{eq:dstar} and
+\(\Delta=dd^*+d^*d\), every de Rham
+cohomology class has a unique harmonic representative.
 
 \begin{corollary}[Poincar\'e duality]
 If \(M\) is closed and oriented of dimension \(n\), then the pairing
@@ -1072,6 +1202,62 @@ Hodge theory gives
 
 \section{The symbol class and the index theorem}
 
+\subsection*{Compactly supported \(K\)-theory, Thom and Bott classes}
+
+\begin{definition}\label{def:Kc}
+Let \(X\) be a locally compact space.  An element of \(K_c^0(X)\) is
+represented by a triple \((E,F,\sigma)\) of complex vector bundles over
+\(X\) and a bundle map \(\sigma:E\to F\) that is an isomorphism outside a
+compact subset of \(X\).  Two triples are identified if they are
+isomorphic, or homotopic through such triples with a common compact
+exceptional set; a triple in which \(\sigma\) is an isomorphism everywhere
+represents zero; and addition is direct sum.  Equivalently, \(K_c^0(X)\)
+is the relative group \(K^0(\overline X,\overline X\setminus X)\) of any
+compactification.  If \(X\) is compact, \(K_c^0(X)=K^0(X)\) is the
+Grothendieck group of vector bundles.
+\end{definition}
+
+An open inclusion \(j:U\hookrightarrow X\) induces
+\(j_!:K_c^0(U)\to K_c^0(X)\), extension by zero: a triple that is an
+isomorphism outside a compact subset of \(U\) is extended by the trivial
+triple, after stabilizing so that \(E\) and \(F\) extend.
+
+\begin{definition}\label{def:thom-bott}
+Let \(V\to X\) be a Hermitian vector bundle of complex rank \(r\), with
+projection \(\pi\).  Its \emph{Thom class} is
+\[
+ \lambda_V
+ =\bigl[\pi^*\Lambda^{\mathrm{ev}}V,\ \pi^*\Lambda^{\mathrm{odd}}V,\
+   \varepsilon(v)-\iota_v\bigr]\in K_c^0(V),
+\]
+where at \(v\in V\) the map is exterior multiplication by \(v\) minus its
+adjoint.  Since
+\((\varepsilon(v)-\iota_v)^*(\varepsilon(v)-\iota_v)=|v|^2\), it is an
+isomorphism off the zero section.  For \(X\) a point and \(V=\C^N\), the
+class \(\beta_N=\lambda_{\C^N}\in K_c^0(\C^N)\) is the \emph{Bott class}.
+\end{definition}
+
+\begin{theorem}[Thom isomorphism and Bott periodicity \cite{ASI,ABS}]
+\label{thm:thom-bott}
+For \(X\) locally compact, \(a\mapsto\pi^*a\cdot\lambda_V\) is an
+isomorphism \(K_c^0(X)\to K_c^0(V)\).  In particular
+\(K_c^0(\C^N)\cong\Z\), generated by \(\beta_N\).
+\end{theorem}
+
+If \(i:X\hookrightarrow Y\) is a closed embedding of manifolds whose normal
+bundle \(W\) carries a complex structure, identify \(W\) with an open
+tubular neighbourhood \(U\) of \(X\).  The \emph{push-forward}
+\[
+ i_!:K_c^0(X)\longrightarrow K_c^0(Y),
+ \qquad
+ i_!(a)=j_!\bigl(\pi^*a\cdot\lambda_W\bigr),
+\]
+is the Thom isomorphism followed by extension by zero along
+\(j:U\hookrightarrow Y\).  It is independent of the choices and
+functorial, \((i'\circ i)_!=i'_!\circ i_!\) \cite{ASI}.
+
+\subsection*{The symbol class}
+
 If \(P:E\to F\) is elliptic, its principal symbol is an isomorphism over
 \(T^*M\setminus0\). Hence the triple
 \[
@@ -1083,82 +1269,98 @@ defines a compactly supported class
 \]
 Homotopic elliptic symbols determine the same class.
 
+To construct the topological index, embed \(i:M\hookrightarrow\R^N\) and
+use the metric to identify tangent and cotangent bundles.  The
+differential of the embedding gives a closed embedding
+\(T^*M\hookrightarrow T^*\R^N\).  If \(\nu\) is the normal bundle of \(M\),
+the normal bundle of this induced embedding is \(\pi^*(\nu\oplus\nu)\); the
+rule \(J(v,w)=(-w,v)\) gives it a canonical complex structure.  Write
+\(i_!:K_c^0(T^*M)\to K_c^0(T^*\R^N)\) for the resulting push-forward, and
+identify \(T^*\R^N=\R^N\times\R^N\) with \(\C^N\) by
+\((x,\xi)\mapsto x+i\xi\).  By Theorem~\ref{thm:thom-bott},
+\(i_!\alpha=k\,\beta_N\) for a unique integer \(k\), and we set
+\[
+ \operatorname{t\text{-}ind}(\alpha)=k.
+\]
+Functoriality of push-forward and stabilization
+\(\R^N\subset\R^{N+1}\) show that \(k\) is independent of the embedding.
+Note that \(\beta_N=p_!(1)\) for the inclusion \(p\) of a point in
+\(\R^N\), since the normal bundle of \(T^*\{\mathrm{pt}\}\) in
+\(T^*\R^N\) is \(\C^N\).
+
 Let \(\mathcal E(M)\) denote stable homotopy classes of elliptic operators.
-The two notions of index fit into the diagram
+The analytic and topological indices are compared in
+Figure~\ref{fig:index-diagram}.
+
 \begin{figure}[htbp]
 \centering
 \[
 \begin{tikzcd}[column sep=huge,row sep=large]
  \mathcal E(M)
    \arrow[r,"{[\sigma]}"]
-   \arrow[dr,"{\operatorname{ind}}"']
- & K_c^0(T^*M) \arrow[d,"{\mathrm{t-ind}}"]\\
- & \mathbb Z .
+   \arrow[dr,"{\operatorname{ind}}"',pos=.45]
+ & K_c^0(T^*M) \arrow[d,"{\operatorname{t\text{-}ind}}"]\\
+ & \mathbb Z
 \end{tikzcd}
 \]
 \caption[Analytic and topological index]{The Atiyah--Singer theorem states that the analytic index factors
 through the compactly supported symbol class.}
+\label{fig:index-diagram}
 \end{figure}
 
-\begin{theorem}[Atiyah--Singer index theorem]
-There is a topological index homomorphism
-\[
- \operatorname{t\text{-}ind}:K_c^0(T^*M)\longrightarrow\Z
-\]
-constructed from the Thom isomorphism and Bott periodicity, and every
-elliptic operator satisfies
+\begin{theorem}[Atiyah--Singer index theorem]\label{thm:AS}
+Every elliptic operator \(P\) on a closed manifold \(M\) satisfies
 \[
  \ind P=\operatorname{t\text{-}ind}[\sigma(P)].
 \]
-After applying the compactly supported Chern character, the topological
-index becomes the characteristic-number pairing determined by the Thom
-class and \(\operatorname{Td}(T_\C M)\).
+In cohomological form,
+\[
+ \ind P
+ =\epsilon_n\int_{T^*M}
+ \operatorname{ch}[\sigma(P)]\wedge\pi^*\operatorname{Td}(T_\C M),
+\]
+where \(\operatorname{ch}:K_c^0(T^*M)\to H_c^{\mathrm{ev}}(T^*M;\mathbb Q)\)
+is the compactly supported Chern character and \(\epsilon_n=\pm1\) is a
+sign depending only on \(n=\dim M\) and on the orientation convention for
+\(T^*M\) \cite{ASIII}, \cite[Chapter~III]{LM}.
 \end{theorem}
 
-The theorem says that the analytic index depends only on the homotopy class
-of the principal symbol. For Dirac operators, the Thom-class calculation
-reduces the general characteristic-number formula to the explicit
-\(\Ahat\)-formula proved by heat kernels below.
+The first statement says that the analytic index depends only on the
+\(K\)-theory class of the principal symbol; it is proved in the next
+section, modulo the analytic push-forward theorem.  The cohomological form
+is imported: it follows from the first by applying the Chern character,
+which converts the \(K\)-theoretic Thom isomorphism into the cohomological
+one at the cost of a Todd-class factor \cite{ASIII}.
 
-To make the construction of \(\operatorname{t\text{-}ind}\) concrete, embed
-\(M\) in an even-dimensional Euclidean space \(\mathbb R^N\). Choose
-metrics to identify tangent and cotangent bundles. The differential of the
-embedding then gives \(T^*M\hookrightarrow T^*\mathbb R^N\). If \(\nu\) is
-the normal bundle of \(M\), the normal bundle of this induced embedding is
-\(\pi^*(\nu\oplus\nu)\); the rule \(J(v,w)=(-w,v)\) gives it a canonical
-complex structure. Its Thom class defines a push-forward
-\[
- K_c^0(T^*M)\longrightarrow K_c^0(T^*\mathbb R^N).
-\]
-Bott periodicity identifies the target with \(\mathbb Z\); the resulting
-integer is the topological index. Homotopy invariance of the Thom class
-and stabilization show that it is independent of the embedding.
-
-\begin{discussion}
-The general Atiyah--Singer theorem above uses two major topological inputs:
-the Thom isomorphism and Bott periodicity. The heat-kernel argument in the
-following chapters proves the local formula for Dirac operators. The
-standard \(K\)-theoretic reduction of a general elliptic symbol to Dirac
-symbols then recovers the general theorem. Keeping these two layers
-separate prevents the Dirac calculation from being mistaken for a proof
-that silently assumes every elliptic operator is already of Dirac type.
+\begin{discussion}[From Dirac operators to general symbols]
+The heat-kernel chapters prove the cohomological formula, in the explicit
+form \(\int_M\Ahat(TM)\operatorname{ch}(E/S)\), for Dirac operators of
+Clifford modules (Theorem~\ref{thm:dirac-index}).  To pass to a general
+elliptic operator on a closed oriented even-dimensional manifold one uses
+two further imported facts \cite{ASIII}, \cite[Chapter~III]{LM}: the
+classes \([\sigma(D_{\mathrm{sign}}\otimes W)]\) of twisted signature
+operators, \(W\in K^0(M)\), span \(K_c^0(T^*M)\otimes\mathbb Q\); and for
+these symbols the cohomological formula of Theorem~\ref{thm:AS} reduces to
+\(\int_M\Ahat(TM)\operatorname{ch}(E/S)\).  Since both indices are additive
+in the symbol class, the Dirac case then determines the general case.  The
+odd-dimensional and nonorientable cases are reduced to this one by
+products with a fixed operator and by passing to the orientation double
+cover \cite{ASIII}.
 \end{discussion}
 
-\section{The K-theoretic proof}
+\section{The K-theoretic proof}\label{sec:K-proof}
 
 The preceding construction defines the topological index. We now explain
-why it equals the analytic index. The proof is short only after three
-substantial facts have been isolated: an elliptic symbol can be quantized,
-the analytic index commutes with Thom push-forward, and the Bott generator
-has index one. This is the standard \(K\)-theoretic proof architecture of
-Atiyah and Singer \cite{ASI,ABS}.
+why it equals the analytic index. The proof is short once two substantial
+facts have been isolated: an elliptic symbol can be quantized, and the
+analytic index commutes with push-forward along embeddings of closed
+manifolds.  This is the \(K\)-theoretic proof of Atiyah and Singer
+\cite{ASI,ABS}.
 
 First define the analytic index directly on compactly supported
-\(K\)-theory.  The representative and quantization steps are contained in
-the following lemma; in particular, no radial deformation of an arbitrary
-bundle map is being assumed.
+\(K\)-theory, using the following lemma.
 
-\begin{lemma}[Elliptic representatives and quantization]
+\begin{lemma}[Elliptic representatives and quantization]\label{lem:quantization}
 After stabilization, every class \(\alpha\in K_c^0(T^*M)\) has a
 representative
 \[
@@ -1188,7 +1390,7 @@ isomorphisms identify \(\widetilde E\) and \(\widetilde F\) with
  \sigma(x,\xi)=u\!\left(x,\frac{\xi}{|\xi|}\right).
 \]
 It is smooth, homogeneous of degree zero, invertible at every nonzero
-covector, and represents the original relative class because its restriction
+covector, and represents the given relative class because its restriction
 to \(S^*M\) is \(u\).
 
 Choose \(\chi\in C^\infty([0,\infty))\) equal to zero near the origin and
@@ -1211,7 +1413,7 @@ Set
  \operatorname{a\text{-}ind}(\alpha)=\ind P_\sigma.
 \]
 
-The lemma handles the choice of quantization.  A homotopy of relative
+Lemma~\ref{lem:quantization} handles the choice of quantization.  A homotopy of relative
 symbols can be quantized, using one fixed collection of coordinate charts
 and cutoffs, to a norm-continuous family of Fredholm operators on \(L^2\);
 its index is constant.  Direct sum gives additivity.  For a stabilized
@@ -1222,8 +1424,10 @@ operator of index zero.
 These are exactly the relations defining \(K^0(B^*M,S^*M)\), so
 \(\operatorname{a\text{-}ind}\) is a well-defined homomorphism.
 
-\begin{theorem}[Analytic push-forward; major imported theorem]
-Let \(i:M\hookrightarrow N\) be an embedding of closed manifolds. For
+\begin{theorem}[Analytic push-forward; imported]\label{thm:pushforward}
+Let \(i:M\hookrightarrow N\) be an embedding of closed manifolds, and let
+\(i_!:K_c^0(T^*M)\to K_c^0(T^*N)\) be the push-forward along the induced
+embedding \(T^*M\hookrightarrow T^*N\). For
 every \(\alpha\in K_c^0(T^*M)\),
 \[
  \operatorname{a\text{-}ind}(i_!\alpha)
@@ -1257,12 +1461,20 @@ For an orthonormal basis \(e_1,\ldots,e_r\), the odd Bott operator is
 \]
 Its full symbol in the position and covariable pair \((v,\xi)\) is
 \(i\,c(\xi)+\widehat c(v)\), the Bott class on \(V\oplus V^*\). With the
-conventions above,
+conventions above, \(c\) and \(\widehat c\) anticommute,
+\(\widehat c(v)^2=|v|^2\), and
 \[
- B_V^2=-\Delta+|v|^2+
- \sum_{j=1}^r c(e_j)\widehat c(e_j).
+ B_V^2=\Delta_V+|v|^2+
+ \sum_{j=1}^r c(e_j)\widehat c(e_j),
+ \qquad
+ \Delta_V=-\sum_{j=1}^r\frac{\partial^2}{\partial v_j^2}\geq0.
 \]
-The harmonic-oscillator decomposition shows that its kernel is the
+Here \(c(e_j)\widehat c(e_j)\) equals \(+1\) on forms containing
+\(e_j^\flat\) and \(-1\) otherwise, so the last sum is \(2\mathcal N-r\),
+where \(\mathcal N\) is the form degree, while
+\(\Delta_V+|v|^2\geq r\) with equality exactly on the Gaussian
+\(e^{-|v|^2/2}\).  Thus \(B_V^2\geq2\mathcal N\), and the harmonic-oscillator
+decomposition shows that its kernel is the
 one-dimensional Gaussian vacuum in even Bott degree and that its odd
 kernel is zero. In particular, \(B_V\) is Fredholm and
 \[
@@ -1283,9 +1495,8 @@ fibre \(V\), the graded product
  +\Gamma_{E\oplus F}\widehat\otimes B_V
 \]
 has symbol \(\alpha\) multiplied by the Bott class.  The two odd summands
-anticommute, so the square splits.  Only in this product model is its kernel
-literally the kernel of \(\mathcal P_\sigma\) tensored with the Gaussian
-vacuum.  Consequently the Fredholm product formula gives
+anticommute, so the square splits, and its kernel is the kernel of
+\(\mathcal P_\sigma\) tensored with the Gaussian vacuum.  Consequently the Fredholm product formula gives
 \[
  \operatorname{ind}(P_\sigma\mathbin{\#}B_V)
  =\operatorname{ind}(P_\sigma)\operatorname{ind}(B_V)
@@ -1296,44 +1507,49 @@ For a nontrivial normal bundle there is no single global fibre \(V\) and no
 fixed Gaussian vector with which the kernel can be tensorized.  A metric
 and connection construct a family of vertical Bott operators \(B_\nu\).
 Horizontal differentiation of that family and curvature of the connection
-produce mixed lower-order terms, so its square does not split literally.
+produce mixed lower-order terms, so its square does not split.
 The family Bott theorem identifies its family index with the Thom unit;
 multiplicativity of the analytic index and tubular-neighborhood excision
 then give the displayed push-forward equality.  A rescaling/Fredholm
 homotopy controls the mixed terms and proves independence of the connection
 and tubular neighborhood.  These globalization, multiplicativity, and
 excision assertions are the content of the imported analytic push-forward
-theorem, not consequences of the elementary product calculation.  See
+theorem.  See
 \cite{ASI,ABS} for the full family argument.
 \end{discussion}
 
-We can now finish the proof of the index theorem. Choose an embedding
-\(i:M\hookrightarrow\mathbb R^N\). Bott periodicity gives
+We can now prove the first statement of Theorem~\ref{thm:AS}.  The
+analytic index has been defined only on closed manifolds, so compactify:
+let \(i:M\hookrightarrow\R^N\) be the embedding used to define
+\(\operatorname{t\text{-}ind}\), let \(u:\R^N\hookrightarrow S^N\) be the
+inclusion as the complement of a point, and let
+\(j:T^*\R^N\hookrightarrow T^*S^N\) be the induced open inclusion.  Then
+\(u\circ i\) is an embedding of closed manifolds, and by functoriality and
+excision of the topological push-forward,
+\((u\circ i)_!=j_!\circ i_!\).  Let \(p:\{\mathrm{pt}\}\to\R^N\) be the
+inclusion of a point; as noted above, \(p_!(1)=\beta_N\), so
+\((u\circ p)_!(1)=j_!\beta_N\).  Applying
+Theorem~\ref{thm:pushforward} to the closed embedding
+\(u\circ p:\{\mathrm{pt}\}\hookrightarrow S^N\) gives
 \[
- K_c^0(T^*\mathbb R^N)
- \cong K_c^0(\mathbb R^{2N})
- \cong\mathbb Z.
+ \operatorname{a\text{-}ind}(j_!\beta_N)
+ =\operatorname{a\text{-}ind}(1)=1,
 \]
-Let \(\beta_N\) be the Bott generator, normalized by
-\(\operatorname{a\text{-}ind}(\beta_N)=1\). If
-\(i_!\alpha=k\beta_N\), then the analytic push-forward theorem gives
+because the operator \(\C\to0\) on a point has index one.  If
+\(i_!\alpha=k\beta_N\), then Theorem~\ref{thm:pushforward} applied to
+\(u\circ i\), and additivity of \(\operatorname{a\text{-}ind}\), give
 \[
  \operatorname{a\text{-}ind}(\alpha)
- =\operatorname{a\text{-}ind}(i_!\alpha)
- =k.
+ =\operatorname{a\text{-}ind}\bigl(j_!i_!\alpha\bigr)
+ =k\,\operatorname{a\text{-}ind}(j_!\beta_N)
+ =k
+ =\operatorname{t\text{-}ind}(\alpha).
 \]
-By definition the topological index of \(\alpha\) is the same integer
-\(k\). Therefore
-\[
- \operatorname{a\text{-}ind}=\operatorname{t\text{-}ind}
- \quad\text{on }K_c^0(T^*M),
-\]
-which proves the Atiyah--Singer theorem for every elliptic operator once the
-quoted analytic push-forward theorem is accepted.
-Applying the compactly supported Chern character and the Thom identity
-turns this equality into the cohomological formula. For a Dirac symbol,
-the characteristic classes simplify to the
-\(\widehat A\operatorname{ch}\)-density computed by the heat kernel.
+Therefore \(\operatorname{a\text{-}ind}=\operatorname{t\text{-}ind}\) on
+\(K_c^0(T^*M)\), which proves the \(K\)-theoretic Atiyah--Singer theorem
+for every elliptic operator, given Theorem~\ref{thm:pushforward}.  The
+cohomological form and its specialization to Dirac symbols are the
+imported steps described after Theorem~\ref{thm:AS}.
 
 \begin{question}
 Where is the difficult geometry hidden in this short proof?
@@ -1343,15 +1559,22 @@ Where is the difficult geometry hidden in this short proof?
 It is concentrated in the imported push-forward theorem. Quantization converts
 symbol homotopy into Fredholm homotopy; the Thom class becomes the
 fibrewise Bott operator; and excision identifies a tubular neighborhood
-with its normal model. Once those quoted compatibilities are supplied and
-\(\operatorname{ind}B_V=1\) is computed, the final reduction to
-\(K_c^0(\mathbb R^{2N})\cong\mathbb Z\) is formal.
+with its normal model. Once those compatibilities are supplied, the final
+reduction to \(K_c^0(\C^N)\cong\mathbb Z\) is formal.
 \end{answer}
 
 
-\chapter{Heat kernels}
+\chapter{Heat kernels}\label{ch:heat}
 
 \section{Existence and basic properties}
+
+\begin{definition}\label{def:laplace-type}
+A second-order differential operator \(L\) on a vector bundle \(E\) over a
+Riemannian manifold is of \emph{Laplace type} if its principal symbol is
+\[
+ \sigma_2(L)(x,\xi)=|\xi|^2\operatorname{Id}_{E_x}.
+\]
+\end{definition}
 
 Let \(L\) be a nonnegative, formally self-adjoint elliptic differential
 operator of order two on a Hermitian bundle \(E\to M\). Its self-adjoint
@@ -1413,10 +1636,7 @@ inhomogeneous heat equation completes the proof.
 
 \section{The local parametrix}
 
-An operator is of Laplace type if its principal symbol is
-\[
- \sigma_2(L)(x,\xi)=|\xi|^2\operatorname{Id}_{E_x}.
-\]
+From now on \(L\) is of Laplace type (Definition~\ref{def:laplace-type}).
 Every Laplace-type operator has a unique expression
 \[
  L=\nabla^*\nabla+\mathcal R
@@ -1437,11 +1657,13 @@ parametrix of the form
 \begin{tikzpicture}[>=Latex,thick]
  \draw[fill=gray!6] (0,0) rectangle (5,5);
  \draw[blue!15,line width=18pt] (.35,.35)--(4.65,4.65);
- \draw[blue!70!black,very thick] (.25,.25)--(4.75,4.75)
-   node[above left] {\(\Delta\subset M\times M\)};
- \draw[<->,red!70!black] (2.1,2.65)--(2.65,2.1)
-   node[midway,below left] {\(O(\sqrt t)\)};
- \node at (2.5,-.55)
+ \draw[blue!70!black,very thick] (.25,.25)--(4.75,4.75);
+ \draw[blue!70!black,thin] (4.3,4.3)--(5.5,4.3)
+   node[right] {diagonal \(\Delta\subset M\times M\)};
+ \draw[<->,red!70!black] (2.05,2.95)--(2.95,2.05);
+ \draw[red!70!black,thin] (2.75,2.25)--(3.9,1.2)
+   node[below right=-2pt] {width \(O(\sqrt t)\)};
+ \node[below] at (2.5,-.15)
    {\(e^{-d(x,y)^2/(4t)}\) localizes near the diagonal};
 \end{tikzpicture}
 \caption[Heat-kernel localization near the diagonal]{As \(t\downarrow0\), the heat kernel concentrates in a
@@ -1525,7 +1747,7 @@ gives
 The gamma function supplies factorial decay. The same estimate for
 derivatives gives convergence in every smooth kernel seminorm.
 
-\begin{theorem}[Heat-kernel expansion]
+\begin{theorem}[Heat-kernel expansion]\label{thm:heat-expansion}
 On the diagonal,
 \[
  K(t;x,x)
@@ -1577,7 +1799,7 @@ For a trace-class endomorphism \(T\), define
  \Str(T)=\Tr(T|_{E^+})-\Tr(T|_{E^-}).
 \]
 
-\begin{theorem}[McKean--Singer]
+\begin{theorem}[McKean--Singer]\label{thm:mckean-singer}
 For every \(t>0\),
 \[
  \Str(e^{-tD^2})=\ind D^+.
@@ -1626,15 +1848,24 @@ then
  \lim_{t\downarrow0}\operatorname{str}K(t;x,x)
  \,\dd\operatorname{vol}(x).
 \]
-For a general elliptic operator, this formula still computes the index
-after replacing it by the odd self-adjoint operator
+For an arbitrary elliptic operator \(P:\Gamma(E)\to\Gamma(F)\) of order
+\(k\), McKean--Singer still applies to the odd self-adjoint operator
 \[
  \mathcal D=
- \begin{pmatrix}0&P^*\\P&0\end{pmatrix}.
+ \begin{pmatrix}0&P^*\\P&0\end{pmatrix},
+ \qquad
+ \ind P=\Str\bigl(e^{-t\mathcal D^2}\bigr)\quad(t>0),
 \]
-The remaining task is to identify the constant term of the local
-supertrace. For Dirac operators, Clifford symmetry forces the singular
-terms to cancel and Getzler rescaling computes the survivor.
+because \(\mathcal D^2=P^*P\oplus PP^*\) is a nonnegative self-adjoint
+elliptic operator with compact resolvent.  The local formula above,
+however, uses the expansion of Theorem~\ref{thm:heat-expansion}, which was
+constructed only for Laplace-type operators.  If \(k\ne1\), or if
+\(\mathcal D^2\) is not of Laplace type, the diagonal heat kernel has an
+expansion in the powers \(t^{(j-n)/2k}\) of a different parametrix, and
+we do not use it.  The remaining task is to identify the constant term of the local
+supertrace. For Dirac operators, Clifford cancellation together with
+Getzler's filtration bound forces the singular terms to cancel, and
+Getzler rescaling computes the survivor.
 
 
 \chapter{Clifford modules and Dirac operators}
@@ -1685,14 +1916,17 @@ relative curvature introduced below.
 
 \section{Clifford connections}
 
-\begin{definition}
-A connection \(\nabla^E\) on a Clifford module is a Clifford connection if
+\begin{definition}\label{def:clifford-connection}
+A connection \(\nabla^E\) on a graded Clifford module \(E\) is a
+\emph{Clifford connection} if it is unitary for the Hermitian metric,
+preserves the grading \(E=E^+\oplus E^-\), and satisfies
 \[
  [\nabla_X^E,c(\alpha)]
  =
  c(\nabla_X^{T^*M}\alpha)
 \]
-for every vector field \(X\) and one-form \(\alpha\).
+for every vector field \(X\) and one-form \(\alpha\), where
+\(\nabla^{T^*M}\) is the Levi--Civita connection.
 \end{definition}
 
 The associated Dirac operator is
@@ -1700,8 +1934,18 @@ The associated Dirac operator is
  D=c\circ\nabla^E
  =\sum_{j=1}^n c(e^j)\nabla_{e_j}^E
 \]
-in a local orthonormal frame. It is odd and formally self-adjoint. Its
-principal symbol is
+in a local orthonormal frame. It is odd because \(c(e^j)\) is odd and
+\(\nabla^E\) preserves the grading.  It is formally self-adjoint: for
+compactly supported \(u,v\), define the one-form
+\(\theta(X)=\langle c(X^\flat)u,v\rangle\).  At the centre of a
+synchronous frame, unitarity, skew-adjointness of \(c(e^j)\), and the
+Clifford condition give
+\[
+ \langle Du,v\rangle-\langle u,Dv\rangle
+ =\sum_j e_j\langle c(e^j)u,v\rangle
+ =-d^*\theta,
+\]
+whose integral vanishes.  Its principal symbol is
 \[
  \sigma_1(D)(x,\xi)=i\,c(\xi).
 \]
@@ -1756,9 +2000,12 @@ For the contraction, write the spin-curvature contribution as
  \frac18\sum_{i,j,k,\ell}
  R_{ij\,k\ell}\,c(e^i)c(e^j)c(e^k)c(e^\ell).
 \]
-Terms with four distinct indices cancel by the first Bianchi identity.
-Terms with exactly three distinct indices cancel by the skew symmetries of
-\(R\). The remaining pairings reduce, using \(c(e^i)^2=-1\), to
+Terms in which \(i,j,k\) are distinct cancel by the first Bianchi
+identity.  In the remaining terms \(k\in\{i,j\}\); using the skew symmetries
+of \(R\) and \(c(e^i)^2=-1\), they add up to
+\(-\frac14\sum_{i,\ell}\bigl(\sum_jR_{ijj\ell}\bigr)c(e^i)c(e^\ell)\).
+The inner sum is symmetric in \(i,\ell\) by pair symmetry, so only
+\(i=\ell\) survives, and the total is
 \[
  \frac14\sum_{i,j}R_{ij\,ji}
  =\frac14\operatorname{scal}.
@@ -1857,7 +2104,7 @@ The supertrace on a graded endomorphism algebra is
 \]
 It vanishes on supercommutators.
 
-\begin{lemma}[Clifford cancellation]
+\begin{lemma}[Clifford cancellation]\label{lem:clifford-cancellation}
 Let \(\dim V=n\) be even and let \(S\) be the spin representation. The
 supertrace of an element of reduced Clifford degree less than \(n\) is
 zero. Equivalently, the supertrace vanishes below degree \(n\) in the
@@ -1886,17 +2133,22 @@ The chosen orientation and the relation \(c(e^j)^2=-1\) fix that scalar.
 \end{proof}
 
 \begin{discussion}
-The cancellation is pointwise. It removes the negative powers of \(t\) in
-the local heat supertrace before integration. McKean--Singer says the
-integral is independent of \(t\); Clifford cancellation explains why its
-small-time limit is already a smooth top-degree differential form.
+Clifford cancellation alone does not remove the negative powers of \(t\)
+in the local heat supertrace: the heat coefficients \(a_j(x)\) of
+Theorem~\ref{thm:heat-expansion} for \(D^2\) are, a priori, arbitrary
+elements of \(\Cl(T_x^*M)\otimes\operatorname{End}_{\Cl}(E_x)\).  The
+additional input is \emph{Getzler's filtration bound}: \(a_j(x)\) has
+Clifford filtration degree at most \(2j\) \cite[Chapter~4]{BGV}.  Combined
+with Lemma~\ref{lem:clifford-cancellation}, this gives \(\operatorname{str}a_j(x)=0\) for \(2j<n\),
+pointwise and before integration, so
+\(\operatorname{str}K(t;x,x)=\operatorname{str}a_{n/2}(x)(4\pi)^{-n/2}
++O(t)\).  McKean--Singer says the integral is independent of \(t\); these
+two facts explain why its small-time limit is already a smooth top-degree
+differential form.
 \end{discussion}
 
-This cancellation is the algebraic reason the divergent coefficients in
-the Dirac heat supertrace vanish.
 
-
-\chapter{The local index theorem}
+\chapter{The local index theorem}\label{ch:local}
 
 \section{Relative curvature}
 
@@ -1905,7 +2157,7 @@ Let \(\dim M=2m\), let \(\Gamma_E\) be the given module grading, and let
 complex Clifford volume element.  Both anticommute with multiplication by
 one-forms, so \(\Gamma_E\Gamma_{\Cl}\) lies in the Clifford commutant.
 
-\begin{lemma}[Intrinsic relative trace]
+\begin{lemma}[Intrinsic relative trace]\label{lem:relative-trace}
 For every even \(A\in\operatorname{End}_{\Cl}(E)\), set
 \[
  \operatorname{tr}_{E/S}(A)
@@ -1936,8 +2188,7 @@ Hence \(\Gamma_E\Gamma_{\Cl}=I_S\otimes\Gamma_W\), and
 \]
 because \(\dim_\mathbb C S=2^m\).  The expression on the left uses only the
 global Clifford action, orientation, and module grading.  Thus all local
-Morita factorizations give the same functional, which proves the patching
-claim rather than assuming it.
+Morita factorizations give the same functional.
 \end{proof}
 
 For a graded Clifford module \(E\), define the relative Chern character
@@ -1962,20 +2213,23 @@ The local index density is
  \right]_{[n]}.
 \]
 
-\section{Getzler rescaling}
+\section{Getzler rescaling}\label{sec:getzler}
 
 Fix \(p\in M\). Choose geodesic normal coordinates centered at \(p\) and
 trivialize \(E\) by radial parallel transport. In these coordinates,
 the connection and metric have expansions whose first nonconstant terms
 are determined by curvature.
 
-In radial gauge,
+In radial gauge, with the convention \eqref{eq:Rijkl},
 \[
- g_{ij}(x)=\delta_{ij}-\frac13R_{ikj\ell}(p)x^kx^\ell+O(|x|^3),
+ g_{ij}(x)=\delta_{ij}-\frac13R_{ik\ell j}(p)x^kx^\ell+O(|x|^3),
 \qquad
  \nabla_i^E
  =\partial_i-\frac12F^E_{ij}(p)x^j+O(|x|^2).
 \]
+For the unit sphere the first formula reads
+\(g_{ij}=\delta_{ij}-\frac13(|x|^2\delta_{ij}-x^ix^j)+O(|x|^3)\), in
+agreement with \(g=dr^2+\sin^2r\,d\theta^2_{S^{n-1}}\).
 The second formula follows by differentiating the radial-gauge condition
 \(x^i\nabla_i^E=x^i\partial_i\): the linear part of the connection one-form
 is forced by its curvature. Splitting \(F^E\) into spin and relative
@@ -2045,11 +2299,11 @@ Here the curvature two-forms act by exterior multiplication in the
 associated graded Clifford algebra, while \(F^{E/S}_p\) acts on the
 Clifford commutant. It is useful to separate the raw curvature in this
 differential operator from the normalized Chern--Weil variables
-\[
+\begin{equation}\label{eq:Omega-normalization}
  \Omega^{TM}=\frac{R^{TM}}{2\pi i},
  \qquad
  \Omega^{E/S}=\frac{F^{E/S}}{2\pi i}.
-\]
+\end{equation}
 With the convention of this manuscript,
 \[
  \Ahat(TM)=\det{}^{1/2}
@@ -2073,7 +2327,7 @@ Let \(\mathcal C_\varepsilon\) denote the Rees rescaling of the Clifford
 filtration: after applying the Clifford symbol map, its exterior-degree
 \(k\) component is multiplied by \(\varepsilon^{-k}\).  This is a
 rescaling on the Rees family, not an automorphism of one fixed Clifford
-algebra.  With both rescalings displayed, the correct operator formula is
+algebra.  With both rescalings displayed, the rescaled operator satisfies
 \begin{equation}\label{eq:getzler-dilation}
  \mathcal C_\varepsilon\!\left(
   \varepsilon^2\delta_\varepsilon D^2
@@ -2089,11 +2343,11 @@ dilation contributes \(\varepsilon\), Clifford degree two contributes
 \(\varepsilon^2\) is applied to the square.  The term
 \(c(F^{E/S})\) has Clifford degree two and likewise survives as
 \(F^{E/S}_p\).  Every term of lower Getzler order gains a positive power of
-\(\varepsilon\).  The reversed conjugation
-\(\varepsilon^2\delta_\varepsilon^{-1}D^2\delta_\varepsilon\) would scale
-the second-order part by \(\varepsilon^4\) and is therefore incorrect.
+\(\varepsilon\).  The order of conjugation matters: since
+\(\delta_\varepsilon\partial_i\delta_\varepsilon^{-1}=\varepsilon^{-1}\partial_i\),
+the factor \(\varepsilon^2\) exactly compensates the second-order part.
 
-\begin{lemma}[Normalized model heat kernel; Mehler formula imported]
+\begin{lemma}[Normalized model heat kernel; Mehler formula imported]\label{lem:model}
 Let \(n=2m\), and use the curvature and chirality conventions fixed above.
 The scalar Mehler formula for the model operator gives, in the exterior
 associated graded,
@@ -2119,13 +2373,23 @@ Clifford supertrace, its degree-\(n\) diagonal value is
 
 \begin{proof}[Normalization calculation]
 Formally put the skew-symmetric curvature matrix into oriented
-\(2\times2\) blocks.  If \(r\) denotes the formal curvature root of one
-block, its oscillator heat kernel at the origin contributes
+\(2\times2\) blocks
+\(\left(\begin{smallmatrix}0&\theta\\-\theta&0\end{smallmatrix}\right)\),
+where \(\theta\) is a formal \(2\)-form (an element of the commutative even
+algebra \(\Lambda^{\mathrm{ev}}T_p^*M\)).  The block has eigenvalues
+\(\pm i\theta\), and \(\det^{1/2}\) of an even function of the block is that
+function evaluated at one eigenvalue.  Write \(r=i\theta\) for this
+eigenvalue (the formal curvature root), not for the off-diagonal entry
+\(\theta\).  With this convention, the oscillator heat kernel of the block at
+the origin contributes
 \[
  (4\pi t)^{-1}\frac{tr/2}{\sinh(tr/2)}.
 \]
 Multiplying the \(m\) block formulas gives the determinant and the factor
-\((4\pi t)^{-m}\) in \eqref{eq:model-mehler}.  Because
+\((4\pi t)^{-m}\) in \eqref{eq:model-mehler}.  (In terms of the
+off-diagonal entry \(\theta\), the same factor reads
+\((t\theta/2)/\sin(t\theta/2)\): the hyperbolic sine in the eigenvalue is
+the circular sine in the entry.)  Because
 \(F^{E/S}_p\) commutes with the Clifford action, it commutes with every
 oscillator block and contributes \(e^{-tF^{E/S}_p}\).  This blockwise
 Mehler identity, including its Fourier normalization, is the analytic
@@ -2153,13 +2417,8 @@ and the remaining scalar factor is
  =\left(\frac{1}{2\pi i}\right)^m.
 \]
 Thus the top supertrace replaces each raw curvature two-form \(R\) by its
-normalized value \(R/(2\pi i)\).  With
-\[
- \Omega^{TM}=\frac{R^{TM}}{2\pi i},
- \qquad
- \Omega^{E/S}=\frac{F^{E/S}}{2\pi i},
-\]
-the raw factor \(e^{-tF^{E/S}}\) becomes
+normalized value \(R/(2\pi i)\).  With the normalization
+\eqref{eq:Omega-normalization}, the raw factor \(e^{-tF^{E/S}}\) becomes
 \(e^{-\Omega^{E/S}}=e^{iF^{E/S}/2\pi}\), and the oscillator determinant
 becomes
 \[
@@ -2186,7 +2445,7 @@ constant curvature exponential is \(\operatorname{ch}(E/S)\).
 
 \section{The pointwise theorem}
 
-\begin{theorem}[Local index theorem for Dirac operators]
+\begin{theorem}[Local index theorem for Dirac operators]\label{thm:local-index}
 Let \(D\) be the Dirac operator of a graded Clifford module \(E\) over a
 closed even-dimensional Riemannian manifold. If \(K(t;x,y)\) is the heat
 kernel of \(D^2\), then
@@ -2210,20 +2469,18 @@ theorem; complete constructions are given in \cite[Chapters~4--5]{BGV}
 and \cite{Gilkey}. The ordinary heat parametrix by itself does not imply
 this uniform rescaled statement.
 
-Given that theorem, Clifford cancellation shows that coefficients of
-Getzler degree below \(n\) have zero supertrace. After parabolic rescaling,
+Given that theorem, the Clifford-cancellation lemma shows that
+coefficients of Getzler degree below \(n\) have zero supertrace. After parabolic rescaling,
 the only surviving coefficient is the heat kernel of the curvature model.
-The model lemma and the Clifford top-degree supertrace identify it with the
+Lemma~\ref{lem:model} and the Clifford top-degree supertrace identify it with the
 displayed Chern--Weil form.
 
-For the remainder, choose enough terms in the heat parametrix that its
-error is \(O(t^N)\) in every required \(C^k\)-seminorm. Under
-\(x=\sqrt t\,X\), a term of Getzler order \(n-j\) gains \(t^{j/2}\).
-Terms killed by supertrace vanish identically, and every surviving term
-other than the model therefore tends to zero. The Volterra correction has
-the same estimate by the ordered-simplex bound from the heat-kernel
-construction. This proves smooth convergence of the local density, not
-merely convergence after integration.
+The convergence of the remainder is part of the imported rescaled
+heat-kernel theorem: its uniform Gaussian bounds, applied with every
+\(C^k\)-seminorm, give smooth convergence of the local density, not merely
+convergence after integration. The remark on Getzler orders above explains
+only which terms survive the supertrace; it does not re-derive the
+rescaled bounds from the ordinary heat parametrix.
 \end{proof}
 
 \begin{question}
@@ -2232,15 +2489,16 @@ Why does the supertrace retain only the top exterior degree?
 
 \begin{answer}
 Getzler rescaling turns the Clifford filtration into the exterior algebra.
-The fibrewise supertrace vanishes on every Clifford degree below \(n\), as
-proved in the Clifford-cancellation lemma. Degree above \(n\) is zero in
+The fibrewise supertrace vanishes on every Clifford degree below \(n\), by
+Lemma~\ref{lem:clifford-cancellation}. Degree above \(n\) is zero in
 \(\Lambda^\bullet T_p^*M\). Thus only degree \(n\) survives, and that degree
 is naturally an \(n\)-form that can be integrated over \(M\).
 \end{answer}
 
-Integrating and applying McKean--Singer gives the global formula.
+Integrating Theorem~\ref{thm:local-index} and applying McKean--Singer
+(Theorem~\ref{thm:mckean-singer}) gives the global formula.
 
-\begin{theorem}[Dirac index theorem]
+\begin{theorem}[Dirac index theorem]\label{thm:dirac-index}
 Under the same hypotheses,
 \[
  \boxed{
@@ -2289,7 +2547,76 @@ On an oriented Riemannian manifold, the de Rham operator
 is the Dirac operator on the Clifford module
 \(\Lambda^\bullet T^*M_\C\), graded by parity.
 
-\begin{theorem}[Chern--Gauss--Bonnet]
+For the two characteristic-form computations in this chapter we need the
+relative Chern character of \(\Lambda^\bullet T^*M_\C\) for two different
+gradings.  Let \(x_1,\ldots,x_m\) be the Chern roots of \(TM\), with the
+convention fixed in Chapter~1, so that \(R^{TM}/2\pi\) has the formal
+blocks \(\bigl(\begin{smallmatrix}0&x_j\\-x_j&0\end{smallmatrix}\bigr)\).
+
+\begin{lemma}[Two-plane computation]\label{lem:two-plane}
+Let \(\Gamma_{\mathrm{par}}\) be the parity grading of
+\(\Lambda^\bullet T^*M_\C\), and let
+\[
+ \Gamma_{\Cl}=i^mc(e^1)\cdots c(e^{2m})
+\]
+be the Clifford chirality.  Then
+\[
+ \operatorname{ch}_{\mathrm{par}}(\Lambda^\bullet/S)
+ =\prod_{j=1}^m2\sinh(x_j/2),
+ \qquad
+ \operatorname{ch}_{\Gamma_{\Cl}}(\Lambda^\bullet/S)
+ =\prod_{j=1}^m2\cosh(x_j/2),
+\]
+where the subscript indicates the module grading used in the relative
+trace.
+\end{lemma}
+
+\begin{proof}
+For this module \(F^{E/S}\) is a linear function of \(R^{TM}\), so both
+sides are invariant polynomials in \(R^{TM}\) and may be evaluated on a
+formally block-diagonal curvature, i.e.\ as if
+\(T_xM=L_1\oplus\cdots\oplus L_m\) orthogonally with the curvature
+preserving each plane.  Then \(\Lambda^\bullet T_x^*M_\C\) is the graded
+tensor product of the modules \(\Lambda^\bullet L_j^*\otimes\C\); both
+gradings and \(F^{E/S}\) split accordingly (\(\Gamma_{\Cl}=\prod_j ic(e^{2j-1})c(e^{2j})\) and the
+\(F^{E/S}_j\) commute), and \(2^{-m}\operatorname{tr}\) is the product of
+the factors \(2^{-1}\operatorname{tr}\).  Both relative characters are
+therefore products over \(j\), and it suffices to treat one oriented plane
+with orthonormal coframe \(e^1,e^2\) and curvature
+\(R=\bigl(\begin{smallmatrix}0&\theta\\-\theta&0\end{smallmatrix}\bigr)\),
+\(\theta=2\pi x\).
+
+On the basis \(1,e^1,e^2,e^{12}\), the Levi--Civita curvature acts by the
+derivation \(e^1\mapsto-\theta e^2\), \(e^2\mapsto\theta e^1\), and kills
+\(1\) and \(e^{12}\).  The spin term in the definition of \(F^{E/S}\) is
+\(\frac14(-\theta c^1c^2+\theta c^2c^1)=-\frac\theta2c^1c^2\), where
+\(c^j=c(e^j)\).  With \(c^j=\varepsilon(e^j)-\iota_{e_j}\), the operator
+\(c^1c^2\) maps
+\[
+ 1\mapsto e^{12},\quad e^{12}\mapsto-1,\quad
+ e^1\mapsto e^2,\quad e^2\mapsto-e^1.
+\]
+Let \(A\) be the operator \(1\mapsto e^{12}\), \(e^{12}\mapsto-1\),
+\(e^1\mapsto-e^2\), \(e^2\mapsto e^1\).  Then \(A^2=-1\),
+\(F^{E/S}=F^E+\frac\theta2c^1c^2=\frac\theta2A\), and
+\[
+ \exp\!\Bigl(\frac{iF^{E/S}}{2\pi}\Bigr)
+ =\exp\!\Bigl(\frac x2\,iA\Bigr)
+ =\cosh\frac x2+\sinh\frac x2\;iA,
+\]
+because \((iA)^2=1\).  Moreover \(c^1c^2=A\) on even forms and \(-A\) on
+odd forms, so \(\Gamma_{\mathrm{par}}\Gamma_{\Cl}=iA\), while
+\(\Gamma_{\Cl}\Gamma_{\Cl}=1\).  Since \(\operatorname{tr}(iA)=0\) and
+\(\operatorname{tr}((iA)^2)=4\),
+\[
+ \tfrac12\operatorname{tr}\bigl(iA\,e^{xiA/2}\bigr)=2\sinh\frac x2,
+ \qquad
+ \tfrac12\operatorname{tr}\bigl(e^{xiA/2}\bigr)=2\cosh\frac x2.
+ \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Chern--Gauss--Bonnet]\label{thm:gauss-bonnet}
 If \(M\) is closed, oriented, and even-dimensional, then
 \[
  \chi(M)
@@ -2309,27 +2636,15 @@ Hodge theory identifies
  =
  \chi(M).
 \]
-Apply the local index theorem to
-\(\Lambda^\bullet T^*M_\C\). The splitting principle reduces its
-characteristic form to a product over oriented two-plane summands. In each
-summand, the Clifford-module factor cancels the denominator in the
-\(\Ahat\)-form and leaves the curvature root. Their product is the Pfaffian
-\(\operatorname{Pf}(R^{TM}/2\pi)\).
-
-In detail, if \(x_1,\ldots,x_m\) are the formal oriented curvature roots,
-then
+Apply Theorem~\ref{thm:dirac-index} to \(\Lambda^\bullet T^*M_\C\) with the
+parity grading.  By Chapter~1 and Lemma~\ref{lem:two-plane},
 \[
- \Ahat(TM)=\prod_{j=1}^m
- \frac{x_j/2}{\sinh(x_j/2)}.
+ \Ahat(TM)\operatorname{ch}_{\mathrm{par}}(\Lambda^\bullet/S)
+ =\prod_{j=1}^m\frac{x_j/2}{\sinh(x_j/2)}\,2\sinh(x_j/2)
+ =\prod_{j=1}^mx_j
+ =\operatorname{Pf}\!\left(\frac{R^{TM}}{2\pi}\right).
 \]
-The graded relative Chern character of the de Rham Clifford module is
-\[
- \operatorname{ch}(\Lambda^\bullet/S)
- =\prod_{j=1}^m
- \left(e^{x_j/2}-e^{-x_j/2}\right)
- =\prod_{j=1}^m2\sinh(x_j/2).
-\]
-Their product is \(\prod_jx_j\), which is the Euler form.
+This form already has degree \(n\), and its class is \(e(TM)\).
 \end{proof}
 
 If \(\dim M\) is odd, Poincaré duality gives \(\chi(M)=0\), and there is
@@ -2345,9 +2660,8 @@ where \(K\) is Gaussian curvature. Hence
 \]
 the classical Gauss--Bonnet formula.
 
-\begin{example}[Surface of revolution]
-This corrects the coordinate calculation discussed in the original
-manuscript.  Parametrize the generating curve by arclength and write the
+\begin{example}[Surface of revolution]\label{ex:revolution}
+Parametrize the generating curve by arclength and write the
 induced metric as
 \[
  g=ds^2+f(s)^2d\theta^2.
@@ -2359,22 +2673,24 @@ induced metric as
    node[above] {axis of revolution};
  \foreach \y/\rx/\ry in {-1.8/.55/.10,-1.15/1.15/.20,-.45/1.50/.27,
                            .35/1.55/.28,1.10/1.22/.21,1.80/.58/.10}
-   \draw[blue!45] (0,\y) ellipse[x radius=\rx,y radius=\ry];
- \draw[blue!65!black]
-   plot[smooth] coordinates {(.25,-2.15) (.55,-1.8) (1.15,-1.15)
-     (1.50,-.45) (1.55,.35) (1.22,1.10) (.58,1.80) (.25,2.15)};
+   \draw[blue!35] (0,\y) ellipse[x radius=\rx,y radius=\ry];
  \draw[blue!65!black]
    plot[smooth] coordinates {(-.25,-2.15) (-.55,-1.8) (-1.15,-1.15)
      (-1.50,-.45) (-1.55,.35) (-1.22,1.10) (-.58,1.80) (-.25,2.15)};
  \draw[red!75!black,very thick]
    plot[smooth] coordinates {(.25,-2.15) (.55,-1.8) (1.15,-1.15)
      (1.50,-.45) (1.55,.35) (1.22,1.10) (.58,1.80) (.25,2.15)};
- \node[red!75!black,right] at (1.38,1.18) {meridian \(s\)};
- \draw[<->,green!45!black] (0,.58)--(1.50,.58)
-   node[midway,above] {\(f(s)\)};
- \draw[->,orange!80!black] (-.88,.17)
-   arc[start angle=220,end angle=320,x radius=1.15,y radius=.28];
- \node[orange!80!black] at (0,-.04) {parallel coordinate \(\theta\)};
+ \draw[red!75!black,thin] (1.40,1.0)--(2.3,1.45)
+   node[right] {meridian \(s\)};
+ % radius of the parallel at height s
+ \draw[<->,green!45!black] (0,-.45)--(1.50,-.45);
+ \draw[green!45!black,thin] (.75,-.45)--(2.3,-.05)
+   node[right] {radius \(f(s)\)};
+ % parallel direction
+ \draw[->,orange!80!black,very thick] (-1.10,-1.21)
+   arc[start angle=195,end angle=255,x radius=1.15,y radius=.20];
+ \draw[orange!80!black,thin] (-.95,-1.27)--(-2.2,-1.75)
+   node[left] {parallel coordinate \(\theta\)};
 \end{tikzpicture}
 \caption[Coordinates on a surface of revolution]{The arclength coordinate
 \(s\) follows a meridian, while \(\theta\) runs around a parallel of radius
@@ -2430,7 +2746,7 @@ operator is
  D_{\mathrm{sign}}^+=D_{\mathrm{dR}}|_{\Omega^+}.
 \]
 
-\begin{proposition}
+\begin{proposition}\label{prop:signature-index}
 \[
  \ind D_{\mathrm{sign}}^+=\operatorname{sign}(M),
 \]
@@ -2465,38 +2781,31 @@ For a closed oriented \(4k\)-manifold,
 \end{theorem}
 
 \begin{proof}
-Apply the local index theorem to the Clifford module
-\((\Lambda^*T^*M_\mathbb C,c,\tau)\).  The relative trace here is the one
-defined by the \emph{signature} grading \(\tau\); it must not be replaced
-by the ordinary Chern character of the exterior algebra or by the
-even/odd grading used for Gauss--Bonnet.
-
-Let \(\pm x_1,\ldots,\pm x_{2k}\) be the formal normalized curvature roots
-of \(T_\mathbb C M\).  Diagonalize the creation and annihilation operators
-in each oriented curvature two-plane and take the \(\tau\)-supertrace on
-their tensor product.  The signature-module character identity is
+Apply Theorem~\ref{thm:dirac-index} to the Clifford module
+\((\Lambda^\bullet T^*M_\mathbb C,c,\tau)\), graded by \(\tau\) rather than
+by parity.  A check on monomials \(e^{i_1}\wedge\cdots\wedge e^{i_p}\)
+shows that \(\tau\) is the Clifford chirality
+\(\Gamma_{\Cl}=i^{2k}c(e^1)\cdots c(e^{4k})\) \cite[Chapter~3]{BGV}; for
+instance both send \(1\) to \(i^{2k}\,d\operatorname{vol}\).  By
+Lemma~\ref{lem:two-plane}, with \(m=2k\),
+\[
+ \Ahat(TM)\operatorname{ch}_{\tau}(\Lambda^\bullet T^*M_\C/S)
+ =\prod_{j=1}^{2k}\frac{x_j/2}{\sinh(x_j/2)}\,2\cosh(x_j/2)
+ =\prod_{j=1}^{2k}\frac{x_j}{\tanh(x_j/2)}.
+\]
+This is not the \(L\)-form in all degrees, but the two agree in degree
+\(4k\).  Indeed, with \(g(y)=y/\tanh y\),
+\(x/\tanh(x/2)=2g(x/2)\).  The degree-\(4k\) part of a product of power
+series in \(x_1,\ldots,x_{2k}\) is its part of total polynomial degree
+\(2k\), and the substitution \(x_j\mapsto x_j/2\) multiplies that part by
+\(2^{-2k}\).  Hence
 \begin{equation}\label{eq:signature-character}
- \left[
- \Ahat(TM)\operatorname{ch}_{\tau}
-   (\Lambda^*T^*M_\mathbb C/S)
- \right]_{[4k]}
- =
- \left[
- \prod_{j=1}^{2k}\frac{x_j}{\tanh x_j}
- \right]_{[4k]}.
+ \left[\prod_{j=1}^{2k}\frac{x_j}{\tanh(x_j/2)}\right]_{[4k]}
+ =2^{2k}\,2^{-2k}\left[\prod_{j=1}^{2k}g(x_j)\right]_{[4k]}
+ =\bigl[L(TM)\bigr]_{[4k]}.
 \end{equation}
-The equality asserted is the top-degree identity needed by the index
-theorem; lower-degree normalizations depend on the ambient dimension and
-grading convention.  In a two-plane calculation, the curvature action is
-diagonal on the vacuum and occupied states, while \(\tau\) supplies the
-phase pairing complementary degrees.  Multiplying those eigenvalue traces
-and the factor \((x_j/2)/\sinh(x_j/2)\) from \(\Ahat\) gives the right-hand
-side of \eqref{eq:signature-character}.  The complete Clifford-character
-calculation, including the phase, is the standard signature example in
-\cite[Chapter~4]{BGV}.
-
-The product on the right is the Hirzebruch \(L\)-form by definition, and
-the analytic index is the signature by the preceding proposition.
+The analytic index is the signature by
+Proposition~\ref{prop:signature-index}.
 \end{proof}
 
 In dimension four,
@@ -2616,7 +2925,7 @@ bidegrees \((2,-1)\) and \((-1,2)\). In particular, the projected
 distinction is essential: the canonical spin\(^{c}\) Dirac operator still
 exists, but there need not be a Dolbeault complex.
 
-\begin{question}
+\begin{question}\label{q:integrability}
 What exactly does integrability change?
 \end{question}
 
@@ -2740,8 +3049,9 @@ This is elliptic, and Hodge theory gives
  \ker\bigl(\Box_{\bar\partial}:\Omega^{p,q}\to\Omega^{p,q}\bigr).
 \]
 
-\begin{theorem}[Kähler identities]
-Let \(L=\omega\wedge(-)\) and let \(\Lambda=L^*\). Then
+\begin{theorem}[Kähler identities]\label{thm:kahler-identities}
+Let \(M\) be a Kähler manifold, let \(L=\omega\wedge(-)\), and let
+\(\Lambda=L^*\). Then
 \[
  [\Lambda,\partial]=i\bar\partial^*,\qquad
  [\Lambda,\bar\partial]=-i\partial^*.
@@ -2789,8 +3099,7 @@ formulas yields
  [\Lambda,\bar\partial]\alpha=-i\partial^*\alpha.
 \]
 The point and test form were arbitrary, so these are equalities of
-first-order differential operators; no tensoriality assertion about those
-operators is needed.
+first-order differential operators.
 
 The graded Jacobi identity and
 \(\partial\bar\partial+\bar\partial\partial=0\) give
@@ -2810,7 +3119,11 @@ It follows that
  =
  \bigoplus_{p+q=k}H^{p,q}_{\bar\partial}(M)
 \]
-on every compact Kähler manifold.
+on every compact Kähler manifold: \(\Delta_d=2\Box_{\bar\partial}\)
+preserves bidegree, so the \(d\)-harmonic \(k\)-forms split into
+\(\bar\partial\)-harmonic \((p,q)\)-forms.  Without the Kähler hypothesis
+the identities and this decomposition fail in general; see
+\cite[Chapter~V]{Wells}.
 
 \section{The almost Dolbeault operator}
 
@@ -2855,7 +3168,9 @@ connection together with \(A\) lifts to a spin\(^{c}\) connection
  [\nabla_X^{S,A},c(\xi)]
  =c(\nabla_X^{LC}\xi),
 \]
-so it is a genuine Clifford connection and defines a Dirac operator
+and it is unitary and preserves the parity grading, so it is a Clifford
+connection in the sense of Definition~\ref{def:clifford-connection} and
+defines a Dirac operator
 \[
  D_J:C^\infty(S^+)\longrightarrow C^\infty(S^-).
 \]
@@ -2876,7 +3191,77 @@ They therefore have the same index even when \(\bar\partial^2\ne0\).  In the
 Kähler case, choosing the Chern connection on \(K_M^{-1}\) gives
 \(D_J=\sqrt2(\bar\partial+\bar\partial^*)\).
 
-\begin{theorem}[Almost-complex Riemann--Roch]
+Let \(E\) be a Hermitian vector bundle with unitary connection
+\(\nabla^E\).  The tensor-product connection on \(S\otimes E\) is again a
+Clifford connection for \(c\otimes1\); write \(D_{J,E}\) for its Dirac
+operator, the canonical spin\(^{c}\) Dirac operator twisted by \(E\).  For
+a unitary connection \(A\) on \(K_M^{-1}\), write
+\(c_1(A)=iF^A/2\pi\).
+
+\begin{theorem}[Spin\(^{c}\) index theorem]\label{thm:spinc-index}
+Let \(M^{2m}\) be compact and almost complex, with a compatible metric.
+Then
+\[
+ \operatorname{ind}D_{J,E}^+
+ =
+ \int_M
+ \left[
+ e^{c_1(K_M^{-1})/2}\Ahat(TM)\operatorname{ch}(E)
+ \right]_{[2m]}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:dirac-index} it suffices to show that the relative
+Chern character form of the Clifford module \(S\otimes E\) is
+\[
+ \operatorname{ch}\bigl((S\otimes E)/S_{\mathrm{spin}}\bigr)
+ =e^{c_1(A)/2}\operatorname{ch}(E,\nabla^E).
+\]
+The relative trace is intrinsic (Lemma~\ref{lem:relative-trace}), so this may be
+checked on a contractible open set \(U\).  There \(TM\) is spin, \(K_M\)
+has a square root, and the canonical spin\(^{c}\) structure satisfies
+\[
+ \Lambda^{0,\bullet}T^*M|_U\cong S_U\otimes K_U^{-1/2}
+\]
+as graded Clifford modules, with the parity of the antiholomorphic degree
+corresponding to the Clifford chirality of the spinor bundle \(S_U\); the
+spin\(^{c}\) connection is the tensor product of the spin connection and
+the connection on \(K_U^{-1/2}=(K_U^{-1})^{1/2}\) induced by \(A\)
+\cite[Appendix~D]{LM}.  Hence the twisting bundle is the ungraded bundle
+\(W=K_U^{-1/2}\otimes E\), with curvature
+\(F^{E/S}=\tfrac12F^A\otimes1+1\otimes F^E\), and
+\[
+ \operatorname{tr}_W\exp\!\Bigl(\frac{iF^{E/S}}{2\pi}\Bigr)
+ =\exp\!\Bigl(\frac{iF^A}{4\pi}\Bigr)
+  \operatorname{tr}\exp\!\Bigl(\frac{iF^E}{2\pi}\Bigr)
+ =e^{c_1(A)/2}\operatorname{ch}(E,\nabla^E).
+\]
+For \(E\) trivial this is the identity
+\(\operatorname{ch}(\Lambda^{0,\bullet}/S)=e^{c_1(K_M^{-1})/2}\).
+\end{proof}
+
+\begin{lemma}\label{lem:todd-ahat}
+For a complex vector bundle \(V\) with underlying real oriented bundle
+\(V_\R\),
+\[
+ \operatorname{Td}(V)=e^{c_1(V)/2}\Ahat(V_\R).
+\]
+\end{lemma}
+
+\begin{proof}
+By the splitting principle it suffices to check one Chern root \(x\):
+\[
+ e^{x/2}\frac{x/2}{\sinh(x/2)}
+ =\frac{x\,e^{x/2}}{e^{x/2}-e^{-x/2}}
+ =\frac{x}{1-e^{-x}}.
+\]
+The roots of \(V_\R\) in the sense of Chapter~1, computed with the complex
+structure of \(V\), are the Chern roots of \(V\), and
+\(c_1(V)=\sum_jx_j\).
+\end{proof}
+
+\begin{theorem}[Almost-complex Riemann--Roch]\label{thm:almost-rr}
 Let \(M^{2m}\) be compact almost complex and let \(E\) be a complex vector
 bundle. For the canonical spin\(^{c}\) Dirac operator twisted by \(E\),
 \[
@@ -2890,48 +3275,17 @@ bundle. For the canonical spin\(^{c}\) Dirac operator twisted by \(E\),
 \end{theorem}
 
 \begin{proof}
-The determinant line of the canonical spin\(^{c}\) structure is
-\[
- K_M^{-1}=\det T^{1,0}M.
-\]
-The spin\(^{c}\) index theorem gives
-\[
- \operatorname{ind}D_{J,E}^+
- =
- \int_M
- \left[
- e^{c_1(K_M^{-1})/2}\Ahat(TM)\operatorname{ch}(E)
- \right]_{[2m]}.
-\]
-If \(x_1,\ldots,x_m\) are the formal Chern roots of \(T^{1,0}M\), then
-\[
- e^{x_j/2}\frac{x_j/2}{\sinh(x_j/2)}
- =\frac{x_j}{1-e^{-x_j}}.
-\]
-Multiplying these identities yields
-\[
- e^{c_1(K_M^{-1})/2}\Ahat(TM)
- =\operatorname{Td}(T^{1,0}M),
-\]
-which proves the formula.
+Since \(c_1(K_M^{-1})=c_1(\det T^{1,0}M)=c_1(T^{1,0}M)\) and
+\(T^{1,0}M\cong(TM,J)\), Lemma~\ref{lem:todd-ahat} gives
+\(e^{c_1(K_M^{-1})/2}\Ahat(TM)=\operatorname{Td}(T^{1,0}M)\).  Substitute
+this in Theorem~\ref{thm:spinc-index}.
 \end{proof}
-
-\begin{question}
-What is lost when the almost complex structure is not integrable?
-\end{question}
-
-\begin{answer}
-Not the elliptic symbol and not its index. What is lost is the cochain
-complex: \(\bar\partial^2\) may be nonzero, so there is no Dolbeault
-cohomology whose alternating dimension equals the index. Integrability
-turns the same spin\(^{c}\) index into the holomorphic Euler
-characteristic.
-\end{answer}
 
 \section{Holomorphic vector bundles}
 
-A holomorphic structure on a complex vector bundle \(E\to M\) is an
-operator
+In this section \(M\) is a complex manifold of complex dimension \(m\),
+so that \(\bar\partial^2=0\) on \(\Omega^{0,\bullet}(M)\).  A holomorphic
+structure on a complex vector bundle \(E\to M\) is an operator
 \[
  \bar\partial_E:\Omega^{0,q}(E)\longrightarrow\Omega^{0,q+1}(E)
 \]
@@ -2962,19 +3316,27 @@ complex is therefore the Koszul complex
  \xrightarrow{\;\xi^{0,1}\wedge\;}
  \Lambda^{0,\bullet+1}T_x^*M\otimes E_x.
 \]
-Contraction by the dual of \(\xi^{0,1}\), divided by
-\(|\xi^{0,1}|^2\), is a contracting homotopy. Hence the symbol complex is
+Contraction by \((\xi^\sharp)^{0,1}\), the \((0,1)\)-part of the metric
+dual of \(\xi\), divided by \(|\xi^{0,1}|^2\), is a contracting homotopy.
+(Note the order: the \(\mathbb C\)-linear dual \((\xi^{0,1})^\sharp\) of
+\(\xi^{0,1}\) lies in \(T^{1,0}M\), and contraction by it annihilates
+\(\Lambda^{0,\bullet}\).) Hence the symbol complex is
 exact.
 
 Indeed, if
 \[
- h_\xi=\frac{\iota_{(\xi^{0,1})^\sharp}}{|\xi^{0,1}|^2},
+ h_\xi=\frac{\iota_{(\xi^\sharp)^{0,1}}}{|\xi^{0,1}|^2},
 \]
 then exterior multiplication and contraction satisfy
 \[
  h_\xi(\xi^{0,1}\wedge)
- +(\xi^{0,1}\wedge)h_\xi=I.
+ +(\xi^{0,1}\wedge)h_\xi
+ =\frac{\xi^{0,1}\bigl((\xi^\sharp)^{0,1}\bigr)}{|\xi^{0,1}|^2}
+ =\frac{|\xi|^2/2}{|\xi|^2/2}=I,
 \]
+where \(\xi^{0,1}((\xi^\sharp)^{0,1})=\xi((\xi^\sharp)^{0,1})
+=g(\xi^\sharp,(\xi^\sharp)^{0,1})=|(\xi^\sharp)^{0,1}|^2=|\xi|^2/2\), in
+agreement with \(c(\xi)^2=-|\xi|^2\) above.
 For a nonzero real covector \(\xi\), its \((0,1)\)-part cannot vanish:
 complex conjugation would also make its \((1,0)\)-part vanish. Thus the
 homotopy is defined at every point of \(T^*M\setminus0\).
@@ -2996,15 +3358,20 @@ convention. Metric compatibility gives this formula, hence uniqueness.
 Since the \((0,1)\)-part is integrable and the \((2,0)\)-part cancels by
 the Maurer--Cartan identity, the curvature is of type \((1,1)\).
 
-The Dolbeault--Dirac operator is
+Now let \(M\) be compact, with a Hermitian metric, and give \(E\) a
+Hermitian metric.  The Dolbeault--Dirac operator is
 \[
- D_E=\sqrt2\,(\bar\partial_E+\bar\partial_E^*).
+ D_E=\sqrt2\,(\bar\partial_E+\bar\partial_E^*)
+ \quad\text{on }\Omega^{0,\bullet}(M;E).
 \]
 It acts from even to odd antiholomorphic degree and has the principal symbol
 of the canonical spin\(^{c}\) Dirac operator twisted by \(E\). On a Kähler
 manifold the operators agree; in general they differ, for standard
 connection choices, by a zero-order torsion term and have the same index.
-Hodge theory gives
+Since \(\bar\partial_E^2=0\), \(D_E^2=2\Box_{\bar\partial_E}\) preserves
+the degree \(q\), and Hodge theory for the elliptic Dolbeault complex gives
+\(H^{0,q}(M;E)\cong\ker\Box_{\bar\partial_E}|_{\Omega^{0,q}}\), so that
+\(\ker D_E=\bigoplus_q\ker\Box_{\bar\partial_E}|_{\Omega^{0,q}}\) and
 \[
  \ind D_E^+
  =
@@ -3012,63 +3379,35 @@ Hodge theory gives
  \dim H^{0,q}(M;E)
  =:\chi(M,E).
 \]
+Figure~\ref{fig:dolbeault} summarizes this identification.
 
-The logical chain is
 \begin{figure}[htbp]
 \centering
 \[
-\begin{tikzcd}[column sep=large,row sep=large]
- (\Omega^{0,\bullet}(E),\bar\partial_E)
-   \arrow[r,"\text{Hodge theory}"]
- & \ker D_E
-   \arrow[r,"\text{graded dimension}"]
- & \operatorname{ind}D_E^+ \\
+\begin{tikzcd}[column sep=7em,row sep=3.2em]
  H^{0,\bullet}(M;E)
-   \arrow[u,"\cong"]
-   \arrow[rr,"\sum(-1)^q\dim"']
- && \chi(M,E)\arrow[u,equal].
+   \arrow[r,"\cong"',"\text{Hodge theory}"]
+   \arrow[d,"\sum_q(-1)^q\dim"']
+ & \ker D_E
+   \arrow[d,"\dim\ker D_E^+-\dim\ker D_E^-"]\\
+ \chi(M,E)\arrow[r,equal]
+ & \operatorname{ind}D_E^+
 \end{tikzcd}
 \]
 \caption[Dolbeault cohomology and the Dirac index]{For an integrable complex structure, Dolbeault Hodge theory
-identifies the Dirac index with the holomorphic Euler characteristic.}
+identifies the Dirac index with the holomorphic Euler characteristic.
+Here \(H^{0,q}(M;E)\cong\ker D_E\cap\Omega^{0,q}(M;E)\).}
+\label{fig:dolbeault}
 \end{figure}
 
 \section{Hirzebruch--Riemann--Roch}
 
-The canonical spin\(^{c}\) structure of an almost complex manifold has
-determinant line \(K_M^{-1}\), where
-\[
- K_M=\Lambda^{m,0}T^*M.
-\]
-The spin\(^{c}\) Dirac index formula is
-\[
- \ind D_E^+
- =
- \int_M
- \left[
- e^{c_1(K_M^{-1})/2}
- \Ahat(TM)
- \operatorname{ch}(E)
- \right]_{[2m]}.
-\]
-For a complex vector bundle \(V\),
-\[
- \operatorname{Td}(V)
- =
- e^{c_1(V)/2}\Ahat(V_\mathbb R).
-\]
-Taking \(V=T^{1,0}M\) yields the Riemann--Roch density.
+Recall that \(K_M=\Lambda^{m,0}T^*M\) and that the canonical
+spin\(^{c}\) structure has determinant line \(K_M^{-1}\).
 
-This identity is checked one Chern root at a time:
-\[
- e^{x/2}\frac{x/2}{\sinh(x/2)}
- =\frac{x}{1-e^{-x}}.
-\]
-The splitting principle then proves it for every complex vector bundle.
-
-\begin{theorem}[Hirzebruch--Riemann--Roch]
-If \(M\) is a compact complex manifold and \(E\) is a holomorphic vector
-bundle, then
+\begin{theorem}[Hirzebruch--Riemann--Roch]\label{thm:hrr}
+If \(M\) is a compact complex manifold of complex dimension \(m\) and
+\(E\) is a holomorphic vector bundle, then
 \[
  \boxed{
  \chi(M,E)
@@ -3083,24 +3422,22 @@ bundle, then
 \end{theorem}
 
 \begin{proof}
-The analytic index of the Dolbeault--Dirac operator is \(\chi(M,E)\) by
-Dolbeault Hodge theory. It has the same principal symbol as the canonical
-spin\(^{c}\) Dirac operator twisted by \(E\); their difference is
-zero-order, so their indices agree. Apply the spin\(^{c}\) Dirac index
-theorem and use
-\[
- c_1(K_M^{-1})=c_1(T^{1,0}M),
- \qquad
- e^{c_1/2}\Ahat(TM)=\operatorname{Td}(T^{1,0}M).
-\]
+Choose Hermitian metrics on \(M\) and \(E\).  The index of the
+Dolbeault--Dirac operator is \(\chi(M,E)\) by Dolbeault Hodge theory
+(Figure~\ref{fig:dolbeault}).  It has the same principal symbol as the
+canonical spin\(^{c}\) Dirac operator twisted by \(E\); their difference is
+zero-order, so their indices agree.  Theorem~\ref{thm:almost-rr} computes
+the latter index.
 \end{proof}
 
-The same characteristic number is defined for a compact almost complex
-manifold and equals the index of its canonical spin\(^{c}\) Dirac operator.
-Integrability is needed only to identify that index with holomorphic
-sheaf cohomology.
+The characteristic number on the right is defined for every compact almost
+complex manifold and equals the index of its canonical spin\(^{c}\) Dirac
+operator; integrability is used only to identify that index with
+holomorphic sheaf cohomology, as in Question~\ref{q:integrability}.  For
+this circle of ideas see also \cite{LM} and
+\cite{Wells}.
 
-\section{Riemann surfaces}
+\section{Riemann surfaces}\label{sec:riemann-surfaces}
 
 Let \(X\) be a compact connected Riemann surface of genus \(g\), and let
 \(L\to X\) be a holomorphic line bundle.
@@ -3118,16 +3455,6 @@ and \(\deg D=\sum_pn_p\).  If \(f\) is meromorphic, its principal divisor is
 The argument principle on a compact Riemann surface gives
 \(\deg(f)=0\).  Consequently degree descends from divisors to divisor
 classes.
-
-The line bundle \(\mathcal O(D)\) is characterized locally as follows.
-After trivializing by its distinguished meromorphic section, a
-\emph{holomorphic} section is represented by a meromorphic function that is
-allowed a pole of order at most \(n_p\) if \(n_p>0\), and is required to
-vanish to order at least \(-n_p\) if \(n_p<0\).  Equivalently,
-\[
- H^0(X,\mathcal O(D))
- =\{f\text{ meromorphic}:(f)+D\geq0\}\cup\{0\}.
-\]
 
 \begin{proposition}[Divisor--line-bundle correspondence]
 Every divisor determines a holomorphic line bundle \(\mathcal O(D)\) with a
@@ -3154,6 +3481,16 @@ frame by the corresponding power of a coordinate identifies \(L\) with
 \((f)\), and the same local construction proves the last assertion.
 \end{proof}
 
+Dividing by the distinguished section \(s_D\) identifies sections of
+\(\mathcal O(D)\) with meromorphic functions: a \emph{holomorphic} section
+\(fs_D\) corresponds to a meromorphic function \(f\) that is allowed a pole
+of order at most \(n_p\) if \(n_p>0\), and is required to vanish to order
+at least \(-n_p\) if \(n_p<0\).  Equivalently,
+\[
+ H^0(X,\mathcal O(D))
+ \cong\{f\text{ meromorphic}:(f)+D\geq0\}\cup\{0\}.
+\]
+
 \begin{proposition}
 For a holomorphic line bundle on a compact Riemann surface,
 \[
@@ -3172,8 +3509,25 @@ disk about \(p\), choose a nonvanishing holomorphic frame \(e_p\) and write
  f_p=z^{m_p}g_p,
  \qquad g_p(0)\ne0.
 \]
-The first Chern number is the sum of the winding numbers of these clutching
-functions.  With the complex boundary orientation,
+Choose a Hermitian metric \(h\) on \(L\) and use the Chern connection, so
+that \(c_1(L)=\frac{i}{2\pi}F\).  On the complement \(X_\varepsilon\) of
+the disks of radius \(\varepsilon\), \(s\) is a holomorphic frame, the
+connection form is \(\partial\log|s|_h^2\), and
+\(F=\bar\partial\partial\log|s|_h^2=d\,\partial\log|s|_h^2\).  Since
+\(\frac{i}{2\pi}=-\frac1{2\pi i}\) and \(\partial X_\varepsilon\) is the union
+of the circles \(|z|=\varepsilon\) with the \emph{negative} orientation,
+Stokes' theorem gives
+\[
+ \int_{X_\varepsilon}c_1(L)
+ =\sum_p\frac{1}{2\pi i}\int_{|z|=\varepsilon}\partial\log|s|_h^2.
+\]
+On the disk about \(p\),
+\(\log|s|_h^2=\log f_p+\log\bar f_p+\log|e_p|_h^2\), and
+\(\partial\log\bar f_p=0\), so
+\(\partial\log|s|_h^2=d\log f_p+\partial\log|e_p|_h^2\).  The last term is
+smooth on the disk, so its integral over the circle tends to zero, as does
+the integral of the smooth form \(c_1(L)\) over the disks.  Letting
+\(\varepsilon\to0\),
 \[
  \int_Xc_1(L)
  =\sum_p\frac{1}{2\pi i}
@@ -3226,10 +3580,10 @@ Hence
 
 \begin{proof}
 First, the pairing is well defined on cohomology. If
-\(\alpha\) is replaced by \(\alpha+\bar\partial_Eu\) and \(s\) is
+\(\alpha\) is replaced by \(\alpha+\bar\partial_Lu\) and \(s\) is
 holomorphic, then
 \[
- \int_X(\bar\partial_Eu)\wedge s
+ \int_X(\bar\partial_Lu)\wedge s
  =\int_X\bar\partial(u\wedge s)=0
 \]
 by Stokes' theorem.
@@ -3252,6 +3606,24 @@ with the chosen complex orientation. Its formal-adjoint identity is
  \bar\partial_{K_X\otimes L^{-1}}(\bar *_{L}\alpha)
  =-\bar *_{L}(\bar\partial_L^*\alpha).
 \]
+Here \(\bar *_L\) on sections \(v\in\Gamma(L)\) is defined in the same way,
+\(u\wedge\bar *_Lv=\langle u,v\rangle\,d\operatorname{vol}\), so that
+\(\bar *_Lv\in\Omega^{1,1}(L^*)\). To prove the identity, let
+\(u\in\Gamma(L)\). Since \(u\wedge\bar *_L\alpha\) is a scalar
+\((1,0)\)-form, \(d(u\wedge\bar *_L\alpha)=\bar\partial(u\wedge\bar
+*_L\alpha)\), and the Leibniz rule for the Chern connections on \(L\) and
+\(L^*\) gives
+\[
+ \int_X\langle u,\bar\partial_L^*\alpha\rangle\,d\operatorname{vol}
+ =\int_X\bar\partial_Lu\wedge\bar *_L\alpha
+ =\int_Xd(u\wedge\bar *_L\alpha)
+ -\int_Xu\wedge\bar\partial(\bar *_L\alpha)
+ =-\int_Xu\wedge\bar\partial(\bar *_L\alpha),
+\]
+by Stokes' theorem. The left side is
+\(\int_Xu\wedge\bar *_L(\bar\partial_L^*\alpha)\). As \(u\) is arbitrary
+and the pairing \(L\otimes L^*\to\C\) is nondegenerate, the identity
+follows.
 Thus a harmonic \(\alpha\) determines the holomorphic section
 \(s_\alpha=\bar *_{L}\alpha\). Conversely,
 \(\bar *_{L}^{-1}\) sends a holomorphic section to a top-degree
@@ -3317,33 +3689,1004 @@ under the displayed hypothesis.
 \end{discussion}
 
 
+\chapter{One deformation behind both proofs}\label{ch:groupoid}
+
+This book gives two proofs of the index theorem.  The \(K\)-theoretic proof
+(Section~\ref{sec:K-proof}) pushes the symbol class forward to a point and
+uses Bott periodicity.  The heat-kernel proof
+(Chapters~\ref{ch:heat}--\ref{ch:local}) rescales the heat kernel of a Dirac
+operator near the diagonal and evaluates a Mehler formula.  The two arguments
+use different tools, but they have a common geometric core: both study what
+happens to an operator on \(M\) when one zooms in on the diagonal of
+\(M\times M\).  Connes made this precise with the \emph{tangent groupoid}
+\cite{Connes}, and Higson and Yi showed that Getzler's rescaling is a
+construction on the same space \cite{HigsonYi}.
+
+This chapter explains that common core.  We prove the elementary statements
+(the smooth structure, the convolution law, the behaviour of the Euclidean
+heat kernel, the oscillator computations and the examples) and quote two
+theorems: Connes' identification of the deformation index with the analytic
+index, and the Higson--Yi extension theorem for the rescaled heat kernel.
+Nothing in the earlier chapters depends on this one.
+
+The chapter does \emph{not} claim that the two proofs are the same proof.  The
+\(K\)-theoretic proof computes an integer and is insensitive to the
+geometry; the heat-kernel proof computes a differential form and depends on
+the metric at every step until the final integration.  What they share is the
+deformation on which they act, and the fact that both end with a quadratic
+operator (an oscillator) on a vector space: the \(K\)-theoretic proof on the
+normal fibres of an embedding \(M\hookrightarrow\R^N\), the heat-kernel proof on
+the tangent spaces of \(M\).
+
+\section{Deformation to the normal cone}\label{sec:normal-cone}
+
+Let \(X\subset Y\) be a closed embedded submanifold, with normal bundle
+\(N=N_XY=TY|_X/TX\).  Informally, we want a family of spaces, parametrized by
+\(t\in\R\), which equals \(Y\) for \(t\neq0\) and becomes the normal bundle
+\(N\) at \(t=0\), as if we were looking at \(Y\) through a microscope centred on
+\(X\) whose magnification \(1/t\) tends to infinity.
+
+\begin{definition}\label{def:normal-cone}
+The \emph{deformation to the normal cone} of \(X\subset Y\) is the set
+\[
+ D(X,Y)=\bigl(Y\times\R^\times\bigr)\ \sqcup\ \bigl(N\times\{0\}\bigr),
+ \qquad \R^\times=\R\setminus\{0\},
+\]
+with the smooth structure described below.
+\end{definition}
+
+To define the smooth structure, choose a Riemannian metric on \(Y\), identify
+\(N\) with the orthogonal complement of \(TX\) in \(TY|_X\), and let
+\(\exp:N\supset\mathcal O\to Y\) be the normal exponential map, a
+diffeomorphism from a neighbourhood \(\mathcal O\) of the zero section onto a
+tubular neighbourhood of \(X\).  Put
+\[
+ \mathcal U=\{(x,w,t)\in N\times\R:\ (x,tw)\in\mathcal O\},
+ \qquad
+ \Phi(x,w,t)=
+ \begin{cases}
+  \bigl(\exp(x,tw),t\bigr), & t\neq0,\\
+  \bigl((x,w),0\bigr), & t=0.
+ \end{cases}
+\]
+The set \(\mathcal U\) is open in \(N\times\R\), and \(\Phi\) is a bijection
+from \(\mathcal U\) onto a subset of \(D(X,Y)\) containing \(N\times\{0\}\).
+We declare \(Y\times\R^\times\), with its product structure, and
+\(\Phi(\mathcal U)\), with the structure transported by \(\Phi\), to be open
+charts.  On the overlap, where \(t\neq0\), the transition map
+\((x,w,t)\mapsto(\exp(x,tw),t)\) is a diffeomorphism, since for fixed
+\(t\neq0\) it is the tubular diffeomorphism composed with the dilation
+\(w\mapsto tw\).  So the two charts define a smooth manifold of dimension
+\(\dim Y+1\), and the projection to \(t\) is a submersion.  A different metric
+changes \(\Phi\) by a map of the form \((x,w,t)\mapsto(x,w+t\,g(x,w,t),t)\)
+with \(g\) smooth, which is a diffeomorphism near \(t=0\); so the smooth
+structure does not depend on the metric.
+
+The key point is visible in the formula: a sequence \((y_k,t_k)\) with
+\(t_k\to0\) converges to the point \((x,w)\) of \(N\) exactly when
+\(y_k=\exp(x_k,t_kw_k)\) with \((x_k,w_k)\to(x,w)\).  Points of \(Y\) that
+approach \(X\) at the rate \(t\) survive in the limit as normal vectors;
+points that stay a fixed distance away from \(X\) escape to infinity.
+
+\begin{example}[A point in a line]\label{ex:point-line}
+Let \(X=\{0\}\subset Y=\R\).  Then \(N=\R\) and \(\Phi(w,t)=(tw,t)\), with
+\(\mathcal U=\R^2\).  So \(D(\{0\},\R)\) is the plane \(\R^2_{(w,t)}\), and its
+map to \(Y\times\R\) is \((w,t)\mapsto(tw,t)\).  For \(t\neq0\) the line
+\(\{t\}\times\R_w\) is a copy of \(Y\) rescaled by \(1/t\); at \(t=0\) it is the
+normal line \(N\).  The vertical lines \(w=\text{const}\) are the curves along
+which the limit is taken; in \(Y\times\R\) they are the lines \(y=tw\) through
+the origin (Figure~\ref{fig:normal-cone}).  The space \(D(\{0\},\R)\) is the
+real blow-up picture turned on its side: every line through \((0,0)\) in the
+\((y,t)\)-plane, other than the axis \(t=0\), is pulled apart from the others.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,scale=.9]
+ \begin{scope}
+  \node[font=\small\bfseries] at (0,3.4) {\(Y\times\R\), coordinates \((y,t)\)};
+  \draw[->,gray] (-2.8,0)--(2.9,0) node[right,black] {\(y\)};
+  \draw[->,gray] (0,-2.3)--(0,2.6) node[above,black] {\(t\)};
+  \foreach \w/\c in {-2/blue!40,-1/blue!60,0/red!70!black,1/blue!60,2/blue!40}{
+   \draw[\c] ({-1.15*\w},-2.2+0*\w)--({1.15*\w},2.2);
+  }
+  \node[font=\footnotesize,blue!60!black] at (2.5,2.35) {\(y=tw\)};
+  \fill (0,0) circle (2pt);
+  \node[font=\footnotesize,anchor=west,fill=white,inner sep=1pt] at (.9,-.45) {\(X=\{0\}\)};
+  \draw[->,thin] (.88,-.4)--(.08,-.05);
+ \end{scope}
+ \draw[->] (4.6,.3)--(3.4,.3) node[midway,above,font=\footnotesize] {\(\Phi\)};
+ \begin{scope}[xshift=8cm]
+  \node[font=\small\bfseries] at (0,3.4) {\(D(\{0\},\R)\), coordinates \((w,t)\)};
+  \draw[->,gray] (-2.8,0)--(2.9,0) node[right,black] {\(w\)};
+  \draw[->,gray] (0,-2.3)--(0,2.6) node[above,black] {\(t\)};
+  \foreach \w/\c in {-2/blue!40,-1/blue!60,0/red!70!black,1/blue!60,2/blue!40}{
+   \draw[\c] ({.9*\w},-2.2)--({.9*\w},2.2);
+  }
+  \draw[green!50!black,line width=2pt] (-2.7,0)--(2.7,0);
+  \node[green!50!black,font=\footnotesize,anchor=north,fill=white,inner sep=1pt] at (-1.9,-.12)
+   {\(t=0\): normal line \(N\)};
+  \node[font=\footnotesize,anchor=west] at (1.9,1.3) {\(w=\text{const}\)};
+ \end{scope}
+\end{tikzpicture}
+\caption[Deformation to the normal cone of a point in a line]{The
+deformation to the normal cone of \(\{0\}\subset\R\)
+(Example~\ref{ex:point-line}).  The lines \(y=tw\) through the origin of the
+\((y,t)\)-plane (left) become the vertical lines \(w=\text{const}\) (right).
+At \(t=0\) the fibre is no longer the point \(y=0\) but the whole normal line,
+which records the direction \(w=y/t\) in which a point approached \(X\).}
+\label{fig:normal-cone}
+\end{figure}
+
+\begin{remark}[Origin of the construction]
+The construction comes from algebraic geometry, where the deformation to the
+normal cone of a subvariety \(X\subset Y\) is the blow-up of
+\(Y\times\mathbb A^1\) along \(X\times\{0\}\) with the strict transform of
+\(Y\times\{0\}\) removed \cite[Chapter~5]{Fulton}.  It was introduced there
+to prove Riemann--Roch type theorems: an embedding is deformed to the zero
+section of its normal bundle, where the question becomes linear.  The smooth
+version above needs none of that machinery: only the tubular neighbourhood
+theorem and the dilation \(w\mapsto tw\).  This is the only piece of the
+algebro-geometric theory used in this chapter.
+\end{remark}
+
+\section{The tangent groupoid}\label{sec:tangent-groupoid}
+
+Apply the construction to the diagonal \(\Delta\colon M\hookrightarrow M\times
+M\) of a closed Riemannian manifold \(M\) of dimension \(n\).  The normal bundle
+of the diagonal is canonically \(TM\): at \((x,x)\) the tangent space is
+\(T_xM\oplus T_xM\), the diagonal is \(\{(u,u)\}\), and \((u,u')\mapsto u-u'\)
+identifies the quotient with \(T_xM\).
+
+\begin{definition}[Connes]\label{def:tangent-groupoid}
+The \emph{tangent groupoid} of \(M\) is
+\[
+ \mathbb TM=D(\Delta,M\times M)
+ =\bigl(M\times M\times\R^\times\bigr)\ \sqcup\ \bigl(TM\times\{0\}\bigr).
+\]
+For the chart near \(t=0\) we use the map
+\[
+ (x,v,t)\longmapsto\bigl(x,\exp_x(-tv),t\bigr)\quad(t\neq0),
+ \qquad
+ (x,v,0)\longmapsto(x,v,0),
+\]
+defined for \(|tv|\) less than the injectivity radius.
+\end{definition}
+
+This chart is a valid choice of the map \(\Phi\) of
+Section~\ref{sec:normal-cone}: the curve \(s\mapsto(x,\exp_x(-sv))\) leaves the
+diagonal with velocity \((0,-v)\), whose class in the normal bundle is
+\(0-(-v)=v\).  In local coordinates on \(\R^n\), where
+\(\exp_x(-tv)=x-tv\), the chart is simply
+\[
+ v=\frac{x-y}{t}.
+\]
+So a point \((x,y,t)\) with \(t\) small is recorded by its first point \(x\)
+and the rescaled separation \((x-y)/t\).
+
+\subsection*{The groupoid law}
+
+A groupoid is a set of arrows with a partially defined, associative
+composition, units and inverses.  The tangent groupoid has two kinds of
+fibres.
+\begin{itemize}
+\item For \(t\neq0\), the arrows are pairs: \((x,y,t)\) is an arrow from \(y\)
+ to \(x\), and \((x,y,t)\cdot(y,z,t)=(x,z,t)\).  This is the \emph{pair
+ groupoid} of \(M\).
+\item For \(t=0\), the arrows are tangent vectors: \((x,v,0)\) is an arrow from
+ \(x\) to \(x\), and \((x,v,0)\cdot(x,w,0)=(x,v+w,0)\).  Each tangent space is
+ an abelian group under addition.
+\end{itemize}
+The two laws fit together smoothly.  In coordinates, write
+\(v=(x-y)/t\) and \(w=(y-z)/t\).  Then the composite \((x,z,t)\) has
+coordinate
+\[
+ \frac{x-z}{t}=\frac{x-y}{t}+\frac{y-z}{t}=v+w,
+\]
+and its base point \(x\) is unchanged.  So in the chart the composition is
+\emph{exactly} addition of the \(v\)-coordinates, for every \(t\), and the
+limit \(t=0\) is the vector-bundle law.  On a curved manifold the same
+computation with \(\exp\) gives \(v+w+O(t)\), smooth in \(t\).  Thus
+\(\mathbb TM\) is a smooth groupoid that interpolates between the pair groupoid
+of \(M\) and the tangent bundle.
+
+\subsection*{Convolution}
+
+An operator with smooth kernel acts by
+\((Kf)(x)=\int_MK(x,y)f(y)\,dy\).  Composition of operators is convolution in
+the pair groupoid,
+\[
+ (K\circ L)(x,z)=\int_MK(x,y)L(y,z)\,dy .
+\]
+We now see what happens to this formula on \(\mathbb TM\).  Work in a
+coordinate chart of \(\R^n\) with Lebesgue measure, and suppose that the
+kernels are supported near the diagonal.  A smooth compactly supported
+function \(a(x,v,t)\) on \(\mathbb TM\) determines the family of kernels
+\begin{equation}\label{eq:groupoid-kernel}
+ K_t(x,y)=t^{-n}a\Bigl(x,\frac{x-y}{t},t\Bigr),\qquad t>0 .
+\end{equation}
+The factor \(t^{-n}\) makes \(\int K_t(x,y)\,dy=\int a(x,v,t)\,dv\)
+independent of the scaling.  As \(t\to0\) the kernel \(K_t\) concentrates on
+the diagonal, at width \(O(t)\).
+
+\begin{lemma}[Convolution on the tangent groupoid]\label{lem:groupoid-convolution}
+Let \(a,b\) be smooth with compact support, and let \(K_t\) and \(L_t\) be the
+kernels \eqref{eq:groupoid-kernel} of \(a\) and \(b\).  Then
+\(K_t\circ L_t\) is the kernel of the function
+\[
+ (a*_tb)(x,v)=\int_{\R^n}a(x,v-w,t)\,b(x-tv+tw,w,t)\,dw .
+\]
+The function \(a*_tb\) is smooth in \((x,v,t)\) up to \(t=0\), and
+\[
+ (a*_0b)(x,v)=\int_{\R^n}a(x,v-w,0)\,b(x,w,0)\,dw,
+\]
+the convolution in the vector group \(T_xM=\R^n\).
+\end{lemma}
+
+\begin{proof}
+Put \(v=(x-z)/t\).  Then
+\[
+ (K_t\circ L_t)(x,z)
+ =\int t^{-n}a\Bigl(x,\frac{x-y}{t},t\Bigr)\,
+       t^{-n}b\Bigl(y,\frac{y-z}{t},t\Bigr)\,dy .
+\]
+Substitute \(y=z+tw\), so that \(dy=t^n\,dw\), \((y-z)/t=w\) and
+\((x-y)/t=v-w\).  Since \(z=x-tv\), we have \(y=x-tv+tw\), and the integral
+becomes \(t^{-n}(a*_tb)(x,v)\) with \(a*_tb\) as displayed.  The integrand is
+smooth in all variables and has compact support in \(w\), so the integral is
+smooth up to \(t=0\), where \(y=x\).
+\end{proof}
+
+Under the Fourier transform in \(v\),
+\[
+ \widehat a(x,\xi)=\int_{\R^n}a(x,v,0)\,e^{-iv\cdot\xi}\,dv,
+\]
+convolution in \(v\) becomes multiplication of functions of \((x,\xi)\in
+T^*M\).  So the \(t=0\) fibre of the tangent groupoid carries the commutative
+algebra of functions on the cotangent bundle: the home of principal symbols.
+The \(t\neq0\) fibres carry operators on \(L^2(M)\).  The tangent groupoid is
+a smooth family that connects the two, and the familiar quantization rule
+\(\xi\leftrightarrow D=-i\partial\) appears as the limit of the rescaled
+kernels \eqref{eq:groupoid-kernel}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+ \foreach \t/\x/\lab in {1/0/{t=1},.5/3.7/{t=\tfrac12},.25/7.4/{t=\tfrac14}}{
+  \begin{scope}[xshift=\x cm]
+   \draw (0,0) rectangle (2.6,2.6);
+   \fill[blue!20] (0,0)--({.6*\t},0)--(2.6,{2.6-.6*\t})--(2.6,2.6)
+     --({2.6-.6*\t},2.6)--(0,{.6*\t})--cycle;
+   \draw[red!70!black] (0,0)--(2.6,2.6);
+   \node at (1.3,-.4) {\(\lab\)};
+   \node[font=\footnotesize] at (1.3,2.95) {\(M\times M\)};
+  \end{scope}}
+ \begin{scope}[xshift=11.1cm]
+  \fill[blue!20] (0,.7) rectangle (2.6,1.9);
+  \draw (0,0)--(2.6,0) (0,2.6)--(2.6,2.6);
+  \draw[red!70!black] (0,1.3)--(2.6,1.3);
+  \draw[dashed,gray] (0,0)--(0,2.6) (2.6,0)--(2.6,2.6);
+  \node at (1.3,-.4) {\(t=0\)};
+  \node[font=\footnotesize] at (1.3,2.95) {\(TM\)};
+  \draw[->,gray] (2.85,1.3)--(2.85,2.3) node[right,black,font=\footnotesize] {\(v\)};
+  \node[font=\footnotesize,anchor=west] at (2.7,.6) {\(x\in M\)};
+ \end{scope}
+ \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (0,-.8)--(10,-.8)
+   node[midway,below=6pt,font=\footnotesize]
+   {band \(|x-y|\lesssim t\) around the diagonal (blue) shrinks};
+ \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (11.1,-.8)--(13.7,-.8)
+   node[midway,below=6pt,font=\footnotesize,align=center]
+   {in \(v=(x-y)/t\)\\it has fixed width};
+\end{tikzpicture}
+\caption[The tangent groupoid]{The tangent groupoid \(\mathbb TM\).  For
+\(t\neq0\) the fibre is \(M\times M\), the home of operator kernels; the
+diagonal is red.  A kernel of the form \eqref{eq:groupoid-kernel} is
+supported in a band of width proportional to \(t\) (blue).  In the coordinate
+\(v=(x-y)/t\) the band has fixed width, and at \(t=0\) it becomes a
+neighbourhood of the zero section of \(TM\), where kernels convolve in the
+tangent spaces (Lemma~\ref{lem:groupoid-convolution}).}
+\label{fig:tangent-groupoid}
+\end{figure}
+
+\begin{example}[The circle]\label{ex:circle-groupoid}
+Let \(M=S^1=\R/2\pi\Z\) and take \(a(x,v,t)=a(v)\), independent of \(x\) and
+\(t\), with support in \(|v|<1\).  For \(0<t<1\) the kernel
+\(K_t(\theta,\varphi)=t^{-1}a((\theta-\varphi)/t)\) (with
+\(\theta-\varphi\) taken in \((-\pi,\pi]\)) is translation invariant, so it
+acts diagonally on Fourier modes.  Substituting \(\varphi=\theta-tv\),
+\[
+ \int_{S^1}t^{-1}a\Bigl(\frac{\theta-\varphi}{t}\Bigr)e^{ik\varphi}\,d\varphi
+ =\int_\R a(v)\,e^{ik(\theta-tv)}\,dv
+ =\widehat a(tk)\,e^{ik\theta}.
+\]
+So at scale \(t\) the operator is the Fourier multiplier that multiplies the
+\(k\)-th mode by \(\widehat a(tk)\): it samples the function \(\widehat a\) on
+the lattice \(t\Z\subset\R\).  As \(t\to0\) the lattice fills the line, and the
+\(t=0\) fibre is multiplication by \(\widehat a(\xi)\), \(\xi\in\R=T^*_\theta
+S^1\) (Figure~\ref{fig:circle-lattice}).  This is the simplest instance of the
+statement that the tangent groupoid deforms operators into symbols.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small,x=.8cm,y=.8cm]
+ \foreach \t/\y in {1/3.6,.5/2.4,.25/1.2}{
+  \draw[gray] (-6,\y)--(6,\y);
+  \node[anchor=east] at (-6.2,\y) {\(t=\t\)};
+  \pgfmathtruncatemacro{\kmax}{6/\t}
+  \foreach \k in {-\kmax,...,\kmax}{
+   \pgfmathsetmacro{\xx}{\k*\t}
+   \pgfmathsetmacro{\hh}{.55*exp(-\xx*\xx/6)}
+   \fill[blue!70!black] (\xx,\y) circle (1.6pt);
+   \draw[blue!50,thin] (\xx,\y)--(\xx,\y+\hh);
+  }}
+ \draw[gray] (-6,0)--(6,0);
+ \node[anchor=east] at (-6.2,0) {\(t=0\)};
+ \fill[blue!15] plot[domain=-6:6,samples=80] (\x,{.55*exp(-\x*\x/6)})--(6,0)--(-6,0)--cycle;
+ \draw[blue!70!black] plot[domain=-6:6,samples=80] (\x,{.55*exp(-\x*\x/6)});
+ \draw[->] (6,0)--(6.6,0) node[right] {\(\xi\)};
+ \node[font=\footnotesize,anchor=west] at (2.3,.75) {\(\widehat a(\xi)\)};
+\end{tikzpicture}
+\caption[Fourier picture of the tangent groupoid of the circle]{The circle in
+Fourier space (Example~\ref{ex:circle-groupoid}).  At scale \(t\) a
+translation-invariant kernel acts on the Fourier mode \(e^{ik\theta}\) by the
+number \(\widehat a(tk)\): the symbol \(\widehat a\) is sampled on the lattice
+\(t\Z\) (dots).  As \(t\to0\) the lattice fills the cotangent fibre
+\(\R_\xi\), and the operator becomes multiplication by the symbol.}
+\label{fig:circle-lattice}
+\end{figure}
+
+\section{The index as a deformation}\label{sec:deformation-index}
+
+We now explain how the tangent groupoid defines the index.  This section uses
+two standard facts about \(C^*\)-algebras, which we quote: the groupoid
+\(C^*\)-algebra of the pair groupoid \(M\times M\) is the algebra
+\(\mathcal K=\mathcal K(L^2(M))\) of compact operators, and the groupoid
+\(C^*\)-algebra of the vector bundle \(TM\) is identified with
+\(C_0(T^*M)\) by the fibrewise Fourier transform \cite[Chapter~II]{Connes}.
+Both are completions of the convolution algebras of
+Section~\ref{sec:tangent-groupoid}, the first in the operator norm on
+\(L^2(M)\) and the second in the supremum norm after Fourier transform.
+
+Restrict to \(t\in[0,1]\) and let \(C^*(\mathbb T^{[0,1]}M)\) be the
+corresponding groupoid \(C^*\)-algebra.  Evaluation at \(t=0\) and at \(t=1\)
+give homomorphisms
+\[
+ \mathrm{ev}_0:C^*(\mathbb T^{[0,1]}M)\longrightarrow C_0(T^*M),
+ \qquad
+ \mathrm{ev}_1:C^*(\mathbb T^{[0,1]}M)\longrightarrow\mathcal K .
+\]
+The part of the groupoid over \((0,1]\) is the product of the pair groupoid
+with \((0,1]\), so the kernel of \(\mathrm{ev}_0\) is
+\(C_0((0,1],\mathcal K)\), and there is a short exact sequence
+\begin{equation}\label{eq:groupoid-sequence}
+ 0\longrightarrow C_0((0,1],\mathcal K)
+ \longrightarrow C^*(\mathbb T^{[0,1]}M)
+ \xrightarrow{\ \mathrm{ev}_0\ }C_0(T^*M)
+ \longrightarrow0 .
+\end{equation}
+
+\begin{proposition}\label{prop:ev0-iso}
+The map \(\mathrm{ev}_0\) induces an isomorphism
+\((\mathrm{ev}_0)_*:K_0(C^*(\mathbb T^{[0,1]}M))\to K_0(C_0(T^*M))
+=K_c^0(T^*M)\).
+\end{proposition}
+
+\begin{proof}
+The ideal \(J=C_0((0,1],\mathcal K)\) is contractible: the maps
+\(h_s(f)(t)=f(st)\), \(0\leq s\leq1\), are homomorphisms of \(J\) with
+\(h_1=\mathrm{id}\) and \(h_0=0\) (because \(f(0)=0\)), and they depend
+continuously on \(s\).  Homotopy invariance of \(K\)-theory gives
+\(K_0(J)=K_1(J)=0\).  The six-term exact sequence of
+\eqref{eq:groupoid-sequence} then shows that \((\mathrm{ev}_0)_*\) is
+injective and surjective in degree zero.
+\end{proof}
+
+\begin{definition}\label{def:deformation-index}
+The \emph{deformation index} is the homomorphism
+\[
+ \operatorname{ind}_{\mathbb T}
+ =(\mathrm{ev}_1)_*\circ(\mathrm{ev}_0)_*^{-1}:
+ K_c^0(T^*M)\longrightarrow K_0(\mathcal K)\cong\Z .
+\]
+\end{definition}
+
+In words: lift a symbol class to a family over the tangent groupoid, which is
+possible in a unique way up to homotopy because the \(t>0\) part carries no
+\(K\)-theory, and read off the class of the family at \(t=1\), where it is a
+class of compact perturbations of the identity, that is, an integer.
+
+\begin{figure}[htbp]
+\centering
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ & K_0\bigl(C^*(\mathbb T^{[0,1]}M)\bigr)
+   \arrow[dl,"{(\mathrm{ev}_0)_*}"',"\cong"]
+   \arrow[dr,"{(\mathrm{ev}_1)_*}"] & \\
+ K_c^0(T^*M)
+   \arrow[rr,dashed,"{\operatorname{ind}_{\mathbb T}}"']
+ && K_0(\mathcal K)\cong\Z
+\end{tikzcd}
+\]
+\caption[The deformation index]{The deformation index.  The left arrow is an
+isomorphism because the part of the tangent groupoid with \(t>0\) is
+\(K\)-theoretically trivial (Proposition~\ref{prop:ev0-iso}).}
+\label{fig:deformation-index}
+\end{figure}
+
+\begin{theorem}[Connes; quoted]\label{thm:connes-index}
+For every \(\alpha\in K_c^0(T^*M)\),
+\(\operatorname{ind}_{\mathbb T}(\alpha)=\operatorname{a\text{-}ind}(\alpha)
+=\operatorname{t\text{-}ind}(\alpha)\).
+\end{theorem}
+
+For the proof see \cite[Chapter~II.5]{Connes} and the exposition
+\cite{Higson}.  We describe the two halves, without proof.  The first
+equality is a statement about quantization.  If \(\sigma\) is an elliptic
+symbol of order zero, the family of operators \(\mathrm{Op}(\sigma(x,t\xi))\),
+\(0<t\leq1\), obtained by quantizing the symbol at scale \(t\), is (after the
+usual completion to a \(C^*\)-algebra containing order-zero operators) a lift
+of \(\sigma\) to the tangent groupoid; at \(t=1\) it is the operator
+\(P_\sigma\) of Lemma~\ref{lem:quantization}, and its \(K\)-theory class there
+is \(\ind P_\sigma\).  The second equality is proved like the
+\(K\)-theoretic proof of Section~\ref{sec:K-proof}: one embeds
+\(M\hookrightarrow\R^N\), shows that \(\operatorname{ind}_{\mathbb T}\) commutes
+with the Thom push-forward, and computes the case of \(\R^N\), where the Bott
+class has deformation index one.  In Connes' version, the analytic
+push-forward theorem (Theorem~\ref{thm:pushforward}) is replaced by a
+deformation of the same kind applied to the embedding, together with the Thom
+isomorphism; we do not reproduce it.
+
+\begin{example}[A Toeplitz operator on the circle]\label{ex:toeplitz}
+Let \(\Pi_+\) be the orthogonal projection of \(L^2(S^1)\) onto the span of the
+modes \(e^{ik\theta}\), \(k\geq0\), and put
+\[
+ P=\Pi_+\,e^{i\theta}\,\Pi_++(1-\Pi_+).
+\]
+This is a pseudodifferential operator of order zero whose principal symbol is
+\(\sigma(\theta,\xi)=e^{i\theta}\) for \(\xi>0\) and \(1\) for \(\xi<0\); it is
+invertible for \(\xi\neq0\), so \(P\) is elliptic.  On the modes,
+\(Pe^{ik\theta}=e^{i(k+1)\theta}\) for \(k\geq0\) and \(Pe^{ik\theta}=e^{ik\theta}\)
+for \(k<0\).  Thus \(P\) is injective and its range misses exactly the
+constant function, so
+\[
+ \ind P=-1 .
+\]
+In the Fourier picture of Figure~\ref{fig:circle-lattice}, the symbol is a
+function on the line \(\R_\xi\) whose positive half carries the loop
+\(\theta\mapsto e^{i\theta}\) of winding number one; the index is minus this
+winding number, which is the Toeplitz index theorem.  The circle is
+odd-dimensional, and every elliptic \emph{differential} operator on it has
+index zero; this example shows that pseudodifferential symbols on \(S^1\)
+already carry the full group \(K_c^0(T^*S^1)\cong\Z\).
+\end{example}
+
+\section{Getzler rescaling on the tangent groupoid}\label{sec:getzler-groupoid}
+
+The heat kernel defines a function on the tangent groupoid once heat time is
+matched with the deformation parameter.  Getzler's rescaling
+(Section~\ref{sec:getzler}) replaces \(x\) by \(\sqrt s\,X\), where \(s\) is
+heat time.  In the coordinate of Definition~\ref{def:tangent-groupoid}, this is
+exactly the substitution \(v=(x-y)/t\) with
+\[
+ t=\sqrt s .
+\]
+In other words, the parabolic scaling of the heat equation is the scaling of
+the tangent groupoid, and the Getzler variable \(X\) is the groupoid variable
+\(v\).
+
+\subsection*{The scalar case}
+
+For the scalar Laplacian no Clifford degrees are involved, and the plain
+tangent groupoid suffices.
+
+\begin{proposition}\label{prop:euclidean-heat-groupoid}
+Let \(K(s;x,y)\) be the heat kernel of the Laplacian \(\Delta\) of a closed
+Riemannian manifold \(M\) of dimension \(n\).  Define, for \(t>0\) and
+\(|tv|\) less than the injectivity radius,
+\[
+ k(x,v,t)=t^n\,K\bigl(t^2;x,\exp_x(-tv)\bigr).
+\]
+Then \(k\) extends continuously to \(t=0\), with
+\[
+ k(x,v,0)=(4\pi)^{-n/2}e^{-|v|^2/4},
+\]
+the heat kernel at time \(1\) of the flat Laplacian of the vector space
+\(T_xM\), evaluated at \((v,0)\).  For \(M=\R^n\) with the Euclidean metric,
+\(k(x,v,t)=(4\pi)^{-n/2}e^{-|v|^2/4}\) for every \(t>0\).
+\end{proposition}
+
+\begin{proof}
+On \(\R^n\), \(K(s;x,y)=(4\pi s)^{-n/2}e^{-|x-y|^2/4s}\), and with \(s=t^2\),
+\(x-y=tv\) this gives \(k=(4\pi)^{-n/2}e^{-|v|^2/4}\), independently of \(t\).
+For a closed manifold we use the off-diagonal heat expansion
+\[
+ K(s;x,y)=(4\pi s)^{-n/2}e^{-d(x,y)^2/4s}
+ \Bigl(\sum_{j=0}^{J}s^j\Phi_j(x,y)+O(s^{J+1})\Bigr),
+ \qquad \Phi_0(x,x)=1,
+\]
+valid uniformly for \(d(x,y)\) less than the injectivity radius
+\cite[Theorem~2.30]{BGV}; it extends Theorem~\ref{thm:heat-expansion} off the
+diagonal.  Since \(d(x,\exp_x(-tv))=t|v|\) exactly, substituting \(s=t^2\)
+gives
+\(k(x,v,t)=(4\pi)^{-n/2}e^{-|v|^2/4}\bigl(\Phi_0(x,\exp_x(-tv))+O(t^2)\bigr)\),
+which tends to \((4\pi)^{-n/2}e^{-|v|^2/4}\).
+\end{proof}
+
+So for the Laplacian the heat kernel, read on the tangent groupoid, deforms to
+the flat heat kernel of the tangent space.  The factor \(t^n\) is the density
+factor of \eqref{eq:groupoid-kernel}.  This limit contains no index
+information: on the diagonal \(v=0\) it gives only the leading coefficient
+\((4\pi s)^{-n/2}\) of the heat expansion.
+
+\subsection*{The Dirac case}
+
+For the square of a Dirac operator the supertrace kills the leading terms,
+and what survives is hidden in the Clifford algebra.  Getzler's idea \cite{Getzler} is to
+let the deformation act on the Clifford algebra as well: in the scaling of
+\eqref{eq:getzler-dilation}, an element of Clifford filtration degree \(p\)
+is multiplied by \(t^{-p}\) (with \(t=\varepsilon\)), and the associated graded
+of the Clifford algebra is the exterior algebra.  Higson and Yi make this a
+construction on the tangent groupoid \cite{HigsonYi}.  We use it in the
+following form.
+
+\begin{itemize}
+\item Over \(M\times M\times\R^\times\), consider the bundle whose fibre at
+ \((x,y,t)\) is \(\operatorname{Hom}(E_y,E_x)\).  Trivialize it near the
+ diagonal by parallel transport along geodesics and decompose an element
+ according to the Clifford filtration.  A family \(k_t(x,y)\) is declared
+ smooth up to \(t=0\) if, after multiplying the component of Clifford degree
+ \(p\) by \(t^{\,n-p}\) and writing \(y=\exp_x(-tv)\), it extends smoothly to
+ \(t=0\).
+\item The limit at \(t=0\) is then a function of \((x,v)\) with values in
+ \(\Lambda^\bullet T^*_xM\otimes\operatorname{End}_{\Cl}(E_x)\), the
+ associated graded of the Clifford algebra.
+\end{itemize}
+
+The exponent \(n-p\) combines the density factor \(t^n\) of
+Proposition~\ref{prop:euclidean-heat-groupoid} with the Getzler factor
+\(t^{-p}\).  For \(p=n\) the two cancel, which is why the top Clifford
+component, the only one the supertrace sees
+(Lemma~\ref{lem:clifford-cancellation}), is not rescaled at all.
+
+\begin{theorem}[Higson--Yi; quoted]\label{thm:higson-yi}
+Let \(D\) be the Dirac operator of a graded Clifford module \(E\) over a
+closed even-dimensional Riemannian manifold, and let \(K(s;x,y)\) be the
+heat kernel of \(D^2\).  Then the family \(K(t^2;x,y)\), \(t>0\), is smooth up
+to \(t=0\) in the sense just described, and its value at \(t=0\) over
+\((x,v)\) is the heat kernel at time \(1\) of the model operator
+\(\mathcal H_x\) of Section~\ref{sec:getzler}, evaluated at \((v,0)\).
+\end{theorem}
+
+This is the statement imported in the proof of
+Theorem~\ref{thm:local-index} (``the rescaled heat-kernel theorem''),
+expressed on the tangent groupoid; see \cite{HigsonYi} for the construction
+and the proof.  Restricting to the unit space \(v=0\) and taking the top
+Clifford component, the value at \(t=0\) is given by Lemma~\ref{lem:model},
+and Theorem~\ref{thm:local-index} follows as before.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,
+  box/.style={draw,rounded corners,align=center,inner sep=5pt,text width=5cm,font=\footnotesize},
+  mid/.style={draw,very thick,rounded corners,align=center,inner sep=6pt,fill=blue!6,text width=5.2cm}]
+ \node[mid] (TG) at (0,0) {tangent groupoid \(\mathbb TM\)\\[2pt]
+   \(t\neq0\): \(M\times M\) (operators)\\ \(t=0\): \(TM\) (symbols)};
+ \node[box] (K1) at (-4.2,-3.0) {\(K\)-theory of \(C^*(\mathbb TM)\)\\[2pt]
+   \(\mathrm{ev}_0\) is a \(K\)-isomorphism};
+ \node[box] (H1) at (4.2,-3.0) {heat kernel of \(D^2\) at time \(t^2\)\\[2pt]
+   Clifford degree \(p\) rescaled by \(t^{-p}\)};
+ \node[box] (K2) at (-4.2,-5.3) {\(t=0\): symbol class in \(K_c^0(T^*M)\);\\
+   push-forward: Bott oscillator \(B_V\)\\ on normal fibres of \(M\subset\R^N\)};
+ \node[box] (H2) at (4.2,-5.3) {\(t=0\): Mehler kernel of the\\
+   curvature oscillator \(\mathcal H_x\)};
+ \node[box] (K3) at (-4.2,-7.6) {integer \(\operatorname{ind}P\)\\
+   (Theorem~\ref{thm:connes-index})};
+ \node[box] (H3) at (4.2,-7.6) {form \([\Ahat\operatorname{ch}]_{[n]}\)\\
+   (Theorem~\ref{thm:local-index})};
+ \draw[->,thick] (TG.south west) -- (K1.north) node[pos=.4,above left] {apply \(K_0\)};
+ \draw[->,thick] (TG.south east) -- (H1.north) node[pos=.4,above right] {apply \(\operatorname{str}\)};
+ \draw[->] (K1)--(K2); \draw[->] (K2)--(K3);
+ \draw[->] (H1)--(H2); \draw[->] (H2)--(H3);
+ \draw[<->,dashed] (K3)--(H3) node[midway,above] {\(\int_M\)}
+   node[midway,below] {McKean--Singer};
+\end{tikzpicture}
+\caption[Two functors on one deformation]{The two proofs of the index
+theorem act on the same deformation.  The \(K\)-theoretic proof applies
+\(K\)-theory and evaluates at \(t=1\); the heat-kernel proof rescales the
+Clifford algebra along with the groupoid and evaluates at \(t=0\).  Both
+end with an oscillator on a vector space (Section~\ref{sec:oscillator}): the
+Bott oscillator on the normal fibres of \(M\hookrightarrow\R^N\), and the
+curvature oscillator on the tangent spaces of \(M\).  The two answers are connected by
+integration over \(M\) and McKean--Singer.}
+\label{fig:two-functors}
+\end{figure}
+
+\section{Where the two proofs meet: oscillators}\label{sec:oscillator}
+
+Both proofs end with a quadratic operator on a vector space.  In the
+\(K\)-theoretic proof it is the Bott oscillator on a normal fibre \(V\) of an
+embedding; in the heat-kernel proof it is the curvature oscillator on a
+tangent space \(T_xM\).  It is tempting to say that it is the same operator in
+both cases.  That is not right, and the difference is instructive.
+
+\subsection*{The Bott oscillator}
+
+In the \(K\)-theoretic proof, the generator of \(K_c^0(V\oplus V^*)\) is
+represented by the Bott operator \(B_V\) of
+Section~\ref{sec:K-proof} on \(L^2(V;\Lambda^\bullet V^*_\C)\), with
+\[
+ B_V^2=\Delta_V+|v|^2+(2\mathcal N-r),
+ \qquad r=\dim V,
+\]
+where \(\mathcal N\) is the form degree.  This is a harmonic oscillator with
+a \emph{confining potential} \(|v|^2\), tensored with a fermionic number
+operator.
+
+\begin{example}[The Bott oscillator on a line]\label{ex:bott-line}
+Take \(V=\R\), so \(r=1\) and \(\Lambda^\bullet V^*_\C=\Lambda^0\oplus\Lambda^1\),
+graded by parity.  The scalar oscillator \(-\partial_v^2+v^2\) has eigenvalues
+\(2j+1\), \(j=0,1,2,\ldots\), with Hermite eigenfunctions
+\(h_j(v)\), \(h_0=\pi^{-1/4}e^{-v^2/2}\).  On \(\Lambda^0\) the operator
+\(B_V^2\) is \(-\partial_v^2+v^2-1\), with eigenvalues \(2j\); on \(\Lambda^1\)
+it is \(-\partial_v^2+v^2+1\), with eigenvalues \(2j+2\).  Every positive level
+\(2j+2\) therefore contains one even state \(h_{j+1}\) and one odd state
+\(h_j\,dv\), and \(B_V\) maps the first to a multiple of the second.  The level
+\(0\) contains only the even Gaussian \(h_0\).  Hence \(\ind B_V=1\)
+(Figure~\ref{fig:bott-levels}).  The heat supertrace confirms this for every
+\(s>0\):
+\[
+ \Str e^{-sB_V^2}=\sum_{j\geq0}e^{-2js}-\sum_{j\geq0}e^{-(2j+2)s}=1 .
+\]
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small,y=.62cm]
+ \draw[->] (0,-.3)--(0,9.2);
+ \node[anchor=east] at (-.1,9.6) {eigenvalue of \(B_V^2\)};
+ \foreach \e in {0,2,4,6,8} \node[anchor=east] at (-.1,\e) {\(\e\)};
+ \node at (2,9.6) {even (\(\Lambda^0\))};
+ \node at (5,9.6) {odd (\(\Lambda^1\))};
+ \foreach \j in {0,1,2,3,4}{
+  \draw[blue!70!black] (1.4,{2*\j})--(2.6,{2*\j});
+  \node[font=\footnotesize,anchor=west] at (2.65,{2*\j}) {\(h_{\j}\)};
+ }
+ \foreach \j in {0,1,2,3}{
+  \draw[red!70!black] (4.4,{2*\j+2})--(5.6,{2*\j+2});
+  \node[font=\footnotesize,anchor=west] at (5.65,{2*\j+2}) {\(h_{\j}\,dv\)};
+  \draw[<->,gray] (3.3,{2*\j+2})--(4.3,{2*\j+2});
+ }
+ \node[draw,rounded corners,fill=yellow!15,font=\footnotesize,align=left]
+   at (9.3,.4) {unpaired Gaussian \(h_0\):\\ \(\ind B_V=1\)};
+ \draw[->,gray] (8.1,.4)--(3.3,0);
+ \node[font=\footnotesize,gray,align=left] at (9.2,5) {paired by \(B_V\);\\
+   cancel in \(\Str\)};
+\end{tikzpicture}
+\caption[Spectrum of the Bott oscillator on a line]{Spectrum of
+\(B_V^2\) for \(V=\R\) (Example~\ref{ex:bott-line}).  Every positive level
+holds one even and one odd state, which cancel in the supertrace; the even
+Gaussian at level zero is unpaired.  This is the analytic content of the
+statement that the Bott class generates \(K_c^0(\C)\).}
+\label{fig:bott-levels}
+\end{figure}
+
+The same cancellation is exact in every dimension.  The scalar part of
+\(B_V^2\) is the sum of \(r\) commuting one-dimensional oscillators, so its
+heat trace is
+\[
+ \Tr e^{-s(\Delta_V+|v|^2)}
+ =\Bigl(\sum_{j\geq0}e^{-(2j+1)s}\Bigr)^r
+ =\frac{1}{(2\sinh s)^r}.
+\]
+This also follows from Mehler's formula
+\[
+ e^{-s(-\partial_v^2+v^2)}(v,w)
+ =\frac{1}{\sqrt{2\pi\sinh2s}}
+ \exp\Bigl(-\frac{(v^2+w^2)\cosh2s-2vw}{2\sinh2s}\Bigr),
+\]
+whose diagonal integrates to \((2\pi\sinh2s)^{-1/2}
+\bigl(\pi\sinh2s/(\cosh2s-1)\bigr)^{1/2}=(2\sinh s)^{-1}\).  The fermionic part
+contributes
+\[
+ \operatorname{str}_{\Lambda^\bullet\C^r}e^{-s(2\mathcal N-r)}
+ =\sum_{k=0}^r(-1)^k\binom rke^{-(2k-r)s}
+ =e^{rs}(1-e^{-2s})^r=(2\sinh s)^r .
+\]
+The product is \(\Str e^{-sB_V^2}=1\) for every \(s>0\): McKean--Singer for
+the Bott class, with an exact cancellation of \(\sinh\) factors between the
+bosonic and fermionic parts.
+
+\subsection*{The curvature oscillator}
+
+In the heat-kernel proof the operator at \(t=0\) is the model
+\[
+ \mathcal H_x
+ =-\sum_i\Bigl(\partial_i-\frac14\sum_j\mathcal R_{ij}v^j\Bigr)^2
+ +F^{E/S}_x
+\]
+of Section~\ref{sec:getzler}.  It has no confining potential.  Its quadratic
+part is a ``magnetic'' term whose coefficients \(\mathcal R_{ij}\) are
+two-forms, which commute with each other and are nilpotent.  Mehler's formula
+still applies, formally, and gives the factor
+\(\det^{1/2}\bigl((s\mathcal R/2)/\sinh(s\mathcal R/2)\bigr)\) of
+Lemma~\ref{lem:model}.  Here there is no fermionic partner to cancel the
+\(\sinh\): the Clifford variables have already been absorbed into the
+exterior algebra.  The factor survives and becomes \(\Ahat(TM)\).
+
+So the two operators are different.  \(B_V^2\) is a genuine oscillator
+whose index is one; \(\mathcal H_x\) is a formal oscillator whose heat kernel
+is a differential form.  What they share is the Mehler formula and the
+function \(\sinh\).
+
+\subsection*{The precise link: the Chern character of the Thom class}
+
+The algebraic shadow of this coincidence is a classical computation, which is
+the reason the cohomological form of Theorem~\ref{thm:AS} contains a Todd
+class.  Let \(V\) be a complex vector bundle of rank \(r\) with Chern roots
+\(x_1,\ldots,x_r\), and consider the class
+\(\lambda=\sum_k(-1)^k\Lambda^kV\), the restriction of a Thom class of the
+type in Definition~\ref{def:thom-bott} to the zero section.  By the
+splitting principle,
+\[
+ \operatorname{ch}\Bigl(\sum_k(-1)^k\Lambda^kV\Bigr)
+ =\prod_{i=1}^r(1-e^{x_i})
+ =(-1)^r\,e(V)\prod_{i=1}^r\frac{e^{x_i}-1}{x_i},
+\]
+where \(e(V)=\prod x_i\) is the Euler class.  The Euler class is the
+restriction of the cohomological Thom class.  So the Chern character of the
+\(K\)-theoretic Thom class is the cohomological Thom class times the factor
+\(\prod(e^{x_i}-1)/x_i\), up to sign; the precise statement, with the
+conventions for the sign and for \(V\) versus its conjugate, is in
+\cite{ASIII}.  The correction factor is a Todd-type class, and the identity
+\[
+ \frac{e^{x}-1}{x}=e^{x/2}\,\frac{\sinh(x/2)}{x/2}
+\]
+rewrites it as \(e^{c_1(V)/2}\) times the inverse of
+\(\prod(x_i/2)/\sinh(x_i/2)=\Ahat(V_\R)\).  Thus the \(\sinh\) of the Mehler
+formula and the \(\sinh\) of the Chern character of the Bott class are the
+same function, and the relation
+\[
+ \operatorname{Td}(V)=e^{c_1(V)/2}\Ahat(V_\R)
+\]
+is what lets the two proofs produce the same characteristic number.  We
+check it in the examples below.
+
+\section{Examples}\label{sec:groupoid-examples}
+
+The examples use the formulas proved earlier in the book.  Each is a check
+that the local density and the global index agree, and on homogeneous spaces
+the check is exact for every heat time.
+
+\begin{example}[The circle]
+On \(S^1\) the tangent groupoid and its Fourier picture were described in
+Example~\ref{ex:circle-groupoid}, and the deformation index of the Toeplitz
+symbol is \(-1\) (Example~\ref{ex:toeplitz}).  There is no heat-kernel
+counterpart: \(S^1\) is odd-dimensional, there is no chirality grading, and
+the supertrace argument does not apply.  This is consistent with the general
+fact that elliptic differential operators on odd-dimensional closed manifolds
+have index zero; Toeplitz operators are pseudodifferential.
+\end{example}
+
+\begin{example}[The two-sphere]\label{ex:S2}
+Give \(S^2=\mathbb{CP}^1\) the round metric of area \(4\pi\), so the Gauss
+curvature is \(K=1\).
+\begin{enumerate}
+\item \emph{Gauss--Bonnet.}  The Euler density is \(K\,dA/2\pi=dA/2\pi\), and
+ \(\int_{S^2}dA/2\pi=2=\chi(S^2)\).
+\item \emph{Riemann--Roch.}  Let \(\mathcal O(k)\), \(k\geq0\), be the line
+ bundle of degree \(k\) with its \(SU(2)\)-invariant metric, so that
+ \(c_1(\mathcal O(k))=k\,dA/4\pi\) and \(c_1(T^{1,0}S^2)=c_1(\mathcal O(2))
+ =dA/2\pi\).  The Dolbeault density is
+ \[
+  \bigl[\operatorname{Td}(T^{1,0})\operatorname{ch}(\mathcal O(k))\bigr]_{[2]}
+  =\frac12c_1(T^{1,0})+c_1(\mathcal O(k))
+  =\frac{k+1}{4\pi}\,dA,
+ \]
+ whose integral is \(k+1\).  This is \(h^0(\mathcal O(k))\), the dimension
+ of the space of homogeneous polynomials of degree \(k\) in two variables,
+ and \(h^1(\mathcal O(k))=0\) for \(k\geq0\) by Riemann--Roch for curves
+ (Section~\ref{sec:riemann-surfaces}), since \(\deg\mathcal O(k)>2g-2=-2\).
+\item \emph{The density is exact, not only in the limit.}  The group
+ \(SU(2)\) acts transitively on \(S^2\) by isometries, and the action lifts
+ to \(\mathcal O(k)\) preserving the metric and the holomorphic structure.
+ Hence the Dolbeault operator commutes with it, and so does its heat kernel.
+ The function \(x\mapsto\operatorname{str}K(s;x,x)\) is therefore constant
+ on \(S^2\) for every \(s>0\).  By McKean--Singer its integral is \(k+1\), so
+ \[
+  \operatorname{str}K(s;x,x)=\frac{k+1}{4\pi}\qquad\text{for all }s>0,\ x\in S^2 .
+ \]
+ The local index theorem, which asserts this only as \(s\to0\), holds here at
+ every time.
+\item \emph{Where the factors come from.}  In real dimension two,
+ \(\Ahat\) has no degree-two part, since
+ \((x/2)/\sinh(x/2)=1-x^2/24+\cdots\).  So in the heat-kernel computation
+ the whole density comes from the twisting curvature:
+ \[
+  \operatorname{ch}(E/S)_{[2]}=c_1(\mathcal O(k))+\tfrac12c_1(T^{1,0}),
+ \]
+ the second term coming from the formal square root \(K^{-1/2}\) of the
+ anticanonical bundle that the spin\(^c\) structure carries.  This is the relation
+ \(\operatorname{Td}=e^{c_1/2}\Ahat\) of Section~\ref{sec:oscillator} in its
+ simplest case.
+\end{enumerate}
+\end{example}
+
+\begin{example}[The complex projective plane]\label{ex:CP2}
+Let \(h\in H^2(\mathbb{CP}^2;\Z)\) be the hyperplane class, so
+\(\int_{\mathbb{CP}^2}h^2=1\), and the total Chern class of the tangent bundle
+is \((1+h)^3\).  Thus
+\[
+ c_1=3h,\qquad c_2=3h^2,\qquad p_1=c_1^2-2c_2=3h^2 .
+\]
+\begin{enumerate}
+\item \emph{Euler characteristic.}  \(\int c_2=3=1+1+1\), the sum of the Betti
+ numbers \(b_0=b_2=b_4=1\).
+\item \emph{Signature.}  \(\int L_1=\int p_1/3=1\), and the intersection
+ form on \(H^2=\Z h\) is \((1)\), of signature \(1\).
+\item \emph{Todd genus.}  \(\operatorname{Td}_2=(c_1^2+c_2)/12=h^2\), so
+ \(\chi(\mathcal O)=1\): the only holomorphic functions are constants, and
+ \(h^{0,1}=h^{0,2}=0\).
+\item \emph{Riemann--Roch.}  With \(\operatorname{ch}(\mathcal O(k))=1+kh+
+ \tfrac{k^2}2h^2\) and \(\operatorname{Td}=1+\tfrac32h+h^2\),
+ \[
+  \chi(\mathcal O(k))=\frac{k^2}{2}+\frac{3k}{2}+1=\frac{(k+1)(k+2)}{2},
+ \]
+ the dimension of the space of homogeneous polynomials of degree \(k\) in
+ three variables, as it should be for \(k\geq0\), where the
+ higher cohomology vanishes.
+\item \emph{The \(\Ahat\)-genus is not an integer.}  \(\int\Ahat_1=-\int
+ p_1/24=-1/8\).  This is not a contradiction:
+ \(\mathbb{CP}^2\) is not spin (\(w_2\) is the reduction of \(c_1=3h\), which
+ is nonzero mod \(2\)), so there is no spin Dirac operator whose index this
+ could be.  The integral \(\int\operatorname{Td}=\int e^{c_1/2}\Ahat
+ =\int\bigl(\tfrac{c_1^2}{8}-\tfrac{p_1}{24}\bigr)=\tfrac98-\tfrac18=1\)
+ is the index of the spin\(^c\) Dirac operator, and the half-integral
+ \(e^{c_1/2}\) correction is exactly what makes it an integer.
+\item \emph{Exactness.}  As for \(S^2\), the group \(SU(3)\) acts
+ transitively by holomorphic isometries of the Fubini--Study metric, so the
+ local supertraces are constant.  For the signature operator,
+ \(\operatorname{str}_\tau K(s;x,x)\) is \(1/\operatorname{vol}(\mathbb{CP}^2)\), and
+ for the Dolbeault operator on \(\mathcal O(k)\) it is
+ \((k+1)(k+2)/\bigl(2\operatorname{vol}(\mathbb{CP}^2)\bigr)\), for every
+ \(s>0\).
+\end{enumerate}
+\end{example}
+
+\begin{example}[The two oscillators for \(S^2\)]\label{ex:S2-oscillators}
+Return to \(S^2\).  On the heat-kernel side, fix a point \(x\).  The model
+operator \(\mathcal H_x\) lives on \(T_xS^2\cong\R^2\); it has one oscillator
+block, whose formal frequency is the curvature two-form, and the twisting
+term \(F^{E/S}_x\).  The top Clifford degree of its Mehler kernel at the
+origin is \([\Ahat\operatorname{ch}(E/S)]_{[2]}(x)=\frac{k+1}{4\pi}\,dA\),
+because the block factor \((s\mathcal R/2)/\sinh(s\mathcal R/2)=1+O(\mathcal
+R^2)\) contributes nothing in degree two.  Integrating over area \(4\pi\)
+gives \(k+1\).
+
+On the \(K\)-theoretic side, embed \(S^2\hookrightarrow\R^3\) as the unit
+sphere.  The normal bundle \(\nu\) is the trivial real line bundle, and the
+normal bundle of \(T^*S^2\) in \(T^*\R^3\) is \(\nu\oplus\nu\cong\C\).  So the
+Thom push-forward multiplies by the Bott class of a single complex line, and
+the fibrewise operator is the Bott oscillator on \(V=\R\) of
+Example~\ref{ex:bott-line}, with its single unpaired Gaussian.  The integer
+\(k+1\) is then obtained by \(K\)-theory: the push-forward of the symbol
+class of the Dolbeault operator to \(K_c^0(T^*\R^3)\cong\Z\) is \(k+1\) times
+the Bott generator.
+
+The two computations use different oscillators on different vector spaces:
+a magnetic oscillator with nilpotent frequency on the two-dimensional
+tangent plane, and a confining oscillator on the one-dimensional normal
+line.  They agree because both compute the same index.
+\end{example}
+
+\section{Remarks on Hochschild homology and derived geometry}
+
+Two further connections are often mentioned in this context.  We record them
+briefly, with references, because neither is used in this book.
+
+\emph{Clifford to exterior, and HKR.}  Getzler's passage from the Clifford
+algebra to the exterior algebra is an instance of a general mechanism: a
+filtered algebra whose associated graded algebra is (graded-)commutative.
+The Hochschild--Kostant--Rosenberg theorem, which identifies the Hochschild
+homology of the algebra of smooth functions with differential forms, rests
+on the same kind of filtration; in the companion manuscripts on Hochschild
+homology of pseudodifferential operators, the order filtration of the symbol
+algebra plays this role, and the associated graded is a commutative algebra
+of functions on the cotangent bundle with its Poisson bracket.
+
+\emph{Derived geometry.}  In algebraic geometry, Markarian showed that the
+Todd class appears as a correction when the Hochschild--Kostant--Rosenberg
+isomorphism is compared with the natural pairings on Hochschild homology,
+and derived a Riemann--Roch theorem from this \cite{Markarian}.  Related
+work interprets the Todd and \(\Ahat\) classes through the derived loop
+space.  These results put Grothendieck--Riemann--Roch and index theory under
+one conceptual roof, but they require tools far beyond this book.  For the
+Atiyah--Singer theorem itself, the tangent groupoid of this chapter suffices.
+
+\emph{Pseudodifferential operators.}  The tangent groupoid also characterizes
+the pseudodifferential operators themselves: van Erp and Yuncken show that a
+distribution kernel is a classical pseudodifferential operator exactly when
+it extends to the tangent groupoid with an appropriate equivariance under the
+dilations \(t\mapsto\lambda t\) \cite{vanErpYuncken}.
+
 \backmatter
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{ASI}
 M.~F. Atiyah and I.~M. Singer,
-\emph{The index of elliptic operators I}.
+\emph{The index of elliptic operators I},
+Ann. of Math. (2) \textbf{87} (1968), 484--530.
+
+\bibitem{ASIII}
+M.~F. Atiyah and I.~M. Singer,
+\emph{The index of elliptic operators III},
+Ann. of Math. (2) \textbf{87} (1968), 546--604.
 
 \bibitem{ABS}
 M.~F. Atiyah, R.~Bott, and A.~Shapiro,
-\emph{Clifford modules}.
+\emph{Clifford modules},
+Topology \textbf{3} (1964), suppl.~1, 3--38.
 
 \bibitem{BGV}
 N.~Berline, E.~Getzler, and M.~Vergne,
-\emph{Heat Kernels and Dirac Operators}.
+\emph{Heat Kernels and Dirac Operators},
+Grundlehren der mathematischen Wissenschaften 298,
+Springer-Verlag, Berlin, 1992.
 
 \bibitem{Gilkey}
-P.~Gilkey,
+P.~B. Gilkey,
 \emph{Invariance Theory, the Heat Equation, and the Atiyah--Singer Index
-Theorem}.
+Theorem}, 2nd ed., CRC Press, Boca Raton, FL, 1995.
 
 \bibitem{LM}
 H.~B. Lawson and M.-L. Michelsohn,
-\emph{Spin Geometry}.
+\emph{Spin Geometry},
+Princeton Mathematical Series 38, Princeton University Press, Princeton,
+NJ, 1989.
 
 \bibitem{Wells}
 R.~O. Wells,
-\emph{Differential Analysis on Complex Manifolds}.
+\emph{Differential Analysis on Complex Manifolds}, 3rd ed.,
+Graduate Texts in Mathematics 65, Springer, New York, 2008.
+
+\bibitem{Connes}
+A.~Connes,
+\emph{Noncommutative Geometry},
+Academic Press, San Diego, CA, 1994.
+
+\bibitem{Fulton}
+W.~Fulton,
+\emph{Intersection Theory}, 2nd ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 2, Springer-Verlag,
+Berlin, 1998.
+
+\bibitem{Getzler}
+E.~Getzler,
+\emph{Pseudodifferential operators on supermanifolds and the
+Atiyah--Singer index theorem},
+Comm. Math. Phys. \textbf{92} (1983), 163--178.
+
+\bibitem{Higson}
+N.~Higson,
+\emph{The tangent groupoid and the index theorem},
+in: Quanta of Maths, Clay Math. Proc. 11, Amer. Math. Soc., Providence,
+RI, 2010, 241--256.
+
+\bibitem{HigsonYi}
+N.~Higson and Z.~Yi,
+\emph{Spinors and the tangent groupoid},
+Doc. Math. \textbf{24} (2019), 1677--1720.
+
+\bibitem{Markarian}
+N.~Markarian,
+\emph{The Atiyah class, Hochschild cohomology and the Riemann--Roch
+theorem},
+J. Lond. Math. Soc. (2) \textbf{79} (2009), 129--143.
+
+\bibitem{vanErpYuncken}
+E.~van Erp and R.~Yuncken,
+\emph{A groupoid approach to pseudodifferential calculi},
+J. Reine Angew. Math. \textbf{756} (2019), 151--182.
 
 \end{thebibliography}
 
