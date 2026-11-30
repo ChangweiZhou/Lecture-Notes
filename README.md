@@ -1,6 +1,6 @@
 # Lecture Notes
 
-Three proof-focused manuscripts, two sets of expository notes and one book are
+Four proof-focused manuscripts, two sets of expository notes and one book are
 maintained:
 
 - `Lecture draft/Lecture draft.tex`: the b-calculus, Fredholm theory on
@@ -32,6 +32,11 @@ maintained:
   The general index formula follows the arguments of Loya's 1998 thesis.
   The optional Čech route and the Rees–Fedosov discussion are auxiliary;
   the main proof does not use them.
+- `Lecture draft/Boutet-de-Monvel-Hochschild-homology.tex`: Hochschild homology
+  of the integer-order, type-zero Boutet de Monvel algebra modulo its residual
+  ideal on a compact connected manifold with boundary, through the order
+  spectral sequence of a topologically filtered Hochschild complex (July 2026;
+  not part of the November 2026 audits).
 - `Lecture draft/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).tex`:
   expository notes on Melrose--Nistor, *Homology of pseudodifferential
   operators I. Manifolds with boundary* (arXiv funct-an/9606005), which
@@ -120,6 +125,7 @@ Compiled releases, with stable contents and figure lists, are available here:
 - [Heat Kernels and Index Theory](<output/pdf/Atiyah-Singer index theorem.pdf>)
 - [Notes on the b-Calculus and the APS Index Theorem](<output/pdf/Lecture draft.pdf>)
 - [Hochschild Homology of the b-Calculus](<output/pdf/Hochschild homology of b-pseudodifferential operators.pdf>)
+- [Hochschild Homology in the Boutet de Monvel Calculus](<output/pdf/Boutet-de-Monvel-Hochschild-homology.pdf>)
 - [Hochschild Homology of the Cusp Calculus (Melrose–Nistor notes)](<output/pdf/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).pdf>)
 - [Expository Notes on Brylinski–Getzler](<output/pdf/Hochschild homology of pseudodifferential symbols (Brylinski-Getzler notes).pdf>)
 - [Microlocal Analysis and Index Theory](<output/pdf/Microlocal analysis and index theory.pdf>)
