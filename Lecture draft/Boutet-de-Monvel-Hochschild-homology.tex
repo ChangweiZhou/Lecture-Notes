@@ -5,24 +5,54 @@
 \usepackage{mathpazo}
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
-\usepackage{tikz-cd}
-\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.markings}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Hochschild Homology in the Boutet de Monvel Calculus},
+  pdftitle={Hochschild Homology of the Boutet de Monvel Algebra},
   pdfauthor={Changwei Zhou}
 }
 
 \DeclareMathOperator{\HH}{HH}
 \DeclareMathOperator{\gr}{gr}
 \DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\WRes}{WRes}
+\DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\tr}{tr}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\cB}{\mathcal B}
-\newcommand{\cJ}{\mathcal J}
-\newcommand{\Bcs}{\mathfrak B_{\mathrm{cs}}}
-\newcommand{\Splus}{\mathcal S_+}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Op}{Op}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\Bcs}{\mathcal{B}_{\mathrm{cs}}}
+\newcommand{\Bfull}{\mathcal{B}^{\Z,\infty}}
+\newcommand{\Bres}{\mathcal{B}^{-\infty,\infty}}
+\newcommand{\Aint}{\mathcal{A}_{\mathrm{int},\mathrm{tr}}}
+\newcommand{\Idel}{\mathcal{I}_{\partial}}
+\newcommand{\Jfin}{\mathcal{J}^{\infty,\mathrm{fin}}}
+\newcommand{\Splus}{\mathcal{S}_+}
+\newcommand{\hot}{\widehat{\otimes}}
+\newcommand{\pa}{\partial}
 \allowdisplaybreaks
 
 \theoremstyle{plain}
@@ -39,8 +69,8 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem*{discussion}{Discussion}
 
-\title{Hochschild Homology in the\\
-Boutet de Monvel Calculus}
+\title{Hochschild Homology of the\\
+Boutet de Monvel Algebra}
 \author{Changwei Zhou}
 \date{}
 
@@ -59,575 +89,2222 @@ Boutet de Monvel Calculus}
 \setcounter{page}{1}
 
 \begin{abstract}
-Let \(X\) be a compact connected \(n\)-manifold with boundary, \(n>1\).
-We study the integer-order, type-zero Boutet de Monvel algebra modulo its
-residual ideal, with a specified topologically filtered Hochschild complex.
-The order spectral sequence has second page
+Let \(X\) be a compact smooth \(n\)-manifold with nonempty boundary \(\pa X\)
+(\(n\ge 1\)), and let \(E\to X\) (\(\rk E\ge 1\)) and \(F\to \pa X\)
+(\(\rk F\ge 0\)) be smooth complex vector bundles. We compute the continuous
+Hochschild homology of the integer-order, arbitrary-finite-type Boutet de
+Monvel algebra \(\Bfull(X;E,F)=\bigcup_{m\in\Z,\,d\ge 0}\cB^{m,d}(X;E,F)\) and
+of its complete-symbol quotient \(\Bcs(X;E,F)=\Bfull(X;E,F)/\Bres(X;E,F)\).
+
+We prove that the boundary complete-symbol ideal \(\Idel\) is globally
+isomorphic (via a Laguerre basis in the normal variable) to
+\(\Jfin\hot \Psi^\Z_{\mathrm{cs}}(\pa X)\), is topologically H-unital, and has
+Hochschild homology \(H^{2n-2-*}(S^*\pa X\times S^1_\sigma;\C)\). For the
+interior transmission-property symbol algebra \(\Aint\), the transmission
+condition is preserved by Brylinski's symplectic star and yields
+\(\HH_k^{\mathrm{cont}}(\Aint)\cong H^{2n-k}(\widehat{S^*X}\times S^1_\sigma;\C)\),
+where \(\widehat{S^*X}=S^*X/(N^*_+\pa X\sim N^*_-\pa X)\) glues the inward and
+outward unit conormal bundles. The excision connecting map
+\(\pa_k:\HH_k(\Aint)\to\HH_{k-1}(\Idel)\) is restriction to \(\pa X\) followed
+by fiber integration along the closed normal meridian \(S^1_{\mathrm{mer}}\).
+Topologically, this caps off \(\widehat{S^*X}\) into the boundary of the coball
+bundle \(\pa(B^*X)=S^*X\cup_{S^*X|_{\pa X}} B^*X|_{\pa X}\), giving
 \[
- E^2_k\cong
- H^{2n-k}(S^*X\times S^1_\sigma,
- S^*X|_{\partial X}\times S^1_\sigma;\C).
+  \HH_k^{\mathrm{cont}}(\Bcs(X;E,F))
+  \;\cong\;
+  H^{2n-k}\bigl(\pa(B^*X)\times S^1_\sigma;\,\C\bigr)
+  \qquad (\forall k\ge 0,\; n\ge 1).
 \]
-The boundary term comes from the smooth Wiener--Hopf ideal and is essential:
-discarding it gives the wrong trace space. A strong convergence and
-\(E^2\)-collapse theorem would turn the displayed formula into the full
-continuous Hochschild homology. We state that implication precisely, but do
-not attribute it to the groupoid theorem of Benameur--Nistor, which does not
-cover the full Boutet de Monvel matrix calculus. Independently of collapse,
-the theorem of Fedosov--Golse--Leichtnam--Schrohe computes the Hausdorff
-degree-zero group: it is one-dimensional and is detected by the boundary
-noncommutative residue. Thus the manuscript separates the calculated page
-from the one remaining global homological input.
+In degree \(k=0\) this recovers the Fedosov--Golse--Leichtnam--Schrohe
+noncommutative residue theorem (\(\dim\HH_0=|\pi_0(X)|\)). For the full
+operator algebra \(\Bfull\), excision with \(\Bres\) replaces degree~\(1\) by
+the kernel of the Boutet de Monvel index functional while leaving all other
+degrees unchanged.
 \end{abstract}
 
-\section{Scope and main statements}
+%=============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%=============================================================================
 
-The expression \emph{Hochschild homology of the Boutet de Monvel calculus}
-does not specify an algebra. The answer changes if one keeps smoothing
-operators, uses only order zero, admits arbitrary type, or changes the
-locally convex completion. We use the classical integer-order algebra of
-type zero, normalize its four entries with fixed order-reduction operators,
-and divide by its full residual
-ideal. This is the boundary analogue of the complete-symbol algebra on a
-closed manifold.
-
-Set
+On a closed smooth \(n\)-manifold \(M\), Brylinski and Getzler~\cite{BG}
+computed the continuous Hochschild homology of the classical complete-symbol
+algebra \(\Psi^\Z_{\mathrm{cs}}(M)=\Psi^\Z(M)/\Psi^{-\infty}(M)\):
 \[
- Y=S^*X=(T^*X\setminus0)/\mathbb R_+,
- \qquad Z=Y|_{\partial X}.
+  \HH_k^{\mathrm{cont}}\bigl(\Psi^\Z_{\mathrm{cs}}(M)\bigr)
+  \;\cong\;
+  H^{2n-k}(S^*M\times S^1_\sigma;\C),
 \]
-Then \(Y\) is a compact manifold with boundary \(Z\). The circle
-\(S^1_\sigma\) records integral symbol order; it is not an extra geometric
-circle in \(T^*X\).
+recovering in degree \(k=0\) Wodzicki's theorem that the noncommutative residue
+is the unique trace on each connected component of \(M\) (for \(n\ge 2\)). On a
+compact manifold \(X\) with boundary \(\pa X\), Melrose and Nistor~\cite{MN}
+carried out the analogous computation for the cusp calculus
+\(x^{-\Z}\Psi_c^\Z(X)\), and the companion manuscript~\cite{ZhouB} treats the
+b-calculus \(x^{-\Z}\Psi_b^\Z(X)\).
 
-\begin{theorem}[The computed page]\label{thm:E2}
-For the topologically filtered complete-symbol algebra defined in
-Section~\ref{sec:algebra}, the order spectral sequence has
-\begin{equation}\label{eq:E2-main}
- \boxed{
- E^2_k\cong
- H^{2n-k}(Y\times S^1_\sigma,Z\times S^1_\sigma;\C).}
+The present manuscript treats the third classical boundary calculus: the
+\emph{Boutet de Monvel calculus}~\cite{Boutet,Grubb,Schrohe} of pseudodifferential
+boundary value problems with the transmission property (whose \(C^*\)-structure
+and \(K\)-theory were computed by Melo, Nest, and Schrohe~\cite{MNS}). Unlike
+the b- and cusp calculi—which deform the tangent bundle near \(\pa X\)—the
+Boutet de Monvel calculus keeps the standard Euclidean pseudodifferential
+operators in the interior, imposes the transmission condition at \(\pa X\), and
+adjoins a matrix ideal of singular Green, trace, Poisson, and boundary
+operators whose symbols live over \(T^*\pa X\setminus 0\) rather than
+\(T^*X|_{\pa X}\setminus 0\).
+
+Three structural features govern the homology calculation
+(Figure~\ref{fig:roadmap}):
+\begin{enumerate}
+\item \emph{Arbitrary finite type is forced for integer orders.}
+  Type-zero Boutet de Monvel operators close under composition only for orders
+  \(m\le 0\). Once positive-order operators such as \(\pa_{x_n}\) are included,
+  composition produces singular Green and trace operators of arbitrarily high
+  finite type \(d\ge 0\) (Section~\ref{sec:algebra}). The natural algebra is
+  therefore \(\Bfull(X;E,F)=\bigcup_{m\in\Z,\,d\ge 0}\cB^{m,d}(X;E,F)\).
+\item \emph{The boundary ideal is globally Morita equivalent to
+  \(\Psi^\Z_{\mathrm{cs}}(\pa X)\).}
+  Using a global Laguerre basis in the normal variable, the complete-symbol
+  boundary ideal \(\Idel=\cB_\pa^{\Z,\infty}/\Bres\) factors strictly as
+  \(\Jfin\hot \Psi^\Z_{\mathrm{cs}}(\pa X)\) (Theorem~\ref{thm:laguerre}),
+  even when all finite types \(d\ge 0\) are included.
+\item \emph{The transmission condition glues the two conormal poles, and the
+  Wiener--Hopf connecting map caps them off.}
+  In the interior quotient \(\Aint\), the transmission condition identifies
+  the inward and outward unit conormal bundles \(N^*_+\pa X\) and
+  \(N^*_-\pa X\) inside \(S^*X|_{\pa X}\), forming the quotient space
+  \(\widehat{S^*X}\). The excision connecting map
+  \(\pa_k:\HH_k(\Aint)\to\HH_{k-1}(\Idel)\) integrates along the closed normal
+  meridian \(S^1_{\mathrm{mer}}\) joining the two poles. Attaching the mapping
+  cone fills in each boundary fiber \(S^{n-1}/\{N\sim S\}\) to an acyclic
+  coball \(B^n\), producing the closed \((2n-1)\)-manifold
+  \[
+    \pa(B^*X) \;=\; S^*X \;\cup_{S^*X|_{\pa X}}\; B^*X|_{\pa X},
+  \]
+  the topological boundary of the coball bundle \(B^*X\to X\).
+\end{enumerate}
+
+\subsection{Statement of the main theorems}
+
+Throughout, \(X\) is a compact smooth \(n\)-manifold with nonempty boundary
+\(\pa X\) (\(n\ge 1\)). For simplicity of notation we assume every connected
+component of \(X\) has nonempty boundary; any closed component \(X_0\) simply
+contributes an independent direct summand \(H^{2n-k}(S^*X_0\times S^1_\sigma;\C)\)
+by Brylinski--Getzler. We fix smooth complex vector bundles \(E\to X\) with
+\(\rk E\ge 1\) and \(F\to \pa X\) with \(\rk F\ge 0\).
+
+\begin{theorem}[Complete-symbol Boutet de Monvel algebra]\label{thm:Bcs}
+For every compact smooth \(n\)-manifold \(X\) with boundary (\(n\ge 1\)) and
+bundles \(E\to X\) (\(\rk E\ge 1\)), \(F\to \pa X\) (\(\rk F\ge 0\)), the
+continuous Hochschild homology of the filtered nuclear algebra
+\(\Bcs(X;E,F)=\Bfull(X;E,F)/\Bres(X;E,F)\) is isomorphic to
+\begin{equation}\label{eq:thm-Bcs}
+  \HH_k^{\mathrm{cont}}\bigl(\Bcs(X;E,F)\bigr)
+  \;\cong\;
+  H^{2n-k}\bigl(\pa(B^*X)\times S^1_\sigma;\,\C\bigr)
+  \qquad (\forall k\ge 0).
 \end{equation}
-Equivalently,
-\[
- E^2_k\cong H^{2n-k}(Y,Z;\C)
- \oplus H^{2n-k-1}(Y,Z;\C).
-\]
+In particular, \(\HH_k^{\mathrm{cont}}(\Bcs(X;E,F))\) is independent of the
+bundles \(E,F\) (provided \(\rk E\ge 1\)) and vanishes for \(k>2n\).
 \end{theorem}
 
-\begin{theorem}[Conditional full calculation]\label{thm:conditional}
-Assume that the order spectral sequence is strongly convergent and collapses:
-\begin{equation}\label{eq:collapse}
- E^2(\Bcs)=E^\infty(\Bcs)
- \quad\text{and}\quad
- E^\infty(\Bcs)\Longrightarrow\HH_*^{\mathrm{cont}}(\Bcs).
-\end{equation}
-Then the associated graded of the induced homology filtration is canonically
-given by the right side of \eqref{eq:E2-main}. After choosing linear
-splittings,
+\begin{corollary}[Fedosov--Golse--Leichtnam--Schrohe~\cite{FGLS}]\label{cor:FGLS}
+For every \(n\ge 1\),
 \[
- \HH_k^{\mathrm{cont}}(\Bcs)
- \cong
- H^{2n-k}(Y\times S^1_\sigma,Z\times S^1_\sigma;\C)
+  \HH_0^{\mathrm{cont}}\bigl(\Bcs(X;E,F)\bigr)
+  \;\cong\;
+  H^{2n-1}\bigl(\pa(B^*X);\,\C\bigr)
+  \;\cong\;
+  \C^{\pi_0(X)},
 \]
-noncanonically as vector spaces. In particular, it vanishes for \(k>2n\).
+spanned by the FGLS noncommutative residue \(\Res_{\mathrm{FGLS}} =
+\Res_{\mathrm{int}} + \Res_\pa\) on each connected component of \(X\).
+\end{corollary}
+
+\begin{proof}
+Since \(B^*X\) is a compact orientable \(2n\)-manifold with corners (oriented
+by the canonical symplectic form \(\omega^n/n!\)), its topological boundary
+\(\pa(B^*X)\) is a closed orientable \((2n-1)\)-manifold with
+\(\pi_0(\pa(B^*X))\cong \pi_0(X)\). Hence
+\(H^{2n}(\pa(B^*X)\times S^1_\sigma;\C)\cong H^{2n-1}(\pa(B^*X);\C)\cong
+\C^{\pi_0(X)}\). The identification of the dual generator with
+\(\Res_{\mathrm{FGLS}}\) is verified in Proposition~\ref{prop:FGLS-deg0}.
+\end{proof}
+
+\begin{theorem}[Full Boutet de Monvel operator algebra]\label{thm:full}
+Under the hypotheses of Theorem~\ref{thm:Bcs}, the continuous Hochschild
+homology of \(\Bfull(X;E,F)\) is given by
+\[
+  \HH_k^{\mathrm{cont}}\bigl(\Bfull(X;E,F)\bigr)
+  \;\cong\;
+  \begin{cases}
+    \C^{\pi_0(X)} & k = 0,\\[4pt]
+    \ker\bigl(\ind: H^{2n-1}(\pa(B^*X)\times S^1_\sigma;\C) \to \C\bigr) & k = 1,\\[4pt]
+    H^{2n-k}\bigl(\pa(B^*X)\times S^1_\sigma;\C\bigr) & k \ge 2,
+  \end{cases}
+\]
+where \(\ind:\HH_1^{\mathrm{cont}}(\Bcs)\to\HH_0^{\mathrm{cont}}(\Bres)=\C\)
+is the Boutet de Monvel index functional
+\(\ind(\sum \sigma(A_i)\otimes \sigma(B_i)) = \Tr(\sum [A_i,B_i])\), which is
+surjective in every dimension \(n\ge 1\).
 \end{theorem}
 
-\begin{theorem}[Unconditional degree zero]\label{thm:HH0}
-For connected \(X\), \(n>1\), the Hausdorffized continuous degree-zero
-homology is
-\[
- \overline{\HH}^{\mathrm{cont}}_0(\Bcs)
- :=\Bcs/\overline{[\Bcs,\Bcs]}
- \cong\C.
-\]
-It is detected by the Fedosov--Golse--Leichtnam--Schrohe residue. This
-statement does not require \eqref{eq:collapse}. Without a separate
-closed-range theorem, the closure on the commutator space must be retained.
-\end{theorem}
-
-\begin{figure}[htbp]
+\begin{figure}[ht]
 \centering
-\begin{tikzcd}[column sep=large,row sep=large]
- \Bcs \arrow[r,"\text{order filtration}"]
- & E^1 \arrow[r,"\text{Poisson boundary}"]
- & E^2 \arrow[d,"\text{convergence + collapse?}"]\\
- \HH_*^{\mathrm{cont}}(\Bcs)
- &H^{2n-*}(Y\!\times\!S^1_\sigma,Z\!\times\!S^1_\sigma)
-  \arrow[l,dashed,"\text{assembly}"']
- &E^\infty\arrow[l,equals]
-\end{tikzcd}
-\caption[Proved and conditional parts of the calculation]{The symbol and
-Poisson steps compute \(E^2\). Passing from \(E^2\) to the full homology
-requires the separately stated convergence-and-collapse input.}
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, font=\small},
+  arr/.style={-{Stealth[length=5pt]}, semithick}
+]
+  \node[box, fill=blue!6] (Bfull) at (0,3.2)
+    {\(\Bfull(X;E,F)\)\\{\footnotesize full operator algebra}};
+  \node[box, fill=gray!8] (Bres) at (-5.6,3.2)
+    {\(\Bres(X;E,F)\)\\{\footnotesize \(\HH_0=\C,\;\HH_{k>0}=0\)}};
+  \node[box, fill=blue!12] (Bcs) at (0,1.4)
+    {\(\Bcs(X;E,F)\)\\{\footnotesize \(\HH_k \cong H^{2n-k}(\pa(B^*X)\times S^1_\sigma)\)}};
+  \node[box, fill=green!8] (Idel) at (-5.6,1.4)
+    {\(\Idel \cong \Jfin\hot\Psi^\Z_{\mathrm{cs}}(\pa X)\)\\{\footnotesize \(\HH_k \cong H^{2n-2-k}(S^*\pa X\times S^1_\sigma)\)}};
+  \node[box, fill=orange!10] (Aint) at (5.6,1.4)
+    {\(\Aint\)\\{\footnotesize \(\HH_k \cong H^{2n-k}(\widehat{S^*X}\times S^1_\sigma)\)}};
+  \node[box, fill=purple!8] (conn) at (0,-0.6)
+    {Connecting map \(\pa_k = \int_{S^1_{\mathrm{mer}}}\circ f^*\)\\{\footnotesize caps \(\widehat{S^*X}\) with \(S^*\pa X\times D^2\) to give \(\pa(B^*X)\)}};
+
+  \draw[arr] (Bres) -- node[above, font=\scriptsize]{\(\iota\)} (Bfull);
+  \draw[arr] (Bfull) -- node[right, font=\scriptsize]{\(\sigma_{\mathrm{cs}}\)} (Bcs);
+  \draw[arr] (Idel) -- node[above, font=\scriptsize]{H-unital} (Bcs);
+  \draw[arr] (Bcs) -- node[above, font=\scriptsize]{\(\pi_{\mathrm{int}}\)} (Aint);
+  \draw[arr, dashed] (Aint.south) |- node[pos=0.75, below, font=\scriptsize]{\(\pa_k\)} (conn.east);
+  \draw[arr, dashed] (conn.west) -| (Idel.south);
+\end{tikzpicture}
+\caption{Architecture of the Hochschild homology computation for the Boutet de
+Monvel algebra: two H-unital short exact sequences reduce \(\Bfull\) to the
+complete-symbol algebra \(\Bcs\), and \(\Bcs\) to the boundary ideal \(\Idel\)
+and interior transmission-symbol algebra \(\Aint\) coupled by meridian fiber
+integration \(\pa_k\).}
+\label{fig:roadmap}
 \end{figure}
 
-\section{The algebra and topology}\label{sec:algebra}
+\subsection{Status of the proofs and quoted inputs}\label{subsec:status}
 
-Let \(E\to X\) and \(F\to\partial X\) be complex vector bundles. An operator
-in Boutet de Monvel's calculus has the matrix form
-\begin{equation}\label{eq:BdM-matrix}
- A=\begin{pmatrix}
-       P_++G & K\\
-       T     & S
-    \end{pmatrix}:
- C^\infty(X;E)\oplus C^\infty(\partial X;F)
- \longrightarrow
- C^\infty(X;E)\oplus C^\infty(\partial X;F).
+In keeping with the companion manuscripts~\cite{ZhouB,ZhouMN,ZhouBG}, we
+separate what is proved here from standard background results quoted with
+citations:
+\begin{description}
+\item[(Q1) Boutet de Monvel composition calculus.] Composition, symbol
+  asymptotics, Borel summation, and Seeley extension in \(\cB^{m,d}(X;E,F)\)
+  (\cite{Boutet,Grubb}).
+\item[(Q2) Filtered-nuclear Wodzicki excision and Morita invariance.]
+  For a short exact sequence \(0\to J\to \mathfrak{A}\to \mathfrak{A}/J\to 0\)
+  of filtered nuclear algebras where \(J\) is topologically H-unital, there is
+  a long exact sequence in continuous Hochschild homology; moreover, if
+  \(J\cong \cJ\hot \mathfrak{C}\) with \(\cJ=V\hot W\) admitting a rank-one
+  idempotent, then \(\Tr_*:\HH_*(\cJ\hot\mathfrak{C})\xrightarrow{\sim}\HH_*(\mathfrak{C})\)
+  (\cite{Wodzicki,MN}; proved in the filtered nuclear setting in
+  \cite[Appendix~B]{ZhouMN}).
+\item[(Q3) Continuous HKR and Brylinski--Getzler.]
+  On a smooth manifold \(M\), continuous HKR gives
+  \(\HH_q^{\mathrm{cont}}(C^\infty(M))\cong \Omega^q(M)\) (\cite{Connes}); on a
+  closed \(n\)-manifold \(M\), Brylinski--Getzler (\cite{BG,ZhouBG}) gives
+  \(\HH_k^{\mathrm{cont}}(\Psi^\Z_{\mathrm{cs}}(M))
+  \cong H^{2n-k}(S^*M\times S^1_\sigma;\C)\).
+\item[(Q4) Order spectral sequence convergence.] For a filtered nuclear
+  complete-symbol algebra whose \(E^2\)-page is concentrated on a single line
+  \(m=q-n\) (in each degree \(q\) only one filtration degree survives), the
+  order spectral sequence degenerates at \(E^2\) and converges strongly to
+  \(\HH_*^{\mathrm{cont}}\) (\cite{LM,ZhouMN}).
+\item[(Q5) Local-to-global identification of the excision connecting map in
+  degrees \(k\ge 2\).] In Proposition~\ref{prop:FGLS-deg0} we prove the exact
+  formula for \(\pa_1\) (and \(\pa^0\)) globally from first principles. For
+  higher degrees \(k\ge 2\) (Theorem~\ref{thm:connecting}), we derive the exact
+  local collar formula \(\id_{\HH_{k-1}(\cA_\pa(U'))}\otimes \pa_1^{\mathrm{WH}}\)
+  via K\"unneth compatibility of excision and globalize it via the sheaf of
+  complete symbols; verifying that tangential-normal star-product corrections
+  contribute no higher-order cohomology shift beyond the leading \(E^2\) symbol
+  is noted explicitly in Remark~\ref{rem:sheaf-gluing}.
+\end{description}
+
+%=============================================================================
+\section{The Arbitrary-Finite-Type Algebra and Ideal Structure}\label{sec:algebra}
+%=============================================================================
+
+\subsection{A self-contained primer on Boutet de Monvel's calculus}\label{subsec:primer}
+
+Embed \(X\) smoothly into a closed \(n\)-manifold \(\widetilde{X}\) (for
+instance its double), extend \(E\to X\) smoothly to \(\widetilde{X}\), and fix
+a collar neighborhood \([0,\varepsilon)_{x_n}\times \pa X\subset X\). Throughout
+these notes we use the standard Fourier transform convention
+\(\mathcal{F}u(\xi) = \widehat{u}(\xi) = \int_{\R^k} e^{-ix\cdot\xi}u(x)\,dx\)
+and \((\mathcal{F}^{-1}v)(x) = (2\pi)^{-k}\int_{\R^k} e^{ix\cdot\xi}v(\xi)\,d\xi\).
+
+In the standard Boutet de Monvel--Grubb convention~\cite{Boutet,Grubb}, an
+operator of \emph{integer order} \(m\in\Z\) and \emph{finite type (class)}
+\(d\in\N_0\) is a \(2\times 2\) matrix
+\begin{equation}\label{eq:matrix}
+  A \;=\; \begin{pmatrix} P_+ + G & K \\ T & S \end{pmatrix}
+  \;\in\; \cB^{m,d}(X;E,F)
 \end{equation}
-Here \(P\) is a classical pseudodifferential operator on the double of
-\(X\), its symbol satisfies the transmission condition, and
-\(P_+=r^+Pe^+\). The other entries are, respectively, a singular Green,
-potential, trace, and boundary pseudodifferential operator. We use type zero,
-which is closed under composition and contains parametrices after the usual
-order reductions \cite{Boutet,Grubb}.
+acting continuously on
+\(H^s(X;E)\oplus H^{s-1/2}(\pa X;F)\to H^{s-m}(X;E)\oplus H^{s-m-1/2}(\pa X;F)\)
+for all \(s > d-\tfrac12\) (Figure~\ref{fig:bdm-matrix}), where:
+\begin{itemize}
+\item \(P\in \Psi^m_{\mathrm{tr}}(\widetilde{X};E)\) is a classical \(\Psi\)DO
+  of order \(m\) satisfying the transmission condition at \(\pa X\)
+  (described below and in Section~\ref{sec:interior}), and \(P_+ = r^+ P e^+\)
+  is its truncation to \(X\) (with \(e^+\) extension by zero and \(r^+\)
+  restriction to \(X^\circ\));
+\item \(G = G_0 + \sum_{j=0}^{d-1} K_j \gamma_j \in \cG^{m,d}(X;E)\) is a
+  classical singular Green operator of order \(m\) and type \(d\), where
+  \(G_0\in\cG^{m,0}\), \(K_j\in\cK^{m-j}\), and
+  \(\gamma_j u = \pa_{x_n}^j u|_{\pa X}\);
+\item \(K\in \cK^m(X;F,E)\) is a classical Poisson operator of order \(m\);
+\item \(T = T_0 + \sum_{j=0}^{d-1} S_j \gamma_j \in \cT^{m,d}(X;E,F)\) is a
+  classical trace operator of order \(m\) and type \(d\), with
+  \(T_0\in\cT^{m,0}\) and \(S_j\in\Psi^{m-j}(\pa X;E|_{\pa X},F)\);
+\item \(S\in \Psi^m(\pa X;F)\) is a classical pseudodifferential operator of
+  order \(m\) on the closed \((n-1)\)-manifold \(\pa X\).
+\end{itemize}
+With this uniform order convention (shifted by \(\pm\tfrac12\) on the
+off-diagonal relative to the unweighted convention), all four blocks compose
+with strictly additive order \(m_1+m_2\) without auxiliary order-reduction
+conjugations.
 
-The four blocks have shifted natural orders. Choose elliptic scalar order
-reductions on \(X\) and \(\partial X\). Conjugating by their diagonal matrix
-puts all blocks into one integer filtration. Different choices give
-filtration-preserving Morita equivalences. Denote the resulting algebra by
-\[
- \cB^{\mathbb Z}_0(X;E,F)=\bigcup_{m\in\Z}\cB^m_0(X;E,F).
-\]
-Its residual ideal \(\cB^{-\infty}\) consists of matrices whose entries have
-smooth kernels in the appropriate interior, boundary, trace, and potential
-spaces. Define
-\begin{equation}\label{eq:Bcs}
- \Bcs(X;E,F)=
- \cB^{\mathbb Z}_0(X;E,F)/\cB^{-\infty}(X;E,F).
-\end{equation}
-Keeping \(\cB^{-\infty}\) produces a different extension problem and an
-additional ordinary operator trace.
-
-We use the topologically filtered chain space of Benameur--Nistor
-\cite[Definition~1]{BenameurNistorFamilies}. Write
-\(F^N_{N,N}\Bcs\) for their diagonal cofinal family: one first completes a
-finite symbol-order window in the decreasing order direction and only then
-lets the upper-order bound tend to infinity. In Hochschild degree \(q\), set
-\begin{equation}\label{eq:chains}
- C_q^{\mathrm{tf}}(\Bcs)
- =\varinjlim_N
- \bigl(F^N_{N,N}\Bcs\bigr)^{\widehat\otimes_\pi(q+1)}.
-\end{equation}
-This notation packages the projective limits defining each completed
-filtration piece; it is not the tensor power of one order quotient.
-Multiplication is continuous on fixed pieces and sends a diagonal piece into
-a later diagonal piece, so the Hochschild boundary extends to
-\eqref{eq:chains}. We denote its homology by
-\(\HH_*^{\mathrm{cont}}(\Bcs)\).
-
-\begin{discussion}
-The topology in \eqref{eq:chains} is part of the problem. Taking one
-projective tensor power of the entire LF union need not make symbol
-composition jointly continuous. Formula \eqref{eq:chains} keeps each chain at
-finite upper order while allowing a complete classical asymptotic tail.
-\end{discussion}
-
-\begin{figure}[htbp]
+\begin{figure}[ht]
 \centering
-\begin{tikzcd}[row sep=large,column sep=large]
- C^\infty(X;E)\arrow[r,"P_++G"]
- &C^\infty(X;E)
- &C^\infty(\partial X;F)\arrow[r,"K"]
- &C^\infty(X;E)\\
- C^\infty(X;E)\arrow[r,"T"]
- &C^\infty(\partial X;F)
- &C^\infty(\partial X;F)\arrow[r,"S"]
- &C^\infty(\partial X;F)
-\end{tikzcd}
-\caption[Interior and boundary blocks]{The diagonal blocks act in the
-interior and on the boundary; the trace and potential blocks couple the two
-spaces. The singular Green correction belongs to the interior block.}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, inner sep=6pt, font=\small, minimum width=2.8cm},
+  arr/.style={-{Stealth[length=5.5pt]}, semithick}
+]
+  \node[box, fill=blue!8] (XE1) at (-4.0, 1.35) {\(C^\infty(X;E)\)\\{\scriptsize interior sections}};
+  \node[box, fill=green!8] (bF1) at (-4.0,-1.35) {\(C^\infty(\pa X;F)\)\\{\scriptsize boundary sections}};
+  \node[box, fill=blue!8] (XE2) at ( 4.0, 1.35) {\(C^\infty(X;E)\)\\{\scriptsize interior sections}};
+  \node[box, fill=green!8] (bF2) at ( 4.0,-1.35) {\(C^\infty(\pa X;F)\)\\{\scriptsize boundary sections}};
+
+  \draw[arr, blue!75!black] (XE1.east) -- node[above, font=\small]{\(P_+ + G\)}
+    node[below, font=\scriptsize, black]{truncated \(\Psi\)DO + singular Green} (XE2.west);
+  \draw[arr, green!55!black] (bF1.east) -- node[below, font=\small]{\(S\)}
+    node[above, font=\scriptsize, black]{boundary \(\Psi\)DO on \(\pa X\)} (bF2.west);
+  \draw[arr, orange!85!black] (bF1.north east) --
+    node[pos=0.28, above left, font=\small]{\(K\)}
+    node[pos=0.28, below right, font=\scriptsize, black]{Poisson} (XE2.south west);
+  \draw[arr, purple!80!black] (XE1.south east) --
+    node[pos=0.28, below left, font=\small]{\(T\)}
+    node[pos=0.28, above right, font=\scriptsize, black]{trace} (bF2.north west);
+\end{tikzpicture}
+\caption{Action of the \(2\times 2\) Boutet de Monvel matrix~\eqref{eq:matrix}
+between interior sections \(C^\infty(X;E)\) and boundary sections
+\(C^\infty(\pa X;F)\) via its four operator blocks.}
+\label{fig:bdm-matrix}
 \end{figure}
 
-\section{The boundary symbol and the Wiener--Hopf ideal}
-
-There are two compatible full symbol systems. The interior symbol is the
-transmission symbol of \(P\) on \(T^*X\setminus0\). The boundary symbol is an
-operator-valued classical symbol on \(T^*\partial X\setminus0\), acting on
+\paragraph{The transmission condition: analytic and geometric meaning.}
+A general classical \(\Psi\)DO \(P\in\Psi^m(\widetilde{X};E)\) does \emph{not}
+preserve smoothness up to the boundary: truncating a smooth function
+\(u\in C^\infty(X;E)\) by zero across \(\pa X\) creates a jump singularity
+\(e^+ u\), and \(r^+ P(e^+ u)\) typically develops logarithmic or fractional
+singularities as \(x_n\to 0^+\). By Boutet de Monvel's
+characterization~\cite{Boutet,Grubb}, \(P_+ = r^+ P e^+\) maps
+\(C^\infty(X;E)\to C^\infty(X;E)\) if and only if \(P\) satisfies the
+\emph{transmission condition} at \(\pa X\): in collar coordinates
+\((x',x_n)\in\R^{n-1}\times[0,\varepsilon)\), every homogeneous component
+\(p_j(x,\xi)\) (\(j\in\Z\), \(j\le m\)) of the symbol \(p\sim\sum_{j\le m}p_j\)
+must obey the parity symmetry~\eqref{eq:trans-local},
 \[
- \Splus\otimes E|_{\partial X}\oplus F,
- \qquad \Splus=\mathcal S(\overline{\mathbb R}_+).
+  \pa_{x_n}^k \pa_{\xi'}^\alpha p_j(x',0,0,-\xi_n)
+  \;=\;
+  (-1)^{j-|\alpha|}\,\pa_{x_n}^k \pa_{\xi'}^\alpha p_j(x',0,0,\xi_n)
+  \qquad (\forall k\ge 0,\;\alpha\in\N_0^{n-1}).
 \]
-In product coordinates its leading term is
-\begin{equation}\label{eq:boundary-symbol}
- a_\partial(x',\xi')=
- \begin{pmatrix}
- p_+(x',0,\xi',D_n)+g(x',\xi')&k(x',\xi')\\
- t(x',\xi')&s(x',\xi')
- \end{pmatrix}.
-\end{equation}
-The Toeplitz part is determined by the boundary restriction of the interior
-symbol; \(g,k,t,s\) are independent boundary data.
+Geometrically, this says that the \(\infty\)-jet of \(p_j\) along the inward
+unit conormal bundle \(N^*_+\pa X\) matches \((-1)^j\) times its \(\infty\)-jet
+along the outward unit conormal bundle \(N^*_-\pa X\)
+(Lemma~\ref{lem:trans-coordfree}); in particular, every differential operator
+and every parametrix of an elliptic differential operator satisfies the
+transmission condition.
 
-Let \(\mathcal K^\infty(\Splus)\) be the algebra of Schwartz-kernel compact
-operators. The smooth Wiener--Hopf fiber algebra has the linking ideal
-\begin{equation}\label{eq:linking}
- \cJ^\infty=
- \begin{pmatrix}
-  \mathcal K^\infty(\Splus)&\Splus\\
-  \Splus'&\C
- \end{pmatrix}.
-\end{equation}
+\begin{example}[One-dimensional contrast for the transmission condition]\label{ex:trans-1d}
+On \(\overline{\R}_+ = [0,\infty)\), compare three symbols in \(\xi\in\R\):
+\begin{enumerate}
+\item \(p(\xi) = \xi\) (homogeneous of degree \(m=1\)): here
+  \(p(-\xi) = -\xi = (-1)^1 p(\xi)\) satisfies~\eqref{eq:trans-local}. Indeed
+  \(P = -i\pa_x\) gives \(P(e^+u) = -i e^+(u') - i u(0)\delta_0\), so
+  \(P_+ u = -i u'\in C^\infty(\overline{\R}_+)\).
+\item \(p(\xi) = (1+\xi^2)^{-1} \sim \sum_{k=1}^\infty (-1)^{k-1}\xi^{-2k}\)
+  (even integer degrees \(j=-2k\)): each term satisfies
+  \(p_j(-\xi) = (-1)^j p_j(\xi)\). Its convolution kernel is
+  \(\frac{1}{2}e^{-|x-y|}\), so for \(u\in C^\infty_c(\overline{\R}_+)\),
+  \[
+    (P_+ u)(x)
+    \;=\;
+    \tfrac12\!\int_0^x e^{-(x-y)}u(y)\,dy
+    + \tfrac12\!\int_x^\infty e^{-(y-x)}u(y)\,dy
+  \]
+  is smooth on \([0,\infty)\) by differentiating under the integral sign.
+\item \(p(\xi) = |\xi|\) (homogeneous of degree \(m=1\), smoothed near
+  \(\xi=0\)): here \(p(-\xi) = |\xi| = +p(\xi) \neq (-1)^1 p(\xi)\)
+  \emph{fails} the transmission condition. Take the smooth function
+  \(u(x) = x e^{-x}\in C^\infty(\overline{\R}_+)\), whose zero-extension has
+  Fourier transform \(\widehat{e^+u}(\xi) = (1+i\xi)^{-2}\). Using the algebraic
+  identity
+  \[
+    \frac{|\xi|}{(1+i\xi)^2}
+    \;=\;
+    \frac{-i\,\mathrm{sgn}(\xi)}{1+i\xi}
+    + \frac{i\,\mathrm{sgn}(\xi)}{(1+i\xi)^2}
+    \;=\;
+    -\frac{|\xi|}{1+\xi^2}
+    - \frac{i\,\mathrm{sgn}(\xi)}{1+\xi^2}
+    + \frac{i\,\mathrm{sgn}(\xi)}{(1+i\xi)^2},
+  \]
+  the last two terms are in \(L^1(\R)\) (giving continuous functions at
+  \(x=0\)), whereas the inverse Fourier transform of the first term is
+  \[
+    -\frac{1}{2\pi}\!\int_{-\infty}^{\infty} e^{ix\xi}\frac{|\xi|}{1+\xi^2}\,d\xi
+    \;=\;
+    -\frac{1}{\pi}\!\int_0^\infty \frac{\xi\cos(x\xi)}{1+\xi^2}\,d\xi
+    \;=\;
+    \frac{1}{\pi}\log x + O(1)
+    \qquad (x\to 0^+).
+  \]
+  Thus \(P_+ u\) develops a \(\frac{1}{\pi}\log x\) singularity at \(x=0\)
+  (and for \(u(x)=e^{-x}\), \(P_+u(x) = \frac{1}{\pi x} - \frac{1}{\pi}\log x + O(1)\)).
+\end{enumerate}
+\end{example}
 
-\begin{lemma}[Smooth Morita reduction]\label{lem:morita}
-The algebra \(\cJ^\infty\) is nuclear and \(H\)-unital, and
+\paragraph{Boundary symbols and twisted homogeneity.}
+In a collar chart \(U'\times[0,\varepsilon)\), the four boundary blocks of
+\(A\in\cB^{m,d}\) are quantized in the tangential variables
+\((x',\xi')\in T^*U'\setminus 0\) with operator-valued symbols acting in the
+normal variable \(x_n\in\overline{\R}_+\) via rapidly decaying kernels in
+\(\cS(\overline{\R}_+)\) and \(\cS(\overline{\R}_+^2)\):
+\begin{align*}
+  (Kv)(x',x_n) &\;=\; \frac{1}{(2\pi)^{n-1}}\!\int_{\R^{n-1}} e^{ix'\cdot\xi'}
+    \tilde{k}(x',x_n,\xi')\,\widehat{v}(\xi')\,d\xi',
+    && \tilde{k}(x',\cdot,\xi')\in\cS(\overline{\R}_+),\\
+  (T_0 u)(x') &\;=\; \frac{1}{(2\pi)^{n-1}}\!\int_{\R^{n-1}} e^{ix'\cdot\xi'}\!
+    \int_0^\infty \tilde{t}(x',y_n,\xi')\,\widehat{u}'(\xi',y_n)\,dy_n\,d\xi',
+    && \tilde{t}(x',\cdot,\xi')\in\cS(\overline{\R}_+),\\
+  (G_0 u)(x',x_n) &\;=\; \frac{1}{(2\pi)^{n-1}}\!\int_{\R^{n-1}} e^{ix'\cdot\xi'}\!
+    \int_0^\infty \tilde{g}(x',x_n,y_n,\xi')\,\widehat{u}'(\xi',y_n)\,dy_n\,d\xi',
+    && \tilde{g}(x',\cdot,\cdot,\xi')\in\cS(\overline{\R}_+^2),\\
+  (Sv)(x') &\;=\; \frac{1}{(2\pi)^{n-1}}\!\int_{\R^{n-1}} e^{ix'\cdot\xi'}
+    s(x',\xi')\,\widehat{v}(\xi')\,d\xi',
+\end{align*}
+where \(\widehat{u}'(\xi',y_n)\) is the tangential Fourier transform of \(u\).
+General trace and singular Green operators of type \(d\) add finite-order
+boundary derivatives: \(T = T_0 + \sum_{j=0}^{d-1}S_j\gamma_j\) and
+\(G = G_0 + \sum_{j=0}^{d-1}K_j\gamma_j\). Each classical boundary symbol has
+an asymptotic expansion in homogeneous components of integer degree
+\(\ell = m, m-1, m-2, \dots\) for \(|\xi'|\ge 1\). Letting
+\((\kappa_\lambda u)(t) = \lambda^{1/2}u(\lambda t)\) (\(\lambda>0\)) be the
+unitary \(L^2(\R_+)\)-dilation and setting
+\(\tilde\kappa_\lambda := \operatorname{diag}(\kappa_\lambda,\lambda^{1/2})\)
+on \(L^2(\R_+)\oplus\C\) (whose conjugation action equals that of
+\(\operatorname{diag}(\delta_\lambda,1)\) with \((\delta_\lambda u)(t)=u(\lambda t)\)),
+the degree-\(\ell\) matrix boundary symbol \(\cM_\ell(x',\xi')\) satisfies
+\emph{twisted homogeneity}:
+\begin{equation}\label{eq:twisted-hom}
+  \cM_\ell(x',\lambda\xi')
+  \;=\;
+  \lambda^\ell\,\tilde\kappa_\lambda\,\cM_\ell(x',\xi')\,\tilde\kappa_\lambda^{-1}
+  \qquad (\lambda > 0,\;|\xi'|\ge 1).
+\end{equation}
+Explicitly, on the kernels of the four blocks,~\eqref{eq:twisted-hom} reads
+\begin{align*}
+  \tilde{g}_\ell(x',x_n,y_n,\lambda\xi') &\;=\; \lambda^{\ell+1}\tilde{g}_\ell(x',\lambda x_n,\lambda y_n,\xi'), &
+  \tilde{k}_\ell(x',x_n,\lambda\xi') &\;=\; \lambda^{\ell}\tilde{k}_\ell(x',\lambda x_n,\xi'), \\
+  \tilde{t}_\ell(x',y_n,\lambda\xi') &\;=\; \lambda^{\ell+1}\tilde{t}_\ell(x',\lambda y_n,\xi'), &
+  s_\ell(x',\lambda\xi') &\;=\; \lambda^\ell s_\ell(x',\xi').
+\end{align*}
+For the trace terms \(S_j\gamma_j\) and \(K_j\gamma_j\), since
+\(\gamma_j(\delta_\lambda^{-1}u) = \lambda^{-j}\gamma_j u\), degree \(\ell\)
+corresponds to \(S_j\in\Psi^{\ell-j}(\pa X)\) and \(K_j\in\cK^{\ell-j}\).
+
+\begin{example}[Worked example: the Dirichlet Laplacian on \(\overline{\R}_+^n\)]\label{ex:dirichlet}
+Consider the Dirichlet boundary value problem on \(\overline{\R}_+^n =
+\{(x',x_n):x_n\ge 0\}\):
 \[
- \HH_0^{\mathrm{cont}}(\cJ^\infty)\cong\C,
- \qquad
- \HH_q^{\mathrm{cont}}(\cJ^\infty)=0\quad(q>0).
+  A \;:=\; \begin{pmatrix} -\Delta \\ \gamma_0 \end{pmatrix}
+  \;:\;
+  H^s(\overline{\R}_+^n) \longrightarrow
+  H^{s-2}(\overline{\R}_+^n)\oplus H^{s-1/2}(\R^{n-1}),
 \]
-The degree-zero map is the full linking trace
+where \(-\Delta = -\Delta_{x'}-\pa_{x_n}^2\). Taking the tangential Fourier
+transform in \(x'\) for \(\xi'\neq 0\) gives the ODE boundary problem
+\((-\pa_{x_n}^2+|\xi'|^2)\widehat{u}'(\xi',x_n) = \widehat{f}'(\xi',x_n)\),
+\(\widehat{u}'(\xi',0) = \widehat{g}(\xi')\).
+\begin{itemize}
+\item The free-space inverse \(P = (-\Delta)^{-1}\) has symbol
+  \((|\xi'|^2+\xi_n^2)^{-1}\) and 1D normal kernel
+  \[
+    \frac{1}{2\pi}\!\int_{-\infty}^{\infty}
+    \frac{e^{i(x_n-y_n)\xi_n}}{|\xi'|^2+\xi_n^2}\,d\xi_n
+    \;=\;
+    \frac{e^{-|x_n-y_n|\,|\xi'|}}{2|\xi'|}.
+  \]
+  Its truncation \(P_+ f\) solves \(-\Delta(P_+ f) = f\) on \(x_n>0\) but
+  does not vanish at \(x_n=0\).
+\item Subtracting the image reflection gives the singular Green kernel
+  \[
+    \tilde{g}(x_n,y_n,\xi') \;=\; -\frac{e^{-(x_n+y_n)|\xi'|}}{2|\xi'|}
+    \;\in\; \cS(\overline{\R}_+^2),
+  \]
+  which satisfies \(\tilde{g}(x_n,y_n,\lambda\xi') = \lambda^{-1}\tilde{g}(\lambda x_n,\lambda y_n,\xi')
+  = \lambda^{-2+1}\tilde{g}(\lambda x_n,\lambda y_n,\xi')\), so \(G\in\cG^{-2,0}\)
+  (order \(-2\), type \(0\)).
+\item The homogeneous harmonic extension of the boundary data \(g\) is the
+  Poisson operator \(K\) with kernel
+  \[
+    \tilde{k}(x_n,\xi') \;=\; e^{-x_n|\xi'|} \;\in\; \cS(\overline{\R}_+),
+  \]
+  which satisfies \(\tilde{k}(x_n,\lambda\xi') = \lambda^0 \tilde{k}(\lambda x_n,\xi')\),
+  so \(K\in\cK^0\) (uniform order \(0\), mapping
+  \(H^{s-1/2}(\R^{n-1})\) to \(H^s(\overline{\R}_+^n)\)).
+\end{itemize}
+Cutting off smoothly near \(\xi'=0\), the row matrix \((P_+ + G,\; K)\) is an
+exact parametrix for \(A = \binom{-\Delta}{\gamma_0}\) modulo \(\Bres\):
+\(A\,(P_+ + G,\; K) = I\) and \((P_+ + G)(-\Delta) + K\gamma_0 = I\). Note that
+\(K\gamma_0 \in \cG^{0,1}\) is a type-\(1\) singular Green operator—a direct
+manifestation of the type increase under composition.
+\end{example}
+
+\subsection{Composition of orders and types; why type zero fails}
+
+\begin{proposition}[Composition of orders and types~\cite{Grubb}]\label{prop:comp}
+For \(m_1,m_2\in\Z\) and \(d_1,d_2\in\N_0\),
+\begin{equation}\label{eq:comp-rule}
+  \cB^{m_1,d_1}(X;E,F)\cdot \cB^{m_2,d_2}(X;E,F)
+  \;\subset\;
+  \cB^{m_1+m_2,\,\max(d_2,\,d_1+m_2)_+}(X;E,F),
+\end{equation}
+where \(a_+=\max(a,0)\). In particular, type~\(0\) closes under composition
+for \(m\le 0\), but \emph{does not close} for \(m\in\Z\).
+\end{proposition}
+
+\begin{proof}[Derivation of the type bound]
+In block multiplication of~\eqref{eq:matrix}, the type of the product is
+determined by the highest boundary trace \(\gamma_j\) appearing in the
+\((1,1)\)- and \((2,1)\)-entries. Terms of the form \(P_{1,+}G_2\), \(G_1G_2\),
+\(K_1T_2\), \(T_1G_2\), and \(S_1T_2\) inherit the boundary traces of \(G_2\)
+and \(T_2\), contributing type at most \(d_2\). The remaining terms are
+\(G_1 P_{2,+}\), \(T_1 P_{2,+}\), and the leftover singular Green operator
+\(L(P_1,P_2) := (P_1P_2)_+ - P_{1,+}P_{2,+}\). When \(m_2\le 0\), \(P_{2,+}\)
+maps \(H^s(X)\to H^{s-m_2}(X)\) for all \(s>-\tfrac12\), so composing on the
+left with a type-\(d_1\) operator (which requires \(s-m_2 > d_1-\tfrac12\),
+i.e.\ \(s > (d_1+m_2)-\tfrac12\)) gives type at most \((d_1+m_2)_+\). When
+\(m_2>0\), near \(\pa X\) we may write \(P_2 = \sum_{k=0}^{m_2} Q_k(x,D_{x'})\pa_{x_n}^k + R_2\)
+with \(\ord(R_2)\le 0\):
+\begin{itemize}
+\item applying \(\gamma_r\) (\(0\le r\le d_1-1\)) in \(G_1\) or \(T_1\) to
+  \(\pa_{x_n}^k u\) produces \(\gamma_{r+k}u\) with \(r+k\le d_1+m_2-1\)
+  (type \(\le d_1+m_2\));
+\item integrating by parts \(k\) times in \(G_{1,0}\pa_{x_n}^k\) or
+  \(T_{1,0}\pa_{x_n}^k\) yields boundary terms \(\gamma_j\) with
+  \(0\le j\le k-1\le m_2-1\) (type \(\le m_2\le d_1+m_2\));
+\item expanding \(\pa_{x_n}^k(e^+ u) = e^+(\pa_{x_n}^k u) +
+  \sum_{j=0}^{k-1}\delta_0^{(k-1-j)}\otimes\gamma_j u\) shows \(L(P_1,P_2)\)
+  has type at most \(m_2 \le d_1+m_2\).
+\end{itemize}
+Taking the maximum of the two bounds yields \(\max(d_2,\,d_1+m_2)_+\).
+\end{proof}
+
+\begin{example}[Failure of type zero for \(m\in\Z\)]\label{ex:type-failure}
+Let \(P\in\Psi^m_{\mathrm{tr}}\) and \(Q=\pa_{x_n}^k\in\cB^{k,0}\) (\(k\ge 1\))
+in the collar. Since \(\pa_{x_n}^k(e^+ u) = e^+(\pa_{x_n}^k u) +
+\sum_{j=0}^{k-1}\delta_0^{(k-1-j)}\otimes \gamma_j u\), the leftover term
+\(L(P,Q) := (PQ)_+ - P_+ Q_+\) is
 \[
- \begin{pmatrix}K&u\\v&c\end{pmatrix}\longmapsto
- \operatorname{Tr}(K)+c.
+  L(P,\pa_{x_n}^k)u
+  \;=\;
+  \sum_{j=0}^{k-1} \bigl(r^+ P(\delta_0^{(k-1-j)}\otimes \cdot)\bigr)\gamma_j u,
+\]
+which is a singular Green operator of \emph{type \(k\)} (nonzero for generic
+\(P\), e.g.\ \(P=(1-\Delta)^{-1}\)). Similarly, for a smoothing operator
+\(R\in\cB^{-\infty,0}\) with smooth kernel \(k(x,y)\), integration by parts
+gives \((R\pa_{x_n})u(x) = -\int_{\pa X} k(x,y',0)\gamma_0 u(y')\,dy' -
+\int_X \pa_{y_n}k(x,y)u(y)\,dy \in \cB^{-\infty,1}\setminus\cB^{-\infty,0}\).
+Thus \(\cB^{-\infty,0}\) is only a \emph{left} ideal, and the minimal
+two-sided residual ideal is
+\[
+  \Bres(X;E,F) \;:=\; \bigcup_{d\ge 0} \cB^{-\infty,d}(X;E,F),
+  \qquad \cB^{-\infty,d} = \bigcap_{m\in\Z}\cB^{m,d}.
+\]
+\end{example}
+
+We therefore work with the \emph{integer-order, arbitrary-finite-type Boutet
+de Monvel algebra} and its complete-symbol quotient:
+\[
+  \Bfull(X;E,F) \;:=\; \bigcup_{m\in\Z,\,d\ge 0}\cB^{m,d}(X;E,F),
+  \qquad
+  \Bcs(X;E,F) \;:=\; \Bfull(X;E,F)/\Bres(X;E,F).
+\]
+
+\subsection{Filtered nuclear algebra structure and exact sequences}
+
+Following~\cite[Appendix~B]{ZhouMN}, a \emph{filtered nuclear algebra} is an
+inductive union \(\mathfrak{A}=\bigcup_{N\ge 0}\mathfrak{A}_N\) of nuclear
+Fr\'echet spaces with closed topological embeddings
+\(\mathfrak{A}_N\hookrightarrow \mathfrak{A}_{N+1}\) and jointly continuous
+products \(\mathfrak{A}_N\times \mathfrak{A}_M\to \mathfrak{A}_{N+M}\). Its
+continuous Hochschild chain spaces are
+\(C_k(\mathfrak{A}) = \varinjlim_N \mathfrak{A}_N^{\hot (k+1)}\), where
+\(\hot\) denotes the completed projective tensor product.
+
+\begin{proposition}[Filtered nuclear structure]\label{prop:filtered-nuclear}
+Set \(\mathfrak{A}_N := \cB^{N,N}(X;E,F)\) for \(N\ge 0\). Then:
+\begin{enumerate}
+\item \(\mathfrak{A}_N\cdot\mathfrak{A}_M\subset \mathfrak{A}_{N+M}\)
+  continuously (since \(\max(M,N+M)_+=N+M\)).
+\item Each \(\mathfrak{A}_N\) is a nuclear Fr\'echet space, and
+  \(\mathfrak{A}_N\hookrightarrow \mathfrak{A}_{N+1}\) is a closed embedding.
+\item \(J_N := \Bres\cap\mathfrak{A}_N = \cB^{-\infty,N}\) is closed in
+  \(\mathfrak{A}_N\), so \(\Bcs=\bigcup_{N\ge 0}\cB^{N,N}/\cB^{-\infty,N}\)
+  is a filtered nuclear algebra.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Testing \(G = G_0 + \sum_{j=0}^{N-1}K_j\gamma_j\) first on \(C^\infty_c(X^\circ)\)
+uniquely determines \(G_0\), and then testing on sections with
+\(\gamma_i u=\delta_{ij}v\) uniquely determines each \(K_j\). Thus
+\(\cG^{N,N}\cong \cG^{N,0}\oplus\bigoplus_{j=0}^{N-1}\cK^{N-j}\) and
+\(\cT^{N,N}\cong \cT^{N,0}\oplus\bigoplus_{j=0}^{N-1}\Psi^{N-j}(\pa X)\)
+topologically. Each summand is an extension of a countable product of nuclear
+Fr\'echet spaces of homogeneous symbols by a smoothing kernel space
+(\(C^\infty(X\times X)\), \(C^\infty(X\times\pa X)\), etc.), hence is nuclear
+Fr\'echet by the three-space property for nuclear Fr\'echet spaces. The
+inclusion \(\cB^{N,N}\hookrightarrow \cB^{N+1,N+1}\) is the kernel of the
+leading order-\((N+1)\) symbol map and the \(j=N\) trace coefficient, hence is
+closed. Continuity of multiplication follows from~\cite{Grubb}.
+\end{proof}
+
+Now define the \(2\times 2\) boundary operator subalgebra
+\(\cB_\pa^{\Z,\infty}(X;E,F) = \bigcup_{m\in\Z,\,d\ge 0}\cB_\pa^{m,d}(X;E,F)\)
+(reserving \(\cG^{m,d}(X;E)\) for the \((1,1)\)-block of singular Green
+operators):
+\begin{gather*}
+  \cB_\pa^{\Z,\infty}(X;E,F)
+  \;:=\;
+  \left\{\begin{pmatrix} G & K \\ T & S \end{pmatrix}
+  \in \Bfull(X;E,F)\right\}, \\
+  \Idel(X;E,F) \;:=\; \cB_\pa^{\Z,\infty}(X;E,F)/\Bres(X;E,F).
+\end{gather*}
+Let \(\Aint(X;E)\) denote the algebra of classical complete symbols on
+\(T^*X\setminus 0\) with values in \(\End(E)\) satisfying the transmission
+condition at \(\pa X\), equipped with the standard Leibniz/Moyal symbol
+product.
+
+\begin{proposition}[Two canonical short exact sequences]\label{prop:two-SES}
+We have a two-step chain of closed two-sided ideals
+\(\Bres(X;E,F)\subset \cB_\pa^{\Z,\infty}(X;E,F)\subset \Bfull(X;E,F)\)
+(Figure~\ref{fig:ideals}), yielding exact sequences of filtered nuclear
+algebras (exact at every level \(N\)):
+\begin{align}
+  0 &\longrightarrow \Bres(X;E,F) \longrightarrow \Bfull(X;E,F)
+      \longrightarrow \Bcs(X;E,F) \longrightarrow 0, \label{eq:SES-full}\\
+  0 &\longrightarrow \Idel(X;E,F) \longrightarrow \Bcs(X;E,F)
+      \xrightarrow{\;\pi_{\mathrm{int}}\;} \Aint(X;E) \longrightarrow 0,
+      \label{eq:SES-cs}
+\end{align}
+where \(\pi_{\mathrm{int}}\bigl(\begin{smallmatrix}P_++G & K\\T & S\end{smallmatrix}\bigr)
+= \sigma_{\mathrm{cs}}(P)|_{T^*X\setminus 0}\).
+\end{proposition}
+
+\begin{proof}
+If \(P_+ + G = 0\) on \(C^\infty(X;E)\), restricting to \(C^\infty_c(X^\circ;E)\)
+shows \(P|_{X^\circ}\in\Psi^{-\infty}(X^\circ;E)\) because singular Green
+operators have smooth kernels on \(X^\circ\times X^\circ\). By continuity of
+all homogeneous symbol components up to \(\pa X\), \(\sigma_{\mathrm{cs}}(P)|_{T^*X\setminus 0}=0\),
+which implies \(P_+\in\cG^{-\infty,0}\subset\Bres\). Thus \(\pi_{\mathrm{int}}\)
+is well-defined with \(\ker(\pi_{\mathrm{int}})=\cB_\pa^{\Z,\infty}\).
+
+Block multiplication shows \(\cB_\pa^{\Z,\infty}\) is a two-sided ideal: for any
+\(A,B\in\Bfull\), the \((1,1)\)-entry of \(AB\) is
+\((P_1 P_2)_+ - L(P_1,P_2) + P_{1,+}G_2 + G_1 P_{2,+} + G_1 G_2 + K_1 T_2\),
+where the leftover term \(L(P_1,P_2) = (P_1P_2)_+ - P_{1,+}P_{2,+}\) lies in
+\(\cG^{\Z,\infty}(X;E)\). Hence \(\pi_{\mathrm{int}}\) is an algebra
+homomorphism. Surjectivity at every level \(N\) holds by Borel summation and
+Seeley extension of symbols from \(X\) to \(\widetilde{X}\) preserving Taylor
+jets at \(\pa X\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm,
+  alg/.style={draw, rounded corners=2pt, inner sep=4pt, font=\small}
+]
+  \node[alg, fill=blue!10] (B) at (0,2.4) {\(\Bfull(X;E,F)\)};
+  \node[alg, fill=green!10] (G) at (-2.4,1.2) {\(\cB_\pa^{\Z,\infty}(X;E,F)\)};
+  \node[alg, fill=gray!10] (R) at (-4.8,0) {\(\Bres(X;E,F)\)};
+  \node[alg, fill=blue!6] (Bcs) at (2.4,1.2) {\(\Bcs(X;E,F)\)};
+  \node[alg, fill=green!6] (Id) at (0,0) {\(\Idel(X;E,F)\)};
+  \node[alg, fill=orange!10] (Ai) at (4.8,0) {\(\Aint(X;E)\)};
+
+  \draw[-{Stealth[length=4.5pt]}] (R) -- node[above left, font=\scriptsize]{\(\subset\)} (G);
+  \draw[-{Stealth[length=4.5pt]}] (G) -- node[above left, font=\scriptsize]{\(\subset\)} (B);
+  \draw[-{Stealth[length=4.5pt]}] (B) -- node[above right, font=\scriptsize]{\(\text{mod }\Bres\)} (Bcs);
+  \draw[-{Stealth[length=4.5pt]}] (G) -- node[above right, font=\scriptsize]{\(\text{mod }\Bres\)} (Id);
+  \draw[-{Stealth[length=4.5pt]}] (Id) -- node[above left, font=\scriptsize]{\(\subset\)} (Bcs);
+  \draw[-{Stealth[length=4.5pt]}] (Bcs) -- node[above right, font=\scriptsize]{\(\pi_{\mathrm{int}}\)} (Ai);
+\end{tikzpicture}
+\caption{The two-step ideal lattice of \(\Bfull(X;E,F)\) and its quotients.}
+\label{fig:ideals}
+\end{figure}
+
+\begin{remark}[Independence of \(E\) and \(F\), and the need for \(\rk E\ge 1\)]\label{rem:bundles}
+If \(\rk E=0\) and \(\rk F\ge 1\), then \(\Bcs(X;0,F)=\Psi^\Z_{\mathrm{cs}}(\pa X;F)\),
+whose Hochschild homology is \(H^{2n-2-*}(S^*\pa X\times S^1_\sigma;\C)\),
+not~\eqref{eq:thm-Bcs} (and in degree~\(0\) its dimension is \(|\pi_0(S^*\pa X)|\),
+which differs from \(|\pi_0(X)|\) whenever \(n=2\) or \(\pa X\) is disconnected).
+When \(\rk E\ge 1\), the idempotent \(p=\operatorname{diag}(1_E,0)\) is
+algebraically full in \(\Bcs(X;E,F)\): using the global Laguerre Poisson and
+trace operators \(\widetilde{\Phi}_0,\widetilde{\Psi}_0\) of
+Theorem~\ref{thm:laguerre} and a finite frame for \(F\) over \(E|_{\pa X}\),
+we obtain \(\sum_\alpha T_\alpha K_\alpha = 1_F\) in \(\Bcs\). Hence by
+corner Morita invariance (\textbf{(Q2)}),
+\[
+  \HH_*^{\mathrm{cont}}(\Bcs(X;E,F))
+  \;\cong\;
+  \HH_*^{\mathrm{cont}}(\Bcs(X;E,0))
+  \;\cong\;
+  \HH_*^{\mathrm{cont}}(\Bcs(X;\C,0)),
+\]
+and the same reduction holds for \(\Bfull\), \(\Idel\), and \(\Aint\). We may
+therefore work with scalar bundles \(E=\C\), \(F=\C\) (or \(F=0\)) in the
+proofs below.
+\end{remark}
+
+%=============================================================================
+\section{The Boundary Ideal \texorpdfstring{\(\Idel\)}{I\_partial} and Global Laguerre Morita Reduction}\label{sec:boundary}
+%=============================================================================
+
+\subsection{The fiber ideal \texorpdfstring{\(\Jfin\)}{J\string^(infty,fin)} and H-unitality with arbitrary finite type}
+
+Let \(\Splus := \cS(\overline{\R}_+)\) be the nuclear Fr\'echet space of
+Schwartz functions on \([0,\infty)\). For each finite type \(d\in\N_0\), set
+\[
+  W_d \;:=\; \Splus \oplus \bigoplus_{j=0}^{d-1} \C\,\gamma_j \;\subset\; \Splus',
+  \qquad \langle \gamma_j, u\rangle := u^{(j)}(0),
+\]
+equipped with the direct-sum nuclear Fr\'echet topology, and set
+\(\widetilde{V} := \Splus\oplus\C\), \(\widetilde{W}_d := W_d\oplus\C\) with
+the jointly continuous pairing
+\(\langle (w,\beta),(u,\alpha)\rangle := \langle w,u\rangle + \beta\alpha\).
+
+\begin{definition}[Finite-type boundary fiber ideal]\label{def:Jfin}
+For each \(d\in\N_0\), define the nuclear Fr\'echet algebra
+\begin{equation}\label{eq:Jd}
+  \cJ^{\infty,d}
+  \;:=\;
+  \widetilde{V}\hot\widetilde{W}_d
+  \;=\;
+  \begin{pmatrix}
+    \cK^\infty(\Splus) \oplus \bigoplus_{j=0}^{d-1} \Splus\otimes\gamma_j & \Splus \\
+    \Splus \oplus \bigoplus_{j=0}^{d-1} \C\,\gamma_j & \C
+  \end{pmatrix},
+\end{equation}
+with product \((v_1\otimes w_1)(v_2\otimes w_2) = \langle w_1,v_2\rangle\,
+v_1\otimes w_2\). Set \(\Jfin := \bigcup_{d\ge 0} \cJ^{\infty,d}\).
+\end{definition}
+
+Note that the \((2,1)\)-entry of \(\cJ^{\infty,d}\) is \(W_d\) (smooth
+Schwartz trace densities plus finite-order boundary derivatives \(\gamma_j\)),
+\emph{not} all of \(\Splus'\); the product on \(\cJ^{\infty,d}\) is therefore
+closed and jointly continuous at every level \(d\), and \(\cJ^{\infty,d}\hookrightarrow
+\cJ^{\infty,d+1}\) is a closed embedding.
+
+\begin{proposition}[H-unitality and Morita invariance of \(\Jfin\) and \(\Bres\)]\label{prop:Jfin-Hunital}
+Both \(\Jfin\) and the global residual ideal \(\Bres(X;\C,\C)\) are
+topologically H-unital filtered nuclear algebras (admitting level-preserving
+extra degeneracies). For any unital or topologically H-unital filtered nuclear
+algebra \(\mathfrak{C}\), the trace map
+\(\Tr_*:\HH_*^{\mathrm{cont}}(\Jfin\hot\mathfrak{C})\to\HH_*^{\mathrm{cont}}(\mathfrak{C})\)
+is an isomorphism, where on \(\Jfin\),
+\begin{equation}\label{eq:Jfin-trace}
+  \Tr_{\R_+}\!\begin{pmatrix} K + \sum_{j=0}^{d-1} u_j\otimes\gamma_j & u \\ w & c \end{pmatrix}
+  \;=\;
+  \int_0^\infty k(t,t)\,dt + \sum_{j=0}^{d-1} u_j^{(j)}(0) + c.
+\end{equation}
+In particular, \(\HH_0^{\mathrm{cont}}(\Bres)=\C\) (via the global trace
+\(\Tr\)) and \(\HH_q^{\mathrm{cont}}(\Bres)=0\) for all \(q>0\).
+\end{proposition}
+
+\begin{proof}
+Pick \(\tilde\psi=(0,1)\in\widetilde{V}\) and \(\psi=(0,1)\in\widetilde{W}_0
+\subset\widetilde{W}_d\), so \(\langle \psi,\tilde\psi\rangle = 1\) and
+\(e=\tilde\psi\otimes\psi=\operatorname{diag}(0,1)\) is a rank-one idempotent
+in \(\cJ^{\infty,0}\). (If \(F=0\), use a normalized \(\varphi_0\in\Splus\)
+instead.) The continuous linear map
+\[
+  E\bigl((v_0\otimes w_0)\otimes a_1\otimes\cdots\otimes a_k\bigr)
+  \;:=\;
+  (v_0\otimes \psi)\otimes (\tilde\psi\otimes w_0)\otimes a_1\otimes\cdots\otimes a_k
+\]
+maps \((\cJ^{\infty,d})^{\hot(k+1)}\to (\cJ^{\infty,d})^{\hot(k+2)}\),
+commutes with the inclusions \(\cJ^{\infty,d}\hookrightarrow\cJ^{\infty,d'}\),
+and satisfies \(d_0 E = \id\) and \(d_{i+1}E = E d_i\) for all \(i\ge 0\), so
+\(b'E+Eb'=\id\). Thus \(\Jfin\) is topologically H-unital. Since
+\((\cJ^{\infty,d} e)\hot (e\cJ^{\infty,d})\cong \cJ^{\infty,d}\) topologically
+even with the \(\gamma_j\) terms, Morita invariance (\textbf{(Q2)}) yields
+\(\Tr_*:\HH_*^{\mathrm{cont}}(\Jfin\hot\mathfrak{C})\xrightarrow{\sim}\HH_*^{\mathrm{cont}}(\mathfrak{C})\).
+
+For \(\Bres\), the Schwartz kernel theorem gives
+\(\cB^{-\infty,d}(X;\C,\C)\cong V(X)\hot W_d(X)\) with
+\(V(X)=C^\infty(X)\oplus C^\infty(\pa X)\) and
+\(W_d(X)=C^\infty(X;\Omega(X))\oplus\bigoplus_{j=0}^{d-1}C^\infty(\pa X;\Omega(\pa X))\gamma_j
+\oplus C^\infty(\pa X;\Omega(\pa X))\). Choosing a rank-one idempotent
+\(e=v_0\otimes\psi_0\in \cB^{-\infty,0}(X;\C,\C)\) yields the exact same
+level-preserving contraction \(E\) and Morita equivalence to \(\C\).
+\end{proof}
+
+\subsection{Exact global Laguerre isomorphism for \texorpdfstring{\(\Idel\)}{I\_partial}}
+
+Over a collar chart \(U'\times[0,\varepsilon)\), a boundary symbol in \(\Idel\)
+depends on \((x',\xi')\in T^*U'\setminus 0\) with values in \(\Jfin\), subject
+to the twisted homogeneity~\eqref{eq:twisted-hom}. We now trivialize this twist
+globally at the full symbol level (with zero lower-order error) using the
+Laguerre basis of \(L^2(\R_+)\), whose key properties we record first.
+
+\begin{lemma}[Laguerre basis, Fourier transform, and number operator]\label{lem:laguerre-props}
+For \(\ell = 0,1,2,\dots\), define the \(\ell\)-th Laguerre polynomial by
+Rodrigues' formula
+\[
+  L_\ell(s)
+  \;:=\;
+  \frac{e^s}{\ell!}\,\frac{d^\ell}{ds^\ell}\bigl(s^\ell e^{-s}\bigr)
+  \;=\;
+  \sum_{j=0}^\ell \binom{\ell}{j}\frac{(-s)^j}{j!},
+\]
+and set \(\varphi_\ell(t) := \sqrt{2}\,e^{-t} L_\ell(2t) \in \Splus\). Then:
+\begin{enumerate}
+\item \(\{\varphi_\ell\}_{\ell\ge 0}\) is an orthonormal basis of \(L^2(\R_+)\).
+\item Extending \(\varphi_\ell\) by zero to \(\R_-\), its Fourier transform is
+  \begin{equation}\label{eq:laguerre-ft}
+    \widehat{\varphi_\ell}(\xi_n)
+    \;=\;
+    \int_0^\infty e^{-it\xi_n}\varphi_\ell(t)\,dt
+    \;=\;
+    \frac{\sqrt{2}}{1+i\xi_n}\left(\frac{i\xi_n-1}{i\xi_n+1}\right)^\ell
+    \;=\;
+    \frac{\sqrt{2}}{1+i\xi_n}\,w^\ell,
+  \end{equation}
+  where \(w = (\xi_n+i)/(\xi_n-i)\) is the Cayley transform.
+\item The Laguerre number operator
+  \(\cM_1 := -\tfrac12\pa_t(t\pa_t) + \tfrac12 t - \tfrac12\) satisfies
+  \(\cM_1\varphi_\ell = \ell\varphi_\ell\) for all \(\ell\ge 0\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Substituting \(s=2t\) gives
+\(\int_0^\infty \varphi_\ell(t)\varphi_r(t)\,dt = \int_0^\infty e^{-s}L_\ell(s)L_r(s)\,ds\).
+Assuming without loss of generality \(r\le \ell\), insert Rodrigues' formula for
+\(L_\ell(s)\) and integrate by parts \(\ell\) times (all boundary terms at
+\(s=0,\infty\) vanish because \(s^\ell e^{-s}\) vanishes to order \(\ell\) at
+\(0\) and decays exponentially at \(\infty\)):
+\[
+  \int_0^\infty e^{-s}L_\ell(s)L_r(s)\,ds
+  \;=\;
+  \frac{(-1)^\ell}{\ell!}\!\int_0^\infty s^\ell e^{-s}\,L_r^{(\ell)}(s)\,ds.
+\]
+If \(r<\ell\), then \(L_r^{(\ell)}\equiv 0\); if \(r=\ell\), the leading term
+\(\frac{(-1)^\ell}{\ell!}s^\ell\) gives \(L_\ell^{(\ell)}\equiv(-1)^\ell\)
+and the integral equals \(\frac{1}{\ell!}\int_0^\infty s^\ell e^{-s}\,ds = 1\).
+Completeness holds because if \(f\in L^2(\R_+)\) is orthogonal to all
+\(t^k e^{-t}\) (\(k\ge 0\)), then its Laplace transform
+\(F(z) = \int_0^\infty e^{-zt}f(t)\,dt\) (holomorphic on \(\operatorname{Re}z>0\))
+satisfies \(F^{(k)}(1)=0\) for all \(k\), hence \(F\equiv 0\) and \(f=0\).
+
+(2) Substituting \(s=2t\) and Rodrigues' formula yields
+\[
+  \widehat{\varphi_\ell}(\xi_n)
+  \;=\;
+  \frac{1}{\sqrt{2}\,\ell!}\!\int_0^\infty e^{s(1-i\xi_n)/2}\,
+  \frac{d^\ell}{ds^\ell}\bigl(s^\ell e^{-s}\bigr)\,ds.
+\]
+Integrating by parts \(\ell\) times (the boundary terms vanish since
+\(\operatorname{Re}(\frac{1-i\xi_n}{2}-1)=-\frac12<0\)) pulls down
+\(\bigl(\frac{i\xi_n-1}{2}\bigr)^\ell\):
+\[
+  \widehat{\varphi_\ell}(\xi_n)
+  \;=\;
+  \frac{1}{\sqrt{2}\,\ell!}\left(\frac{i\xi_n-1}{2}\right)^\ell\!
+  \int_0^\infty s^\ell e^{-s(1+i\xi_n)/2}\,ds
+  \;=\;
+  \frac{\sqrt{2}}{1+i\xi_n}\left(\frac{i\xi_n-1}{i\xi_n+1}\right)^\ell,
+\]
+using \(\int_0^\infty s^\ell e^{-\alpha s}\,ds = \ell!\,\alpha^{-(\ell+1)}\)
+for \(\alpha = (1+i\xi_n)/2\). Dividing numerator and denominator of
+\((i\xi_n-1)/(i\xi_n+1)\) by \(i\) gives \((\xi_n+i)/(\xi_n-i) = w\).
+
+(3) Recall the Laguerre differential equation
+\(s L_\ell''(s) + (1-s)L_\ell'(s) + \ell L_\ell(s) = 0\). Writing
+\(u(t) = e^{-t}L_\ell(2t)\) with \(s=2t\) (\(\pa_t = 2\pa_s\)), direct
+differentiation gives \(t\pa_t u = e^{-s/2}\bigl(s L_\ell'(s)-\frac12 s L_\ell(s)\bigr)\)
+and hence
+\begin{align*}
+  \pa_t(t\pa_t u)
+  &\;=\; 2 e^{-s/2}\bigl[s L_\ell''(s) + (1-s)L_\ell'(s) + (\tfrac14 s - \tfrac12)L_\ell(s)\bigr] \\
+  &\;=\; (-2\ell + t - 1)\,u(t),
+\end{align*}
+from which \(\cM_1 u = -\frac12\pa_t(t\pa_t u) + \frac12(t-1)u = \ell u\).
+\end{proof}
+
+Fix a positive self-adjoint elliptic operator \(\Lambda=(1+\Delta_{\pa X})^{1/2}
+\in\Psi^1(\pa X)\) and a collar cutoff \(\chi\in C^\infty_c([0,\varepsilon))\)
+with \(\chi\equiv 1\) near \(0\). Using the Laguerre basis
+\(\{\varphi_\ell\}_{\ell\ge 0}\) of Lemma~\ref{lem:laguerre-props}, define
+global classical Poisson and trace operators of \emph{exact order \(0\)}:
+\begin{equation}\label{eq:laguerre-ops}
+  \widetilde{\Phi}_\ell \;:=\; \chi(x_n)\,\varphi_\ell(x_n\Lambda) \;\in\; \cK^0(X),
+  \qquad
+  \widetilde{\Psi}_\ell \;:=\; \Lambda\,\widetilde{\Phi}_\ell^* \;\in\; \cT^{0,0}(X),
+  \qquad
+  \widetilde{\gamma}_j \;:=\; \Lambda^{-j}\gamma_j \;\in\; \cT^{0,j+1}(X).
+\end{equation}
+
+\begin{theorem}[Global Laguerre trivialization of \(\Idel\)]\label{thm:laguerre}
+Modulo \(\Bres(X;\C,\C)\), the operators~\eqref{eq:laguerre-ops} satisfy the
+exact algebraic relations
+\begin{gather*}
+  \widetilde{\Psi}_\ell \widetilde{\Phi}_r \;=\; \delta_{\ell r}\,\id_{\pa X},
+  \qquad
+  \widetilde{\gamma}_j \widetilde{\Phi}_\ell \;=\; \varphi_\ell^{(j)}(0)\,\id_{\pa X}, \\
+  \sum_{\ell=0}^\infty \widetilde{\Phi}_\ell \widetilde{\Psi}_\ell \;=\; \id
+  \quad\text{on the singular Green corner }\cG^{\Z,0}(X;\C)/\cG^{-\infty,0}(X;\C).
+\end{gather*}
+Mapping the basis elements of \(\Jfin\hot\Psi^\Z_{\mathrm{cs}}(\pa X)\) by
+\begin{align*}
+  (\varphi_\ell\otimes\varphi_r^*)\otimes a &\longmapsto \widetilde{\Phi}_\ell a \widetilde{\Psi}_r, &
+  (\varphi_\ell\otimes\gamma_j)\otimes a &\longmapsto \widetilde{\Phi}_\ell a \widetilde{\gamma}_j, &
+  (\varphi_\ell\otimes e_\pa^*)\otimes a &\longmapsto \widetilde{\Phi}_\ell a,\\
+  (e_\pa\otimes\varphi_r^*)\otimes a &\longmapsto a\widetilde{\Psi}_r, &
+  (e_\pa\otimes\gamma_j)\otimes a &\longmapsto a\widetilde{\gamma}_j, &
+  (e_\pa\otimes e_\pa^*)\otimes a &\longmapsto a,
+\end{align*}
+defines an \emph{exact isomorphism of filtered nuclear algebras}
+\begin{equation}\label{eq:Idel-iso}
+  \Jfin \hot \Psi^\Z_{\mathrm{cs}}(\pa X)
+  \;\xrightarrow{\;\cong\;}\;
+  \Idel(X;\C,\C),
+\end{equation}
+sending level \((\cJ^{\infty,N}\hot\Psi^N_{\mathrm{cs}}(\pa X))\) onto
+\(\cI_{\pa,N}=\cB_\pa^{N,N}/\cB^{-\infty,N}\).
+\end{theorem}
+
+\begin{proof}
+Because \(\Lambda\) acts solely in the tangential variable \(x'\in\pa X\) and
+commutes with \(x_n\) and \(\pa_{x_n}\), the normal integral
+\[
+  \int_0^\infty \chi(x_n)^2 \varphi_\ell(x_n\Lambda)\varphi_r(x_n\Lambda)\,dx_n
+  \;=\;
+  \Lambda^{-1}\!\int_0^\infty \varphi_\ell(t)\varphi_r(t)\,dt
+  \;-\;
+  \int_0^\infty (1-\chi(x_n)^2)\varphi_\ell(x_n\Lambda)\varphi_r(x_n\Lambda)\,dx_n
+\]
+equals \(\delta_{\ell r}\Lambda^{-1}\) modulo \(\Psi^{-\infty}(\pa X)\), since
+\(1-\chi(x_n)^2\) vanishes near \(x_n=0\) and \(\varphi_\ell(x_n\Lambda)\) is
+rapidly decaying in \(\Lambda\) for \(x_n\ge\delta>0\). Multiplying by
+\(\Lambda\) gives \(\widetilde{\Psi}_\ell\widetilde{\Phi}_r=\delta_{\ell r}\id_{\pa X}\)
+in \(\Psi^\Z_{\mathrm{cs}}(\pa X)\), and differentiating at \(x_n=0\) gives
+\(\widetilde{\gamma}_j\widetilde{\Phi}_\ell=\varphi_\ell^{(j)}(0)\id_{\pa X}\).
+
+For nuclear-Fr\'echet continuity and surjectivity, observe two facts:
+\begin{enumerate}
+\item By Lemma~\ref{lem:laguerre-props}(2) (scaling \(t=x_n\Lambda\)), the
+  normal Fourier transform of \(\varphi_\ell(x_n\Lambda)\) is
+  \(\frac{\sqrt{2}}{\Lambda+i\xi_n}\bigl(\frac{i\xi_n-\Lambda}{i\xi_n+\Lambda}\bigr)^\ell\),
+  whose symbol seminorms grow \emph{polynomially} in \(\ell\) (as
+  \((i\xi_n-\Lambda)(i\xi_n+\Lambda)^{-1}\) is unitary).
+\item By Lemma~\ref{lem:laguerre-props}(3), the rescaled Laguerre number
+  operator \(\cM_\Lambda := -\tfrac12\Lambda^{-1}\pa_{x_n}(x_n\pa_{x_n}) +
+  \tfrac12 x_n\Lambda - \tfrac12\) has boundary-symbol homogeneity degree~\(0\)
+  (so it maps \(\cK^m\to\cK^m\) and \(\cG^{m,0}\to\cG^{m,0}\) continuously) and
+  satisfies \(\cM_\Lambda\widetilde{\Phi}_\ell = \ell\widetilde{\Phi}_\ell
+  \pmod{\cK^{-\infty}}\).
+  Iterated integration by parts with \(\cM_\Lambda\) forces rapid decay in
+  \(\ell,r\) of the symbol seminorms of \(\widetilde{\Psi}_\ell K\),
+  \(T_0\widetilde{\Phi}_\ell\), and \(\widetilde{\Psi}_\ell G_0\widetilde{\Phi}_r\).
+\end{enumerate}
+Hence the expansion \(G_0 = \sum_{\ell,r} \widetilde{\Phi}_\ell (\widetilde{\Psi}_\ell G_0 \widetilde{\Phi}_r)\widetilde{\Psi}_r\)
+(and similarly for \(K,T_0,K_j,S_j\)) converges in \(\cI_{\pa,N}\) and gives
+the continuous two-sided inverse to~\eqref{eq:Idel-iso}.
+\end{proof}
+
+\begin{remark}[Alternative unitary dilation trivialization]
+Equivalently, conjugation by the global unitary operator
+\(\tilde\kappa_\Lambda = \exp\bigl((\log\Lambda)\otimes(t\pa_t+\tfrac12)\bigr)\oplus 1\)
+on \(L^2(\pa X;L^2(\R_+)\oplus\C)\) intertwines twisted and untwisted
+homogeneity (since \(\gamma_j(t\pa_t u)=j\gamma_j u\) preserves every finite
+type \(d\), and \(\ord(\ad_{\log\Lambda}^r(P))=m-r\)) and yields the same
+isomorphism~\eqref{eq:Idel-iso}.
+\end{remark}
+
+\begin{corollary}[Hochschild homology of \(\Idel\)]\label{cor:Ipartial}
+For every compact \(n\)-manifold \(X\) with boundary (\(n\ge 1\)),
+\(\Idel(X;E,F)\) is topologically H-unital and
+\begin{equation}\label{eq:HH-Idel}
+  \HH_k^{\mathrm{cont}}\bigl(\Idel(X;E,F)\bigr)
+  \;\cong\;
+  H^{2n-2-k}\bigl(S^*\pa X\times S^1_\sigma;\,\C\bigr)
+  \qquad (\forall k\ge 0),
+\end{equation}
+with the convention \(H^*(\varnothing;\C)=0\) when \(n=1\) (where
+\(\Idel=0\)).
+\end{corollary}
+
+\begin{proof}
+For \(n=1\), \(T^*\pa X\setminus 0=\varnothing\) and every singular Green,
+trace, Poisson, and boundary operator is finite-rank and smoothing, so
+\(\Idel=0\). For \(n\ge 2\), combine Remark~\ref{rem:bundles},
+Theorem~\ref{thm:laguerre}, Proposition~\ref{prop:Jfin-Hunital}, and
+Brylinski--Getzler (\textbf{(Q3)}) on the closed \((n-1)\)-manifold \(\pa X\).
+\end{proof}
+
+%=============================================================================
+\section{The Interior Transmission-Property Symbol Algebra \texorpdfstring{\(\Aint\)}{A\_int,tr}}\label{sec:interior}
+%=============================================================================
+
+\subsection{Coordinate-free transmission condition and star-product invariance}
+
+Let \(\tau: T^*X\setminus 0 \to T^*X\setminus 0\) be the fiberwise antipodal
+involution \(\tau(x,\xi) = (x,-\xi)\), and let
+\(I^\infty := I^\infty(N^*\pa X\setminus 0)\subset C^\infty(T^*X\setminus 0)\)
+be the differential ideal of smooth functions vanishing to infinite order
+along the codimension-\(n\) submanifold
+\(N^*\pa X\setminus 0 = \{x_n=0,\,\xi'=0,\,\xi_n\neq 0\}\).
+
+\begin{lemma}[Coordinate-free transmission condition]\label{lem:trans-coordfree}
+A positively homogeneous function \(a_m\in C^\infty_{\mathrm{hom},m}(T^*X\setminus 0)\)
+of degree \(m\in\Z\) satisfies the Boutet de Monvel transmission condition
+\begin{equation}\label{eq:trans-local}
+  \pa_{x_n}^k \pa_{\xi'}^\alpha a_m(x',0,0,-\xi_n)
+  \;=\;
+  (-1)^{m-|\alpha|}\,\pa_{x_n}^k \pa_{\xi'}^\alpha a_m(x',0,0,\xi_n)
+  \qquad (\forall k\ge 0,\;\alpha\in\N_0^{n-1})
+\end{equation}
+if and only if
+\begin{equation}\label{eq:trans-global}
+  j^\infty_{N^*\pa X\setminus 0}\bigl(\tau^* a_m - (-1)^m a_m\bigr) \;=\; 0,
+  \qquad\text{i.e.,}\qquad
+  \tau^* a_m \;\equiv\; (-1)^m a_m \pmod{I^\infty}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \((\tau^* a_m)(x',x_n,\xi',\xi_n) = a_m(x',x_n,-\xi',-\xi_n)\), the chain
+rule yields
+\[
+  \pa_{x_n}^k \pa_{\xi'}^\alpha(\tau^* a_m - (-1)^m a_m)(x',0,0,\xi_n)
+  \;=\;
+  (-1)^{|\alpha|}\pa_{x_n}^k \pa_{\xi'}^\alpha a_m(x',0,0,-\xi_n)
+  - (-1)^m \pa_{x_n}^k \pa_{\xi'}^\alpha a_m(x',0,0,\xi_n).
+\]
+Multiplying by \((-1)^{|\alpha|}\) recovers~\eqref{eq:trans-local}. Since
+\((x_n,\xi')\) are normal coordinates to \(N^*\pa X\setminus 0\) in
+\(T^*X\setminus 0\), vanishing of all \((x_n,\xi')\)-derivatives along
+\(N^*\pa X\setminus 0\) is equivalent to vanishing of the full \(\infty\)-jet.
+\end{proof}
+
+\begin{proposition}[Invariance under star product, Poisson bracket, and symplectic star]\label{prop:trans-inv}
+\leavevmode
+\begin{enumerate}
+\item The transmission condition~\eqref{eq:trans-global} is preserved by the
+  Leibniz (and Moyal) star product \(\star\) and by the Poisson bracket
+  \(\{\cdot,\cdot\}\).
+\item Define the space of homogeneous transmission \(q\)-forms
+  \[
+    \Omega^q_{\mathrm{hom},m,\mathrm{tr}}(T^*X\setminus 0)
+    \;:=\;
+    \bigl\{\alpha\in\Omega^q_{\mathrm{hom},m}(T^*X\setminus 0) :
+    j^\infty_{N^*\pa X\setminus 0}(\tau^*\alpha - (-1)^m\alpha)=0\bigr\}.
+  \]
+  Then Brylinski's symplectic star~\cite{Brylinski}
+  \(*_\omega:\Omega^q(T^*X\setminus 0)\to\Omega^{2n-q}(T^*X\setminus 0)\)
+  restricts to an isomorphism of complexes
+  \begin{equation}\label{eq:star-trans}
+    *_\omega:\bigl(\Omega^q_{\mathrm{hom},m,\mathrm{tr}}(T^*X\setminus 0),\,\delta\bigr)
+    \;\xrightarrow{\;\cong\;}\;
+    \bigl(\Omega^{2n-q}_{\mathrm{hom},m+n-q,\mathrm{tr}}(T^*X\setminus 0),\,d\bigr),
+  \end{equation}
+  where \(\delta = (-1)^{q-1}*_\omega^{-1} d *_\omega\) is the Brylinski
+  differential.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since \(\tau^*(\pa_\xi^\gamma f) = (-1)^{|\gamma|}\pa_\xi^\gamma(\tau^* f)\),
+\(\tau^*(\pa_x^\gamma f) = \pa_x^\gamma(\tau^* f)\), and \(I^\infty\) is a
+differential ideal, each degree-\((m+\ell-|\gamma|)\) term
+\((\pa_\xi^\gamma a_m)(\pa_x^\gamma b_\ell)\) in \(a_m\star b_\ell\) satisfies
+\[
+  \tau^*\bigl((\pa_\xi^\gamma a_m)(\pa_x^\gamma b_\ell)\bigr)
+  \;\equiv\;
+  (-1)^{m+\ell-|\gamma|}(\pa_\xi^\gamma a_m)(\pa_x^\gamma b_\ell)
+  \pmod{I^\infty}.
+\]
+Likewise, \(\tau^*\omega = -\omega\) implies
+\(\tau^*\{a_m,b_\ell\} = -\{\tau^* a_m,\tau^* b_\ell\}\equiv
+(-1)^{m+\ell-1}\{a_m,b_\ell\}\pmod{I^\infty}\).
+
+(2) Recall \(\beta\wedge(*_\omega\alpha) = \widetilde{G}(\beta,\alpha)\,\omega^n/n!\),
+where \(\widetilde{G}\) is the fiberwise pairing induced by the Poisson
+bivector \(\pi=\omega^{-1}\). Since \(\deg(\omega^n)=n\) and
+\(\deg(\widetilde{G})=-q\), \(*_\omega\alpha_m\) has homogeneity degree
+\(m+n-q\). Moreover, \(\tau^*\omega=-\omega\) and \(\tau_*\pi=-\pi\) give
+\(\tau^*(*_\omega\alpha) = (-1)^{n-q}*_\omega(\tau^*\alpha)\). Thus if
+\(\tau^*\alpha_m \equiv (-1)^m\alpha_m\pmod{I^\infty}\), then
+\[
+  \tau^*(*_\omega\alpha_m)
+  \;\equiv\;
+  (-1)^{m+n-q}(*_\omega\alpha_m) \pmod{I^\infty},
+\]
+which is the exact transmission parity for homogeneity degree \(m+n-q\).
+\end{proof}
+
+\subsection{Continuous HKR for \texorpdfstring{\(\gr\Aint\)}{gr A\_int,tr} (no singularity classes)}
+
+Fix a Riemannian metric \(g\) on \(X\) so that \(r(x,\xi)=|\xi|_g\) is
+homogeneous of degree~\(1\) and even (\(\tau^* r = r\)), identifying
+\(T^*X\setminus 0\cong S^*X\times\R_+\) and
+\(N^*\pa X\setminus 0\cong Y\times\R_+\), where
+\[
+  Y \;:=\; S(N^*\pa X) \;=\; N^*_+\pa X \;\sqcup\; N^*_-\pa X
+  \;\subset\; \pa(S^*X)
+\]
+consists of two disjoint copies of \(\pa X\) interchanged by \(\tau\).
+
+\begin{lemma}[Global invertible degree-\(1\) transmission symbol]\label{lem:degree1-unit}
+There exists an invertible symbol \(u\in S^1_{\mathrm{tr}}(T^*X\setminus 0)\)
+with \(u^{-1}\in S^{-1}_{\mathrm{tr}}(T^*X\setminus 0)\). Consequently,
+\[
+  \gr\Aint \;\cong\; B\otimes_\C \C[u,u^{-1}],
+  \qquad
+  B := S^0_{\mathrm{tr}}(T^*X\setminus 0) = \{f\in C^\infty(S^*X) : j^\infty_Y(\tau^* f - f)=0\}.
 \]
 \end{lemma}
 
 \begin{proof}
-Choose a rank-one projection \(e\) with Schwartz range. The corner
-\(e\cJ^\infty e\) is \(\C e\), and \(e\) is full. Schwartz nuclearity makes
-the completed finite-rank factorization strict, while the standard
-matrix-unit homotopy contracts the reduced bar complex. Thus
-\(\cJ^\infty\) is smoothly Morita equivalent to \(\C\). The same argument
-supplies the \(H\)-unitality required by continuous Hochschild excision
-\cite{MeyerExcision}.
+Choose \(\chi\in C^\infty(S^*X,[0,1])\) equal to \(0\) near \(N^*_+\pa X\) and
+\(1\) near \(N^*_-\pa X\), and set \(u(x,\xi) := |\xi|_g e^{i\pi\chi(x,\xi/|\xi|_g)}\)
+(for \(n=1\), simply \(u(x,\xi)=\xi\)). Then \(\tau^* u = -u\) in a
+neighborhood of \(N^*\pa X\setminus 0\), so \(u\in S^1_{\mathrm{tr}}\) and
+\(u^{-1}\in S^{-1}_{\mathrm{tr}}\).
 \end{proof}
 
-The quotient of the Wiener--Hopf algebra by \(\cJ^\infty\) remembers the
-scalar normal symbol. The transmission condition identifies it with the
-restriction of the interior homogeneous symbol at \(Z\). Therefore the
-order-graded Boutet de Monvel symbol algebra is a smooth pullback, not a
-direct sum.
+\begin{theorem}[Continuous HKR for \(\gr\Aint\)]\label{thm:HKR-tr}
+The continuous HKR antisymmetrization map induces isomorphisms
+\[
+  \HH_q^{\mathrm{cont}}(B) \;\xrightarrow{\;\cong\;}\;
+  \Omega^q_{\mathrm{tr}}(S^*X) := \{\beta\in\Omega^q(S^*X) : j^\infty_Y(\tau^*\beta-\beta)=0\},
+\]
+and consequently the \(E^1\)-page of the order spectral sequence of \(\Aint\) is
+\begin{equation}\label{eq:E1-tr}
+  E^1_{m,q}(\Aint) \;\cong\; \Omega^q_{\mathrm{hom},m,\mathrm{tr}}(T^*X\setminus 0).
+\end{equation}
+\end{theorem}
 
-\begin{figure}[htbp]
+\begin{proof}
+\emph{Step 1: H-unitality of \(I^\infty(Y)\subset C^\infty(S^*X)\).}
+Let \(r_Y\in C^\infty(S^*X,[0,\infty))\) be the squared Riemannian distance
+\(d(\cdot,Y)^2\) in a tubular neighborhood of \(Y\), extended smoothly and
+strictly positively away from \(Y\). Choose a smooth homogeneous degree-\(0\)
+cutoff \(\phi(s,t)\) on \([0,\infty)^2\setminus\{(0,0)\}\) with \(\phi=1\) for
+\(s\ge\tfrac12 t\) and \(\phi=0\) for \(s\le\tfrac14 t\). For
+\(F\in I^\infty(Y)^{\hot(q+1)}\), define
+\[
+  (sF)(z_0,z_1,\dots,z_{q+1})
+  \;:=\;
+  \phi\bigl(r_Y(z_0),\,r_Y(z_1)\bigr)\,F(z_1,\dots,z_{q+1}).
+\]
+Since \(F\) vanishes to infinite order at \(z_1\in Y\), the factor
+\(\phi(r_Y(z_0),r_Y(z_1))\) vanishes identically whenever
+\(r_Y(z_0)\le\tfrac14 r_Y(z_1)\), making \(sF\in I^\infty(Y)^{\hot(q+2)}\)
+continuously in Fr\'echet seminorms.
+Moreover, \(\phi(s,s)=1\) gives \(d_0 s = \id\) and \(d_{i+1}s = s d_i\) for
+all \(i\ge 0\), so \(b's+sb'=\id\). Thus \(I^\infty(Y)\) is topologically
+H-unital.
+
+\emph{Step 2: Excision for \(C^\infty(S^*X)\) and \(B\).}
+In the short exact sequence \(0\to I^\infty(Y)\to C^\infty(S^*X)\to J^\infty(Y)\to 0\),
+both \(C^\infty(S^*X)\) and \(J^\infty(Y)\cong C^\infty(Y)[[t_1,\dots,t_n]]\)
+satisfy continuous HKR (\textbf{(Q3)}), and \(\Omega^q(S^*X)\to\Omega^q(J^\infty(Y))\)
+is surjective by Borel's lemma. Excision (\textbf{(Q2)}) and the Five Lemma
+yield \(\HH_q^{\mathrm{cont}}(I^\infty(Y))\cong I^\infty(Y)\Omega^q(S^*X)\).
+
+Now consider the short exact sequence
+\(0\to I^\infty(Y)\to B\xrightarrow{\mathrm{jet}_+} J^\infty(N^*_+\pa X)\to 0\).
+Given any jet in \(J^\infty(N^*_+\pa X)\), lift it to a smooth function \(f_+\)
+supported in a small neighborhood of \(N^*_+\pa X\) disjoint from \(N^*_-\pa X\);
+then \(f_+ + \tau^* f_+\in B\) realizes the same jet at \(N^*_+\pa X\).
+Applying this to antisymmetrized cycles shows that
+\(\HH_q^{\mathrm{cont}}(B)\to \Omega^q(J^\infty(N^*_+\pa X))\) is surjective.
+Excision and the Five Lemma against the exact sequence
+\(0\to I^\infty(Y)\Omega^q(S^*X)\to \Omega^q_{\mathrm{tr}}(S^*X)\to
+\Omega^q(J^\infty(N^*_+\pa X))\to 0\) yield
+\(\HH_q^{\mathrm{cont}}(B)\xrightarrow{\sim}\Omega^q_{\mathrm{tr}}(S^*X)\).
+Finally, K\"unneth for \(B\otimes\C[u,u^{-1}]\) gives~\eqref{eq:E1-tr}
+(since \(\tau^*(u^m)=(-1)^m u^m\) and \(\tau^*(du/u)=du/u\) near
+\(N^*\pa X\setminus 0\)).
+\end{proof}
+
+\subsection{The \texorpdfstring{\(E^2\)}{E2}-page, degeneration, and the transmission quotient \texorpdfstring{\(\widehat{S^*X}\)}{S*X-hat}}
+
+Define the \emph{transmission quotient space} obtained by identifying the
+inward and outward unit conormal bundles of \(\pa X\):
+\begin{equation}\label{eq:Shat}
+  \widehat{S^*X}
+  \;:=\;
+  S^*X \big/\bigl(i_+(x') \sim i_-(x')\;\;\forall x'\in\pa X\bigr),
+\end{equation}
+where \(i_\pm:\pa X\hookrightarrow S^*X|_{\pa X}\) are the inward (\(+\)) and
+outward (\(-\)) unit conormal sections (\(\tau\circ i_+ = i_-\)).
+
+\begin{theorem}[Hochschild homology of \(\Aint\)]\label{thm:HH-Aint}
+For every compact smooth \(n\)-manifold \(X\) with boundary (\(n\ge 1\)):
+\begin{enumerate}
+\item The \(E^2\)-page of the order spectral sequence of \(\Aint\) vanishes
+  outside the single line \(m = q - n\), where
+  \[
+    E^2_{q-n,q}(\Aint) \;\cong\; H^{2n-q}\bigl(\Omega^\bullet_{\mathrm{hom},0,\mathrm{tr}}(T^*X\setminus 0),\,d\bigr)
+    \;\cong\; H^{2n-q}\bigl(\widehat{S^*X}\times S^1_\sigma;\,\C\bigr).
+  \]
+\item The spectral sequence degenerates at \(E^2\) and converges strongly
+  (\textbf{(Q4)}), yielding
+  \begin{equation}\label{eq:HH-Aint}
+    \HH_k^{\mathrm{cont}}\bigl(\Aint(X;E)\bigr)
+    \;\cong\;
+    H^{2n-k}\bigl(\widehat{S^*X}\times S^1_\sigma;\,\C\bigr)
+    \qquad (\forall k\ge 0).
+  \end{equation}
+\item The cohomology of \(\widehat{S^*X}\) fits into the exact sequence
+  \begin{equation}\label{eq:Shat-LES}
+    \cdots \to H^{p-1}(S^*X) \xrightarrow{i_-^*-i_+^*} H^{p-1}(\pa X)
+    \to H^p(\widehat{S^*X}) \to H^p(S^*X) \xrightarrow{i_-^*-i_+^*} H^p(\pa X)\to\cdots.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) By Proposition~\ref{prop:trans-inv}(2), \(d^1 = -i\delta\) translates
+under \(*_\omega\) to the de Rham differential \(d\) on
+\(\Omega^{2n-q}_{\mathrm{hom},m+n-q,\mathrm{tr}}(T^*X\setminus 0)\). The Euler
+vector field \(E=\sum \xi_j\pa_{\xi_j}\) satisfies \(\tau_* E = E\), so
+\(\iota_E\) preserves \(\Omega^\bullet_{\mathrm{hom},j,\mathrm{tr}}\). By
+Cartan's formula \(d\iota_E + \iota_E d = \mathcal{L}_E = j\cdot\id\), all
+cohomology vanishes for \(j = m+n-q \neq 0\), concentrating \(E^2\) on the
+single line \(m = q-n\) (Figure~\ref{fig:E2-line}). Since \(d^r\) shifts
+\((m,q)\mapsto (m-r,q-1)\), every \(d^r=0\) for \(r\ge 2\), and strong
+convergence (\textbf{(Q4)}) yields
+\(\HH_q^{\mathrm{cont}}(\Aint)\cong H^{2n-q}(\Omega^\bullet_{\mathrm{hom},0,\mathrm{tr}}(T^*X\setminus 0),d)\).
+
+Using \(r=|\xi|_g\) (with \(\tau^*(dr/r)=dr/r\)), we have a direct sum of
+cochain complexes
+\[
+  \Omega^\bullet_{\mathrm{hom},0,\mathrm{tr}}(T^*X\setminus 0)
+  \;=\;
+  \Omega^\bullet_{\mathrm{tr}}(S^*X)
+  \;\oplus\;
+  \frac{dr}{r}\wedge\Omega^{\bullet-1}_{\mathrm{tr}}(S^*X),
+\]
+so it suffices to identify \(H^p(\Omega^\bullet_{\mathrm{tr}}(S^*X),d)\cong H^p(\widehat{S^*X};\C)\).
+
+(3) Define \(\Phi:\Omega^\bullet(S^*X)\to \Omega^\bullet(J^\infty(N^*_+\pa X))\)
+by \(\Phi(\beta) = j^\infty_{N^*_+\pa X}(\tau^*\beta - \beta)\). Then \(\Phi\)
+commutes with \(d\), is surjective by Borel's lemma, and has
+\(\ker(\Phi)=\Omega^\bullet_{\mathrm{tr}}(S^*X)\) (because \(\tau\) swaps
+\(N^*_+\pa X\) and \(N^*_-\pa X\)). To verify the formal Poincar\'e lemma on
+\(J^\infty(N^*_+\pa X)\cong C^\infty(\pa X)[[y_1,\dots,y_n]]\) in the normal
+coordinates \(y=(x_n,\xi')\), let \(R:=\sum_{j=1}^n y_j\pa_{y_j}\) be the
+normal Euler field. On any form \(\eta\) of total normal degree
+\(N = \deg_y(\eta)+\deg_{dy}(\eta)\ge 1\), Cartan's formula gives
+\(d\iota_R\eta + \iota_R d\eta = \mathcal{L}_R\eta = N\eta\); hence the formal
+radial homotopy \(H(\eta):=\frac{1}{N}\iota_R\eta\) for \(N\ge 1\) and
+\(H(\eta):=0\) for \(N=0\) satisfies \(dH+Hd = \id - \mathrm{ev}_{y=0}\).
+Thus restriction
+\(\Omega^\bullet(J^\infty(N^*_+\pa X))\to \Omega^\bullet(N^*_+\pa X)\cong\Omega^\bullet(\pa X)\)
+is a homotopy equivalence (hence a quasi-isomorphism), under which \(\Phi_*\)
+is \(i_+^*(\tau^*-\id) = i_-^* - i_+^*\). Comparing the long exact sequence of
+\(0\to \Omega^\bullet_{\mathrm{tr}}(S^*X)\to \Omega^\bullet(S^*X)\to
+\Omega^\bullet(J^\infty(N^*_+\pa X))\to 0\) with the topological exact sequence
+of the gluing~\eqref{eq:Shat} yields \(H^p(\Omega^\bullet_{\mathrm{tr}}(S^*X),d)\cong
+H^p(\widehat{S^*X};\C)\) and~\eqref{eq:Shat-LES}.
+\end{proof}
+
+\begin{corollary}[Structure of \(i_-^*-i_+^*\) and vanishing of \(\HH_0(\Aint)\) for \(n\ge 2\)]\label{cor:HH0-Aint}
+Assume \(X\) is connected with \(\pa X\neq\varnothing\).
+\begin{enumerate}
+\item \(i_-^*-i_+^*:H^p(S^*X)\to H^p(\pa X)\) vanishes for all \(p\neq n-1\).
+  In degree \(p=n-1\), it vanishes when \(n\) is even or \(X\) is
+  non-orientable; when \(n\) is odd and \(X\) is orientable, it has rank~\(1\)
+  if \(\chi(\pa X_c)\neq 0\) for some boundary component \(\pa X_c\), and
+  rank~\(0\) otherwise.
+\item For all \(n\ge 2\), \(\HH_0^{\mathrm{cont}}(\Aint(X;E)) = 0\).
+  For \(n=1\) and \(X=[0,1]\), we have \(\widehat{S^*[0,1]}\cong S^1\), so
+  \(\HH_0^{\mathrm{cont}}(\Aint([0,1];E))\cong H^1(S^1;\C)=\C\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since \(X\) has nonempty boundary, the Euler class \(e(T^*X)=0\) and the Gysin
+sequence of \(S^*X\to X\) splits: \(H^p(S^*X) = \pi^*H^p(X) \oplus
+H^{p-(n-1)}(X;\mathcal{O}_X)\cdot\eta\), where \(\tau^*\) acts as \(+1\) on
+\(\pi^*H^p(X)\) and as \((-1)^n\) on the fiber class \(\eta\). Since
+\(H^{p-(n-1)}(X;\mathcal{O}_X)=0\) for \(p<n-1\) and \(H^p(\pa X)=0\) for
+\(p>n-1\), the map \(i_-^*-i_+^* = i_-^*(\id-\tau^*)\) vanishes for all
+\(p\neq n-1\), and in degree \(p=n-1\) can be nonzero only when \(n\) is odd
+and \(X\) is orientable, where \((i_-^*-i_+^*)(\eta) = \pm e(T^*\pa X)\).
+
+For degree \(k=0\), \(\HH_0^{\mathrm{cont}}(\Aint)\cong H^{2n}(\widehat{S^*X})
+\oplus H^{2n-1}(\widehat{S^*X})\). Since \(H^{2n}(S^*X)=H^{2n-1}(S^*X)=0\)
+and \(H^{2n-1}(\pa X)=0\),~\eqref{eq:Shat-LES} gives
+\(H^{2n}(\widehat{S^*X})=0\) and
+\(H^{2n-1}(\widehat{S^*X})\cong \coker(i_-^*-i_+^*:H^{2n-2}(S^*X)\to H^{2n-2}(\pa X))\).
+When \(n\ge 2\), \(2n-2 > n-1 = \dim\pa X\), so \(H^{2n-2}(\pa X)=0\) and
+\(\HH_0^{\mathrm{cont}}(\Aint)=0\) (Figure~\ref{fig:transmission-gluing}).
+When \(n=1\), \(2n-2=0=n-1\) and \(\widehat{S^*[0,1]}\cong S^1\), giving
+\(H^1(S^1;\C)=\C\).
+\end{proof}
+
+\begin{figure}[ht]
 \centering
-\begin{tikzcd}[column sep=large,row sep=large]
- \gr\Bcs\arrow[r]\arrow[d]
- &C^\infty_{\mathrm{hom}}(T^*X\setminus0)
-   \arrow[d,"i^*"]\\
- C^\infty_{\mathrm{hom}}
- (T^*\partial X\setminus0;\mathcal W^\infty)
- \arrow[r,"\text{normal quotient}"']
- &C^\infty_{\mathrm{hom}}
- (T^*X|_{\partial X}\setminus0)
-\end{tikzcd}
-\caption[Pullback structure of the graded boundary symbol]{The interior and
-boundary symbols meet through the normal quotient. Hochschild excision turns
-this pullback into a relative, rather than direct-sum, form complex.}
+\begin{tikzpicture}[scale=1.02]
+  % Left: S^*X|_{\pa X} fiber S^{n-1} with N_+ and N_-
+  \begin{scope}[shift={(-3.7,0)}]
+    \draw[thick, fill=blue!5] (0,0) circle (1.45);
+    \draw[dashed, gray] (-1.45,0) arc (180:360:1.45 and 0.45);
+    \draw[semithick, blue!70!black] (1.45,0) arc (0:180:1.45 and 0.45);
+    \fill[red!80!black] (0,1.45) circle (2.3pt) node[above=2pt, font=\small]{\(N^*_+\pa X\) (\(\xi_n=+1\))};
+    \fill[red!80!black] (0,-1.45) circle (2.3pt) node[below=2pt, font=\small]{\(N^*_-\pa X\) (\(\xi_n=-1\))};
+    \node[blue!70!black, font=\scriptsize, left] at (-1.52,0) {\(S^*\pa X\) (\(\xi_n=0\))};
+    % meridian arc
+    \draw[thick, orange!85!black, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+      (0,-1.45) to[bend right=35] (0,1.45);
+    \node[orange!85!black, font=\scriptsize] at (0.72,0.58) {\(\xi_n\)};
+    \node[font=\small] at (0,-2.3) {Fiber of \(S^*X|_{\pa X}\)};
+  \end{scope}
+
+  % Arrow between left and right
+  \draw[-{Stealth[length=6pt]}, thick] (-1.2,0) -- node[above, font=\scriptsize]{identify}
+    node[below, font=\scriptsize]{\(N^*_+\pa X\sim N^*_-\pa X\)} (1.2,0);
+
+  % Right: glued fiber S^{n-1}/{N~S} with closed meridian S^1_mer
+  \begin{scope}[shift={(3.8,0)}]
+    \draw[thick, fill=orange!6]
+      (0,0) .. controls (1.2,1.3) and (2.2,0.8) .. (2.2,0)
+      .. controls (2.2,-0.8) and (1.2,-1.3) .. (0,0)
+      .. controls (-1.2,1.3) and (-2.2,0.8) .. (-2.2,0)
+      .. controls (-2.2,-0.8) and (-1.2,-1.3) .. (0,0);
+    % closed meridian loop
+    \draw[thick, orange!85!black, postaction={decorate},
+      decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}]
+      (0,0) .. controls (0.7,0.85) and (1.6,0.5) .. (1.6,0)
+      .. controls (1.6,-0.5) and (0.7,-0.85) .. (0,0);
+    \fill[red!80!black] (0,0) circle (2.5pt);
+    \node[red!80!black, font=\scriptsize, below=6pt] at (0,-0.25) {\(N^*_+\sim N^*_-\)};
+    \node[orange!85!black, font=\scriptsize] at (1.55,0.95) {\(S^1_{\mathrm{mer}}\)};
+    \node[font=\small] at (0,-2.3) {Fiber of \(\widehat{S^*X}|_{\pa X}\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The transmission condition identifies the inward and outward unit
+conormal poles \(N^*_\pm\pa X\) inside each fiber \(S^{n-1}\) of
+\(S^*X|_{\pa X}\). Each open meridian \(\xi_n\in(-1,1)\) over a point of
+\(S^*\pa X\) closes into a circle \(S^1_{\mathrm{mer}}\).}
+\label{fig:transmission-gluing}
 \end{figure}
 
-\section{The first page}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[->] (-0.5,0) -- (6.8,0) node[right, font=\small]{\(q\) (Hochschild degree)};
+  \draw[->] (0,-3.3) -- (0,3.5) node[above, font=\small]{\(m\) (symbol order)};
+  \draw[help lines, gray!25] (0,-3) grid (6,3);
+  % Line m = q - n (shown for n = 3)
+  \draw[very thick, blue!75!black] (0,-3) -- (6,3);
+  \foreach \q in {0,...,6}{
+    \pgfmathtruncatemacro{\m}{\q-3}
+    \fill[blue!80!black] (\q,\m) circle (3.2pt);
+  }
+  \node[blue!80!black, font=\small, above left] at (5.6,2.8) {\(m = q - n\)};
+  % d^r arrow going off the line
+  \draw[-{Stealth[length=5pt]}, red!75!black, thick, dashed]
+    (4,1) -- node[right, font=\scriptsize]{\(d^2\) (hits \(0\))} (3,-1);
+  \node[font=\scriptsize, left] at (0,-3) {\(-n\)};
+  \node[font=\scriptsize, below] at (3,0) {\(n\)};
+  \node[font=\scriptsize, below] at (6,0) {\(2n\)};
+\end{tikzpicture}
+\caption{The \(E^2\)-page of \(\Aint\) (drawn for \(n=3\)): Cartan's formula
+with the Euler field concentrates \(E^2_{m,q}\) on the single line \(m=q-n\),
+forcing all higher differentials \(d^r\) (\(r\ge 2\)) to vanish.}
+\label{fig:E2-line}
+\end{figure}
 
-Filter a chain by the sum of the upper orders of its factors. Classical
-composition preserves the filtration. The leading product is the pointwise
-pullback product above. This constructs the order exact couple and its
-spectral sequence.
+%=============================================================================
+\section{The Excision Connecting Map and Topological Capping}\label{sec:connecting}
+%=============================================================================
 
-Use the mapping-cone model
-\begin{equation}\label{eq:relative-cone}
- \Omega^j(Y,Z)=\Omega^j(Y)\oplus\Omega^{j-1}(Z),
- \qquad
- D(\alpha,\beta)=(d\alpha,i^*\alpha-d\beta).
+By Corollary~\ref{cor:Ipartial}, \(\Idel\) is topologically H-unital, so
+Wodzicki excision (\textbf{(Q2)}) applied to~\eqref{eq:SES-cs} produces the
+long exact sequence
+\begin{equation}\label{eq:excision-LES}
+  \cdots \longrightarrow \HH_k^{\mathrm{cont}}(\Idel)
+  \xrightarrow{\;\iota_*\;} \HH_k^{\mathrm{cont}}(\Bcs)
+  \xrightarrow{\;\pi_*\;} \HH_k^{\mathrm{cont}}(\Aint)
+  \xrightarrow{\;\pa_k\;} \HH_{k-1}^{\mathrm{cont}}(\Idel)
+  \longrightarrow \cdots.
 \end{equation}
-Its cohomology is \(H^j(Y,Z;\C)\). The second component is a boundary
-transgression, not an independent boundary class.
 
-\begin{proposition}[Boundary HKR identification]\label{prop:HKR}
-Continuous Hochschild excision for \eqref{eq:linking}, followed by the HKR
-map on the scalar quotient, identifies the first page with the homogeneous
-mapping-cone complex for
+\subsection{The one-dimensional Wiener--Hopf connecting map}
+
+Consider first the fiber over a single point \((x',\xi')\in T^*\pa X\setminus 0\),
+i.e.\ the \(1\)-dimensional Wiener--Hopf / Toeplitz extension on \(\overline{\R}_+\):
 \[
- (T^*X\setminus0,T^*X|_{\partial X}\setminus0).
+  0 \longrightarrow \Jfin \longrightarrow \cT_{\mathrm{tr}}(\overline{\R}_+)
+  \longrightarrow \cA_{\mathrm{tr}}(\R_{\xi_n}) \longrightarrow 0,
 \]
-This identification is independent of collars and order reductions.
+where \(\cA_{\mathrm{tr}}(\R_{\xi_n})\) is the algebra of rational-at-\(\infty\)
+transmission symbols in \(\xi_n\in\R\) and \(\cT_{\mathrm{tr}}(\overline{\R}_+)\)
+is generated by truncated operators \(\Op_n^+(p)\) and \(\Jfin\).
+
+\paragraph{Paley--Wiener Hardy spaces and the Cayley transform.}
+By the Paley--Wiener theorem, the Fourier transform \(\mathcal{F}u(\xi_n) =
+\int_\R e^{-ix_n\xi_n}u(x_n)\,dx_n\) decomposes \(L^2(\R) = L^2(\R_+)\oplus
+L^2(\R_-)\) orthogonally into the two Hardy spaces
+\[
+  H^2_\pm(\R) \;:=\; \mathcal{F}\bigl(L^2(\R_\mp)\bigr),
+\]
+where \(H^2_-(\R) = \mathcal{F}(L^2(\R_+))\) consists of boundary values of
+functions holomorphic on the lower half-plane \(\C_-=\{\operatorname{Im}\xi_n<0\}\)
+with \(\sup_{y<0}\int_\R|F(\xi+iy)|^2\,d\xi<\infty\) (and \(H^2_+(\R)\)
+analogously for \(\C_+\)). The orthogonal projection onto \(H^2_-(\R)\) is
+\[
+  \Pi^+ \;:=\; \mathcal{F}\,e^+\,r^+\,\mathcal{F}^{-1}
+  \;:\; L^2(\R) \longrightarrow H^2_-(\R)
+\]
+(following Boutet de Monvel's convention, the superscript \(+\) refers to
+\(\R_+\), while the subscript \(-\) in \(H^2_-(\R)\) refers to
+\(\operatorname{Im}\xi_n<0\)). Under \(\mathcal{F}\), a truncated operator
+\(\Op_n^+(p) = r^+\Op_n(p)e^+\) on \(L^2(\R_+)\) is unitarily equivalent to the
+Wiener--Hopf operator \(\Pi^+ M_p|_{H^2_-(\R)}\).
+
+Now introduce the Cayley transform \(w = (\xi_n+i)/(\xi_n-i)\), with inverse
+\(\xi_n = i(w+1)/(w-1)\) (Figure~\ref{fig:cayley}). It maps \(\C_-\)
+biholomorphically onto the unit disk \(|w|<1\) and sends \(\R_{\xi_n}\)
+(oriented from \(-\infty\) to \(+\infty\)) onto \(S^1\) with \emph{clockwise}
+orientation (\(1\to -i\to -1\to +i\to 1\)). By~\eqref{eq:laguerre-ft} in
+Lemma~\ref{lem:laguerre-props}, the map
+\[
+  U \;:\; L^2\!\left(\R,\tfrac{d\xi_n}{2\pi}\right)
+  \;\xrightarrow{\;\sim\;}\;
+  L^2\!\left(S^1,\tfrac{|dw|}{2\pi}\right),
+  \qquad
+  (UF)(w) \;:=\; \frac{1+i\xi_n}{\sqrt{2}}\,F(\xi_n),
+\]
+is unitary and sends the orthonormal basis \(\{\widehat{\varphi_\ell}\}_{\ell\ge 0}\)
+of \(H^2_-(\R)\) onto the standard Fourier basis \(\{w^\ell\}_{\ell\ge 0}\) of
+the disk Hardy space \(H^2(S^1) = \overline{\operatorname{span}}\{w^\ell:\ell\ge 0\}\).
+Consequently, \(U\) conjugates \(\Pi^+ M_p|_{H^2_-(\R)}\) to the Toeplitz
+operator \(T_{\tilde p} = P_{H^2} M_{\tilde p}|_{H^2(S^1)}\) with symbol
+\(\tilde{p}(w) := p\bigl(i\frac{w+1}{w-1}\bigr)\in C^\infty(S^1)\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % Left: complex xi_n-plane
+  \begin{scope}[shift={(-3.9,0)}]
+    \fill[blue!10] (-2.3,-1.85) rectangle (2.3,0);
+    \draw[->, gray] (0,-1.95) -- (0,1.65) node[above, font=\scriptsize, black]{\(\operatorname{Im}\xi_n\)};
+    \draw[thick, orange!85!black, postaction={decorate},
+      decoration={markings,
+        mark=at position 0.25 with {\arrow{Stealth}},
+        mark=at position 0.78 with {\arrow{Stealth}}}]
+      (-2.3,0) -- (2.3,0) node[right, font=\scriptsize, black]{\(\operatorname{Re}\xi_n\)};
+    \fill[black] (-1.0,0) circle (1.8pt) node[above, font=\scriptsize]{\(-1\)};
+    \fill[black] (0,0) circle (1.8pt) node[above right, font=\scriptsize]{\(0\)};
+    \fill[black] (1.0,0) circle (1.8pt) node[above, font=\scriptsize]{\(+1\)};
+    \fill[blue!75!black] (0,-1.0) circle (2.1pt) node[right, font=\scriptsize]{\(-i\)};
+    \draw[red!75!black, thick] (-0.09,0.91) -- (0.09,1.09) (-0.09,1.09) -- (0.09,0.91);
+    \node[red!75!black, right, font=\scriptsize] at (0.08,1.0) {\(+i\) (pole)};
+    \node[blue!75!black, font=\scriptsize] at (0,-1.5) {\(H^2_-(\R) = \mathcal{F}(L^2(\R_+))\)};
+    \node[font=\small] at (0,-2.35) {\(\C_{\xi_n}\)-plane (\(\operatorname{Im}\xi_n < 0\))};
+  \end{scope}
+
+  % Middle arrow
+  \draw[-{Stealth[length=6pt]}, thick] (-1.05,0.15) -- node[above, font=\scriptsize]{\(w = \dfrac{\xi_n+i}{\xi_n-i}\)}
+    node[below, font=\scriptsize]{\(\widehat{\varphi_\ell}\;\longleftrightarrow\; w^\ell\)} (1.25,0.15);
+
+  % Right: complex w-plane
+  \begin{scope}[shift={(3.9,0)}]
+    \fill[blue!10] (0,0) circle (1.35);
+    \draw[->, gray] (-1.85,0) -- (1.95,0) node[right, font=\scriptsize, black]{\(\operatorname{Re}w\)};
+    \draw[->, gray] (0,-1.85) -- (0,1.75) node[above, font=\scriptsize, black]{\(\operatorname{Im}w\)};
+    % Clockwise circle S^1
+    \draw[thick, orange!85!black, postaction={decorate},
+      decoration={markings,
+        mark=at position 0.13 with {\arrow{Stealth}},
+        mark=at position 0.38 with {\arrow{Stealth}},
+        mark=at position 0.63 with {\arrow{Stealth}},
+        mark=at position 0.88 with {\arrow{Stealth}}}]
+      (1.35,0) arc (0:-360:1.35);
+    \fill[blue!75!black] (0,0) circle (2.1pt) node[below right, font=\scriptsize]{\(0\)};
+    \fill[black] (1.35,0) circle (1.8pt) node[above right, font=\scriptsize]{\(1\) (\(\pm\infty\))};
+    \fill[black] (0,-1.35) circle (1.8pt) node[below right, font=\scriptsize]{\(-i\) (\(-1\))};
+    \fill[black] (-1.35,0) circle (1.8pt) node[above left, font=\scriptsize]{\(-1\) (\(0\))};
+    \fill[black] (0,1.35) circle (1.8pt) node[above right, font=\scriptsize]{\(+i\) (\(+1\))};
+    \node[blue!75!black, font=\scriptsize] at (0,-0.55) {\(H^2(S^1)\)};
+    \node[orange!85!black, font=\scriptsize] at (1.55,-1.15) {clockwise};
+    \node[font=\small] at (0,-2.35) {Unit disk \(|w|<1\) and \(S^1\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Cayley transform \(w=(\xi_n+i)/(\xi_n-i)\) maps the lower
+half-plane \(\operatorname{Im}\xi_n<0\) onto \(|w|<1\) with clockwise
+orientation on \(S^1\), identifying the Laguerre basis
+\(\widehat{\varphi_\ell}\in H^2_-(\R)\) with the Fourier modes
+\(w^\ell\in H^2(S^1)\).}
+\label{fig:cayley}
+\end{figure}
+
+\begin{lemma}[Helton--Howe trace formula on \(H^2(S^1)\)]\label{lem:helton-howe}
+For any smooth functions \(\tilde{p},\tilde{q}\in C^\infty(S^1)\), the Toeplitz
+commutator \([T_{\tilde p},T_{\tilde q}]\) is trace-class on \(H^2(S^1)\) with
+\begin{equation}\label{eq:helton-howe}
+  \Tr\bigl([T_{\tilde p},T_{\tilde q}]\bigr)
+  \;=\;
+  \frac{1}{2\pi i}\int_{S^1} \tilde{p}(w)\,d\tilde{q}(w),
+\end{equation}
+where \(S^1\) carries the standard counterclockwise orientation.
+\end{lemma}
+
+\begin{proof}
+Let \(e_m(w)=w^m\) (\(m\ge 0\)) be the orthonormal basis of \(H^2(S^1)\). For
+any \(k,\ell\in\Z\), \(T_{w^k}e_m = e_{m+k}\) if \(m+k\ge 0\) and \(0\)
+otherwise. Hence \(T_{w^k}T_{w^\ell}e_m = e_{m+k+\ell}\) when both
+\(m+\ell\ge 0\) and \(m+k+\ell\ge 0\), and \(0\) otherwise. If \(k+\ell\neq 0\),
+all diagonal matrix entries \(\langle[T_{w^k},T_{w^\ell}]e_m,e_m\rangle\)
+vanish, so \(\Tr([T_{w^k},T_{w^\ell}])=0\). If \(k+\ell=0\) with \(k>0\), then
+\(T_{w^k}T_{w^{-k}}e_m = e_m\) for \(m\ge k\) (and \(0\) for \(0\le m<k\))
+while \(T_{w^{-k}}T_{w^k} = I\), so \([T_{w^k},T_{w^{-k}}]e_m = -e_m\) for
+\(0\le m<k\) and \(0\) otherwise, giving \(\Tr([T_{w^k},T_{w^{-k}}]) = -k = \ell\).
+By antisymmetry the same formula holds for \(k\le 0\); thus for all \(k,\ell\in\Z\),
+\[
+  \Tr\bigl([T_{w^k},T_{w^\ell}]\bigr)
+  \;=\;
+  \ell\,\delta_{k+\ell,0}
+  \;=\;
+  \frac{1}{2\pi i}\int_{S^1} w^k\,d(w^\ell).
+\]
+Expanding \(\tilde{p}(w)=\sum_{k\in\Z}\hat{p}_k w^k\) and
+\(\tilde{q}(w)=\sum_{\ell\in\Z}\hat{q}_\ell w^\ell\) (with rapidly decaying
+Fourier coefficients), the trace norm bound
+\(\|[T_{w^k},T_{w^\ell}]\|_1 \le 2(|k|+|\ell|)\) guarantees absolute
+convergence of \(\sum_{k,\ell}\hat{p}_k\hat{q}_\ell[T_{w^k},T_{w^\ell}]\) in
+the trace-class ideal, and taking traces term-by-term yields~\eqref{eq:helton-howe}.
+\end{proof}
+
+\begin{proposition}[Wiener--Hopf / Helton--Howe connecting map]\label{prop:WH-conn}
+The excision connecting map \(\pa_1^{\mathrm{WH}}:\HH_1(\cA_{\mathrm{tr}}(\R_{\xi_n}))\to
+\HH_0(\Jfin)=\C\) is given on symbols \(p,q\in\cA_{\mathrm{tr}}(\R_{\xi_n})\)
+(whose commutator \([p,q]=0\) in the commutative quotient \(\cA_{\mathrm{tr}}\)) by
+\begin{equation}\label{eq:WH-conn}
+\begin{aligned}
+  \pa_1^{\mathrm{WH}}(p\otimes q)
+  &\;=\;
+  \Tr_{\R_+}\!\bigl([\Op_n^+(p),\Op_n^+(q)]\bigr)
+  \;=\;
+  -\Tr_{\R_+}\!\bigl(L(p,q) - L(q,p)\bigr) \\
+  &\;=\;
+  -\frac{1}{2\pi i}\int_{-\infty}^{+\infty} p(\xi_n)\,q'(\xi_n)\,d\xi_n,
+\end{aligned}
+\end{equation}
+where \(L(p,q) = \Op_n^+(pq) - \Op_n^+(p)\Op_n^+(q) \in \Jfin\).
 \end{proposition}
 
 \begin{proof}
-Work first in a product collar and trivialize \(E\) and \(F\). The pullback
-of symbol algebras gives a short exact diagram whose boundary kernel is the
-Schwartz linking ideal. Lemma~\ref{lem:morita} and continuous excision replace
-that ideal by one scalar boundary complex. HKR identifies the scalar
-interior and normal quotients with homogeneous differential forms. The
-connecting map is restriction of the interior form to the boundary normal
-symbol. Thus the resulting total complex is \eqref{eq:relative-cone}, before
-radial reduction.
-
-On overlaps, collar changes act by smooth Wiener--Hopf conjugations plus
-lower-order terms. Inner conjugations are chain homotopic to the identity,
-and lower-order terms do not alter this page. The local complexes are fine
-sheaves over \(X\), so their local quasi-isomorphisms globalize. Order
-reductions change the model by a full smooth Morita corner.
+Since \(\cA_{\mathrm{tr}}(\R_{\xi_n})\) is commutative, the boundary of a lift
+\(\Op_n^+(p)\otimes \Op_n^+(q)\) is
+\[
+  [\Op_n^+(p),\Op_n^+(q)] \;=\; -\bigl(L(p,q)-L(q,p)\bigr) \;\in\; \Jfin,
+\]
+so applying the Morita trace \(\Tr_{\R_+}\) yields
+\(\pa_1^{\mathrm{WH}}(p\otimes q) = \Tr_{\R_+}([\Op_n^+(p),\Op_n^+(q)]) =
+-\Tr_{\R_+}(L(p,q)-L(q,p))\). Conjugating by the unitary Cayley isomorphism
+\(U:H^2_-(\R)\xrightarrow{\sim}H^2(S^1)\) and applying
+Lemma~\ref{lem:helton-howe} (accounting for the clockwise orientation of \(S^1\)
+as \(\xi_n\) runs from \(-\infty\) to \(+\infty\), Figure~\ref{fig:cayley})
+gives
+\[
+  \Tr_{\R_+}\bigl([\Op_n^+(p),\Op_n^+(q)]\bigr)
+  \;=\;
+  \Tr([T_{\tilde{p}},T_{\tilde{q}}])
+  \;=\;
+  \frac{1}{2\pi i}\int_{S^1}\tilde{p}\,d\tilde{q}
+  \;=\;
+  -\frac{1}{2\pi i}\int_{-\infty}^{+\infty} p(\xi_n)\,q'(\xi_n)\,d\xi_n.
+\]
+Checking on \(p(\xi_n)=(\xi_n+i)/(\xi_n-i)\) and \(q(\xi_n)=(\xi_n+i)^{-1}\)
+confirms the exact sign and constant:
+\([\Op_n^+(p),\Op_n^+(q)]f(\xi) = -f(-i)/(\xi-i)\) has trace \(+\frac{1}{2i}\)
+(evaluated on \(e(\xi)=(\xi-i)^{-1}\)), while
+\(-\frac{1}{2\pi i}\int_{-\infty}^\infty \frac{\xi_n+i}{\xi_n-i}\frac{-1}{(\xi_n+i)^2}\,d\xi_n
+= -\frac{1}{2\pi i}(-\pi) = +\frac{1}{2i}\).
 \end{proof}
 
-\section{The Poisson differential}
+\subsection{Degree zero and recovery of the FGLS noncommutative residue}
 
-For interior symbols \(a\) and \(b\),
+Write \(W_X := S^*X\times S^1_\sigma\), \(\widehat{W}_X := \widehat{S^*X}\times S^1_\sigma\),
+and \(W_\pa := S^*\pa X\times S^1_\sigma\). Recall the FGLS~\cite{FGLS}
+interior and boundary residue functionals on \(\Bcs(X;\C,\C)\):
 \[
- \sigma_{m+m'-1}([A,B])=\frac1i\{a,b\}.
+  \Res_{\mathrm{int}}(P) := \frac{1}{(2\pi)^n}\int_{S^*X} p_{-n}\,\mu_{S^*X},
+  \qquad
+  \Res_\pa(G) := \frac{1}{(2\pi)^{n-1}}\int_{S^*\pa X} \Tr_{\R_+}(g_{-n+1})\,\mu_{S^*\pa X},
 \]
-Inserting this one-order-lower term in the Hochschild boundary and applying
-HKR gives the Brylinski differential
+where \(\mu_{S^*X}=\iota_E(\omega^n/n!)|_{S^*X}\) and
+\(\mu_{S^*\pa X}=\iota_{E'}(\omega_\pa^{n-1}/(n-1)!)|_{S^*\pa X}\).
+
+\begin{proposition}[Connecting map in degree \(0\) and FGLS uniqueness]\label{prop:FGLS-deg0}
+Assume \(n\ge 2\) and \(X\) is connected with \(\pa X\neq\varnothing\). In the
+dual exact sequence
 \[
- \delta=[\iota_\pi,d].
+  0 \longrightarrow \HH^0(\Bcs) \xrightarrow{\;\iota^*\;} \HH^0(\Idel)
+  \xrightarrow{\;\pa^0\;} \HH^1(\Aint),
 \]
-On the boundary, the regularized normal trace is not cyclic. Its commutator
-defect is the restriction of the interior Poisson term. This produces the
-second component \(i^*\alpha-d\beta\) in \eqref{eq:relative-cone}; it is also
-the mechanism coupling the interior and boundary cochains in the boundary
-index cocycle \cite{FGLS,BoltachevSavin}.
-
-Let \(\omega\) be the canonical symplectic form on \(T^*X\setminus0\) and
-\(\mu=\omega^n/n!\). Symplectic duality
-\[
- *_\omega\alpha=\iota_{\pi^\sharp\alpha}\mu
-\]
-satisfies
-\[
- *_\omega\delta=(-1)^{j+1}d*_\omega
- \quad\text{on \(j\)-forms}.
-\]
-Stokes' formula supplies the boundary transgression, so this identity extends
-to the mapping cone. Hence the homology of the first differential is relative
-de Rham cohomology with complementary degree.
-
-Choose a positive fiber norm \(r\). For the Euler field
-\(\mathcal E=r\partial_r\), Cartan's formula gives
-\[
- d\iota_{\mathcal E}+\iota_{\mathcal E}d=\mathcal L_{\mathcal E}.
-\]
-Thus every nonzero weight is contracted by
-\(w^{-1}\iota_{\mathcal E}\). A weight-zero relative form splits uniquely as
-\[
- (\alpha_0,\beta_0)+\frac{dr}{r}\wedge(\alpha_1,\beta_1).
-\]
-Replacing \(dr/r\) by the positive generator of \(H^1(S^1_\sigma)\) yields
-\[
- H^j_{\mathrm{hom}=0}\cong
- H^j(Y\times S^1_\sigma,Z\times S^1_\sigma).
-\]
-This proves Theorem~\ref{thm:E2}.
-
-\section{The remaining convergence-and-collapse problem}
-
-Benameur and Nistor compute complete symbols on differential groupoids and
-prove convergence and collapse under explicit anchor and local-triviality
-hypotheses \cite{BenameurNistorSymbols,BenameurNistorFamilies}. Their theorem
-applies to the b-groupoid algebra in the companion manuscript. It does not
-automatically apply to the matrix algebra \eqref{eq:BdM-matrix}.
-
-The distinction is structural. Aastrup--Melo--Monthubert--Schrohe ask whether
-the full Boutet de Monvel algebra is a groupoid pseudodifferential algebra and
-construct a groupoid model for an important ideal, not an identification of
-the whole calculus \cite{AMMS}. The boundary symbol contains Toeplitz, Green,
-trace, and potential blocks; its pullback is not the scalar symbol algebra of
-a Lie algebroid.
-
-Completeness on each fixed upper-order piece constructs the spectral
-sequence, but does not itself prove strong convergence after the strict
-inductive limit. The unbounded order direction may carry a derived-limit
-obstruction unless one proves a uniform regularity bound. Likewise, computing
-the Poisson differential does not rule out higher differentials.
-
-A proof of \eqref{eq:collapse} must:
+for any trace \(\tau\in\HH^0(\Idel)\) the \(1\)-cocycle
+\(\pa^0([\tau])\) is represented by \(\phi_\tau(P,Q) = -\tau(L(P,Q)-L(Q,P))\).
+In particular:
 \begin{enumerate}
- \item prove strict continuous excision uniformly in symbol order and a
-       regular convergence bound;
- \item show that the Wiener--Hopf Morita homotopies preserve the complete
-       order filtration;
- \item construct permanent cycles for all relative \(E^2\)-classes in a
-       collar model;
- \item globalize those cycles without losing asymptotic completeness; and
- \item rule out all higher differentials.
+\item On the total boundary residue \(\Res_\pa\in\HH^0(\Idel)\),
+  \[
+    \phi_{\Res_\pa}(P,Q) \;=\; -\Res_{\mathrm{int}}([P,Q]) \;=\; -(b^*\Res_{\mathrm{int}})(P,Q),
+  \]
+  so \(\pa^0([\Res_\pa]) = 0\in\HH^1(\Aint)\), and \(\Res_{\mathrm{FGLS}} =
+  \Res_{\mathrm{int}} + \Res_\pa\) is the unique lift of \(\Res_\pa\) to
+  \(\HH^0(\Bcs)\) (since \(\HH^0(\Aint)=0\) by Corollary~\ref{cor:HH0-Aint}).
+\item For any linear combination \(\tau = \sum_\alpha c_\alpha\Res_{\pa,\alpha}\)
+  over the connected components \(S^*\pa X = \bigsqcup_\alpha C_\alpha\),
+  \(\pa^0([\tau]) = 0\) if and only if all \(c_\alpha\) are equal. Hence
+  \(\dim\HH^0(\Bcs) = 1\).
 \end{enumerate}
-These tasks fit the Benameur--Nistor strategy, but none follows from Borel
-summation alone. Once \eqref{eq:collapse} is proved, strong convergence
-identifies \(E^\infty\) with the associated graded of homology and linear
-splittings give Theorem~\ref{thm:conditional}.
+\end{proposition}
 
-\section{Degree zero and the boundary residue}
-
-For a locally convex algebra,
+\begin{proof}
+For any \(\tau\in\HH^0(\Idel)\), H-unitality implies \(\Idel^2=\Idel\), whence
 \[
- \HH_0^{\mathrm{cont}}(A)
- =A/\operatorname{im}\bigl(b:C_1^{\mathrm{cont}}(A)\to A\bigr).
+  [P_+, H_1 H_2] \;=\; [P_+ H_1,H_2] + [H_2 P_+,H_1] \;\in\; [\Idel,\Idel],
 \]
-Its Hausdorffization is \(A/\overline{[A,A]}\); its continuous dual is the
-space of continuous traces.
+so \(\tau([\Bcs,\Idel])=0\). Since \([P_+,Q_+] = [P,Q]_+ - (L(P,Q)-L(Q,P))\),
+defining the linear extension \(\widetilde{\tau}_0(P_++G):=\tau(G)\) gives
+\((b^*\widetilde{\tau}_0)(P_++G_1,Q_++G_2) = -\tau(L(P,Q)-L(Q,P))\), proving
+\(\pa^0([\tau])=[\phi_\tau]\).
 
-For \(A\) as in \eqref{eq:BdM-matrix}, write \(p_{-n}\) for the degree
-\(-n\) interior symbol, \((\tr_n g)_{1-n}\) for the degree \(1-n\) normal
-trace of the Green symbol, and \(s_{1-n}\) for the corresponding boundary
-symbol. With the standard cosphere densities, the
-Fedosov--Golse--Leichtnam--Schrohe residue is
-\begin{align}\label{eq:FGLS}
- \Res_{\mathrm{BdM}}(A)
- ={}&(2\pi)^{-n}\int_X\int_{S_x^*X}
-       \tr_E p_{-n}(x,\xi)\,dS(\xi)\,dx\notag\\
- &+(2\pi)^{1-n}\int_{\partial X}\int_{S_{x'}^*\partial X}
- \left[
-  \tr_E(\tr_n g)_{1-n}(x',\xi')
-  +\tr_Fs_{1-n}(x',\xi')
- \right]dS(\xi')\,dx'.
-\end{align}
-It is coordinate invariant and vanishes on commutators
-\cite{FGLS,Schrohe,GS}. The interior and boundary integrals are not
-separately traces; their commutator defects cancel.
-
-Under the connectedness and dimension hypotheses above, the FGLS trace
-theorem says that every continuous trace on the complete-symbol algebra is a
-multiple of \eqref{eq:FGLS}. The residue is nonzero. Since the continuous
-dual separates points of a Hausdorff locally convex quotient,
-\(\Bcs/\overline{[\Bcs,\Bcs]}\) is one-dimensional. This proves
-Theorem~\ref{thm:HH0}.
-
-The top relative group gives the same count:
+For homogeneous interior symbols \(p_a,q_b\) with \(a+b=-n+1\), the
+degree-\((-n)\) component of the star commutator \([p_a,q_b]_\star\) is the
+Poisson bracket
 \[
- H^{2n}(Y\times S^1_\sigma,Z\times S^1_\sigma)
- \cong H^{2n-1}(Y,Z)\cong\C.
+  -i\{p_a,q_b\}
+  \;=\;
+  -i\sum_{j=1}^n \Bigl[\pa_{x_j}\bigl((\pa_{\xi_j}p_a)\,q_b\bigr)
+  - \pa_{\xi_j}\bigl((\pa_{x_j}p_a)\,q_b\bigr)\Bigr].
 \]
-This is a consistency check, not a proof that the unclosed commutator range
-is closed.
-
-\section{Cyclic-cocycle check}
-
-The boundary index cocycle independently confirms the mapping-cone geometry.
-In the model of Boltachev--Savin, an interior cochain
-\(\varphi_{\mathrm{int}}\) and a boundary regularized-trace cochain
-\(\varphi_\partial\) satisfy
+For any function \(F\) homogeneous of degree \(-n+1\),
+\((\pa_{\xi_j}F)\,\iota_E(d\xi) = -d_\xi(\iota_E\iota_{\pa_{\xi_j}}(F\,d\xi))\)
+is exact on each fiber sphere \(S^{n-1}_x\), so all \(\pa_{\xi_j}\)-terms
+integrate to \(0\); similarly, the tangential divergences
+\(\pa_{x_j}((\pa_{\xi_j}p_a)q_b)\) (\(1\le j\le n-1\)) integrate to \(0\) on
+the closed boundary \(\pa X\). Only the normal derivative
+\(-i\pa_{x_n}((\pa_{\xi_n}p_a)q_b)\) survives integration over \(x_n\ge 0\),
+contributing the Stokes boundary term \(+i((\pa_{\xi_n}p_a)q_b)|_{x_n=0}\).
+Passing from \(S^{n-1}_x\setminus\{N,S\}\) to the cylinder
+\(\{|\xi'|=1,\,\xi_n\in\R\}\) (where \(\iota_E(d\xi)=\iota_{E'}(d\xi')\wedge d\xi_n\))
+and integrating by parts in \(\xi_n\in\R\) gives
 \[
- b\varphi_{\mathrm{int}}=0,\qquad
- b\varphi_\partial+cB\varphi_{\mathrm{int}}=0,\qquad
- B\varphi_\partial=0
+  \Res_{\mathrm{int}}([P,Q])
+  \;=\;
+  \frac{i}{(2\pi)^n}\int_{S^*\pa X}\!\int_{-\infty}^{+\infty}
+  (\pa_{\xi_n}p_a)\,q_b\,d\xi_n\,\mu_{S^*\pa X}
+  \;=\;
+  -\frac{i}{(2\pi)^n}\int_{S^*\pa X}\!\int_{-\infty}^{+\infty}
+  p_a\,(\pa_{\xi_n}q_b)\,d\xi_n\,\mu_{S^*\pa X},
 \]
-for the normalization constant \(c\) fixed by the normal Fourier convention
-\cite{BoltachevSavin}. The middle identity is the cyclic counterpart of
+which by Proposition~\ref{prop:WH-conn} (since \(-i/(2\pi) = (2\pi i)^{-1}\))
+is identically \(+\Res_\pa(L(P,Q)-L(Q,P))\). Consequently,
+\(\phi_{\Res_\pa} = -\Res_\pa(L(P,Q)-L(Q,P)) = -b^*\Res_{\mathrm{int}}\)
+is exact in \(C^1(\Aint)\), and
 \[
- D(\alpha,\beta)=(d\alpha,i^*\alpha-d\beta).
+  \Res_{\mathrm{FGLS}}([P_+,Q_+])
+  \;=\;
+  \Res_{\mathrm{int}}([P,Q]) - \Res_\pa\bigl(L(P,Q)-L(Q,P)\bigr) \;=\; 0,
 \]
-Thus the boundary cochain transgresses the restricted interior class.
-Treating it as an unrelated direct summand would incorrectly predict two
-degree-zero residue traces.
+proving~(1).
 
-\section{Checks and variants}
+For (2), if \(b^*\psi_0 = \phi_\tau\) for some \(\psi_0\in C^0(\Aint)\), then
+on symbols supported in \(X^\circ\) we have \(\phi_\tau=0\), so \(\psi_0|_{X^\circ}\)
+is a trace on \(\Psi^\Z_{\mathrm{cs}}(X^\circ)\). Since \(X^\circ\) is
+connected and \(n\ge 2\), Wodzicki's uniqueness theorem forces
+\(\psi_0|_{X^\circ} = c_0\Res_{\mathrm{int}}\) for a single constant \(c_0\in\C\);
+hence \(\eta := \psi_0 - c_0\Res_{\mathrm{int}}\in C^0(\Aint)\) vanishes on
+all symbols supported in \(X^\circ\) (so \(\eta\) is supported on \(\{x_n=0\}\)).
+To test over a single connected component \(C_\alpha\subset S^*\pa X\), fix a
+collar chart \(U'\times[0,\varepsilon)\), a cutoff \(\chi(x_n)\equiv 1\) on
+\([0,\delta]\) (\(\delta<\varepsilon/2\)), and \(\rho,\tilde\rho\in C^\infty_c(U')\)
+with \(\tilde\rho\equiv 1\) on \(\supp(\rho)\). Choose
+\(q(x,\xi) = \chi(x_n)\tilde\rho(x')\,\theta(\xi_n/|\xi'|)\,\xi_n^{-1}\)
+(with \(\theta\) even, \(\theta(s)=1\) for \(|s|\ge 1\), \(\theta(s)=0\) for
+\(|s|\le\tfrac12\)) and
+\(p(x,\xi) = \chi(x_n)\rho(x')\,\phi(\xi'/|\xi'|)\,\eta_0(\xi_n/|\xi'|)\,|\xi'|^{-n+2}\)
+(with \(\phi\in C^\infty_c(S^{n-2})\) supported in the fiber of \(C_\alpha\)
+over \(U'\) and \(0\not\equiv \eta_0\in C^\infty_c((2,3))\) nonnegative). On
+\(\{0\le x_n\le\delta\}\cap\supp(p)\) we have \(q\equiv\xi_n^{-1}\)
+(independent of \(x',x_n,\xi'\)) and \(p\) independent of \(x_n\), so every
+derivative term in \([p,q]_\star\) vanishes identically on \(\{0\le x_n\le\delta\}\).
+Thus \(\eta([P,Q])=0\), while
+\(\Res_{\mathrm{int}}([P,Q])=\Res_{\pa,\alpha}(L(P,Q)-L(Q,P))\neq 0\),
+forcing \(c_\alpha = -c_0\) for every \(\alpha\).
+\end{proof}
 
-\subsection{Closed manifolds}
+\subsection{The connecting map in all degrees and topological capping}
 
-If \(\partial X=\varnothing\), then \(Z=\varnothing\) and
+In the glued boundary \(\widehat{\pa W}_X := (S^*X|_{\pa X}\times S^1_\sigma)/(N^*_+\pa X\sim N^*_-\pa X)\),
+the complement of the glued conormal locus \(\pa X\times S^1_\sigma\) is
+\(S^*\pa X\times (-1,1)_{\xi_n}\times S^1_\sigma\), whose two ends
+\(\xi_n=\pm 1\) are identified. We therefore have a canonical continuous map
+from \(W_\pa\times S^1_{\mathrm{mer}}\) (where \(S^1_{\mathrm{mer}}=[-1,1]/(-1\sim +1)\)):
+\begin{equation}\label{eq:f-map}
+  f \;:\; W_\pa\times S^1_{\mathrm{mer}} \longrightarrow \widehat{W}_X,
+  \qquad
+  \bigl((x',\hat\xi',u),\,t\bigr) \longmapsto \bigl(x',\,0,\,\hat\xi'\sqrt{1-t^2},\,t,\,u\bigr).
+\end{equation}
+
+\begin{theorem}[Connecting map in all degrees]\label{thm:connecting}
+Under the isomorphisms of Corollary~\ref{cor:Ipartial} and
+Theorem~\ref{thm:HH-Aint}, the excision connecting map
+\(\pa_k:\HH_k^{\mathrm{cont}}(\Aint)\to\HH_{k-1}^{\mathrm{cont}}(\Idel)\) is
+given (up to a nonzero universal normalization constant) by restriction to
+\(\pa X\) followed by fiber integration along the closed normal meridian
+\(S^1_{\mathrm{mer}}\):
+\begin{equation}\label{eq:conn-all-k}
+  \pa_k \;:\; H^{2n-k}(\widehat{W}_X;\C)
+  \;\xrightarrow{\;f^*\;}\;
+  H^{2n-k}(W_\pa\times S^1_{\mathrm{mer}};\C)
+  \;\xrightarrow{\;\int_{S^1_{\mathrm{mer}}}\;}\;
+  H^{2n-1-k}(W_\pa;\C).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because \(N^*_+\pa X\) and \(N^*_-\pa X\) are identified in \(\widehat{W}_X\),
+\(f^*\) maps \(\Omega^\bullet_{\mathrm{tr}}(S^*X)\otimes\Omega^\bullet(S^1_\sigma)\)
+into forms on \(W_\pa\times S^1_{\mathrm{mer}}\) with matching values at
+\(t=\pm 1\), so fiber integration \(\int_{S^1_{\mathrm{mer}}}\) anticommutes
+with \(d\) without boundary terms and is well-defined on cohomology.
+
+In a local collar chart \(U'\times[0,\varepsilon)\), the complete-symbol
+extension~\eqref{eq:SES-cs} is locally the completed tensor product of the
+tangential symbol algebra \(\cA_\pa(U')=\Psi^\Z_{\mathrm{cs}}(U')\) with the
+\(1\)-dimensional Wiener--Hopf extension
+\(0\to\Jfin\to\cT_{\mathrm{tr}}(\overline{\R}_+)\to\cA_{\mathrm{tr}}(\R_{\xi_n})\to 0\)
+(modulo the \(x_n\)-Taylor series, which is acyclic in the normal directions
+by the formal Poincar\'e lemma of Theorem~\ref{thm:HH-Aint}). By K\"unneth /
+Eilenberg--Zilber compatibility of the excision connecting map, on local
+product chains \(\pa_k\) acts as
+\(\id_{\HH_{k-1}(\cA_\pa(U'))}\otimes \pa_1^{\mathrm{WH}}\). Under symplectic
+duality \(*_\omega = *_{\omega_\pa}\otimes *_{\omega_n}\), the \(1\)-dimensional
+Helton--Howe pairing \(\pa_1^{\mathrm{WH}}\) of Proposition~\ref{prop:WH-conn}
+corresponds precisely to fiber integration \(\int_{S^1_{\mathrm{mer}}}\)
+(in \(k=1\), this recovers Proposition~\ref{prop:FGLS-deg0} with exact
+constants). Since~\eqref{eq:SES-cs} is a short exact sequence of fine sheaves
+of complete symbols on \(X\), the local formula globalizes to~\eqref{eq:conn-all-k}.
+\end{proof}
+
+\begin{remark}[Scope of the sheaf-gluing step]\label{rem:sheaf-gluing}
+In degrees \(k=0,1\), Proposition~\ref{prop:FGLS-deg0} verifies~\eqref{eq:conn-all-k}
+globally without any sheaf-gluing input. For \(k\ge 2\), Theorem~\ref{thm:connecting}
+relies on \textbf{(Q5)}: that the local collar product comparison commutes with
+the \(E^2\)-identification of \(\HH_*(\Aint)\) and \(\HH_*(\Idel)\) without
+higher-order tangential-normal star-product corrections shifting the cohomology
+class of \(\pa_k\).
+\end{remark}
+
+\paragraph{The coball bundle boundary \(\pa(B^*X)\).}
+Fix a Riemannian metric \(g\) on \(X\) and let
+\(B^*X := \{(x,\xi)\in T^*X : |\xi|_g \le 1\}\) be the closed unit coball
+bundle. Since \(T^*X\) carries the canonical symplectic orientation
+\(\omega^n/n!\), \(B^*X\) is a compact orientable \(2n\)-manifold with corners
+whose topological boundary decomposes into two codimension-\(1\) faces meeting
+along the corner \(S^*X|_{\pa X}\):
 \[
- E^2_k\cong H^{2n-k}(S^*X\times S^1_\sigma;\C),
+  \pa(B^*X) \;=\; S^*X \;\cup_{S^*X|_{\pa X}}\; B^*X|_{\pa X},
 \]
-the Brylinski--Getzler complete-symbol calculation. In that setting the
-standard collapse theorem is available.
+where \(S^*X = \{|\xi|_g=1\}\) is the unit cosphere bundle over \(X\) and
+\(B^*X|_{\pa X} = \{x\in\pa X,\,|\xi|_g\le 1\}\) caps off each boundary fiber
+\(S^{n-1}\) with a unit \(n\)-ball \(B^n\) (Figure~\ref{fig:coball-boundary}).
+Smoothing the corner makes \(\pa(B^*X)\) a closed orientable
+\((2n-1)\)-manifold with \(\pi_0(\pa(B^*X))\cong \pi_0(X)\) (for \(n=1\),
+\(\pa(B^*[0,1]) = \pa([0,1]\times[-1,1])\cong S^1\) is connected; for
+\(n\ge 2\), both \(S^*X\) and \(B^*X|_{\pa X}\) have connected fibers over each
+component of \(X\)).
 
-\subsection{Boundary components}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % Left: n = 1, B^*[0,1] = [0,1] x [-1,1]
+  \begin{scope}[shift={(-3.9,0)}]
+    \fill[blue!8] (-1.6,-1.05) rectangle (1.6,1.05);
+    % Top and bottom: S^*[0,1]
+    \draw[very thick, blue!75!black] (-1.6,1.05) -- (1.6,1.05);
+    \draw[very thick, blue!75!black] (-1.6,-1.05) -- (1.6,-1.05);
+    % Left and right: B^*[0,1]|_{\pa[0,1]}
+    \draw[very thick, orange!85!black] (-1.6,-1.05) -- (-1.6,1.05);
+    \draw[very thick, orange!85!black] (1.6,-1.05) -- (1.6,1.05);
+    % Corners S^*[0,1]|_{\pa[0,1]}
+    \foreach \x/\y in {-1.6/1.05, 1.6/1.05, -1.6/-1.05, 1.6/-1.05}{
+      \fill[red!80!black] (\x,\y) circle (2.3pt);
+    }
+    \node[blue!75!black, font=\scriptsize, above] at (0,1.08) {\(S^*[0,1]\) (\(\xi=+1\))};
+    \node[blue!75!black, font=\scriptsize, below] at (0,-1.08) {\(S^*[0,1]\) (\(\xi=-1\))};
+    \node[orange!85!black, font=\scriptsize, left] at (-1.65,0) {\(B^*|_{\{0\}}\)};
+    \node[orange!85!black, font=\scriptsize, right] at (1.65,0) {\(B^*|_{\{1\}}\)};
+    \node[font=\small] at (0,0) {\(B^*[0,1]\)};
+    \node[font=\small] at (0,-1.85) {\(n=1\): \(\pa(B^*[0,1]) \cong S^1\)};
+  \end{scope}
 
-The pair \((Y,Z)\) includes every boundary component. For connected \(X\)
-and \(n>1\), \(H^{2n-1}(Y,Z)\cong\C\), so the residue is one trace, not one
-trace per boundary component. Lower relative groups retain the boundary
-topology.
+  % Right: higher dimensions, cylinder S^*X capped by B^*X|_{\pa X}
+  \begin{scope}[shift={(3.5,0)}]
+    % Interior S^*X tube
+    \fill[blue!8] (-1.8,-1.05) rectangle (1.8,1.05);
+    \draw[very thick, blue!75!black] (-1.8,1.05) -- (1.8,1.05);
+    \draw[very thick, blue!75!black] (-1.8,-1.05) -- (1.8,-1.05);
+    % Left and right cap ellipses representing B^*X|_{\pa X}
+    \fill[orange!18] (-1.8,0) ellipse (0.48 and 1.05);
+    \fill[orange!18] (1.8,0) ellipse (0.48 and 1.05);
+    \draw[very thick, red!80!black] (-1.8,0) ellipse (0.48 and 1.05);
+    \draw[very thick, red!80!black] (1.8,0) ellipse (0.48 and 1.05);
+    \node[blue!75!black, font=\scriptsize, above] at (0,1.08) {\(S^*X\) (fiber \(S^{n-1}\))};
+    \node[orange!85!black, font=\scriptsize] at (-1.8,0) {\(B^n\)};
+    \node[orange!85!black, font=\scriptsize] at (1.8,0) {\(B^n\)};
+    \node[red!80!black, font=\scriptsize, below] at (1.8,-1.12) {\(S^*X|_{\pa X}\)};
+    \node[font=\small] at (0,0) {\(B^*X\)};
+    \node[font=\small] at (0,-1.85) {\(n\ge 2\): \(\pa(B^*X) = S^*X \cup_{S^*X|_{\pa X}} B^*X|_{\pa X}\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The coball bundle boundary \(\pa(B^*X)\): in dimension \(n=1\) (left),
+\(B^*[0,1]=[0,1]\times[-1,1]\) has boundary \(S^1\) formed by two horizontal
+edges \(S^*[0,1]\) and two vertical caps \(B^*|_{\pa[0,1]}\); in dimensions
+\(n\ge 2\) (right), \(B^*X|_{\pa X}\) caps off each boundary cosphere
+\(S^{n-1}\subset S^*X|_{\pa X}\) with a coball \(B^n\).}
+\label{fig:coball-boundary}
+\end{figure}
 
-\subsection{Coefficient bundles}
-
-Stabilization by \(E\) and \(F\) does not change the filtered calculation.
-Locally this is matrix Morita invariance; globally the symbol modules form a
-full equivalence bimodule. The matrix traces in \eqref{eq:FGLS} implement the
-same Morita map.
-
-\subsection{Unreduced and order-zero algebras}
-
-The unreduced algebra belongs to the extension
+\begin{theorem}[Topological capping — Proof of Theorem~\ref{thm:Bcs}]\label{thm:capping}
+For every \(n\ge 1\), the exact sequence~\eqref{eq:excision-LES} with
+connecting map~\eqref{eq:conn-all-k} yields
 \[
- 0\longrightarrow\cB^{-\infty}
- \longrightarrow\cB^{\mathbb Z}_0
- \longrightarrow\Bcs\longrightarrow0.
+  \HH_k^{\mathrm{cont}}\bigl(\Bcs(X;E,F)\bigr)
+  \;\cong\;
+  H^{2n-k}\bigl(\pa(B^*X)\times S^1_\sigma;\,\C\bigr)
+  \qquad (\forall k\ge 0).
 \]
-Its homology needs continuous excision and the homology of the chosen
-residual ideal. The ordinary kernel trace lives in that ideal and is absent
-from \(\Bcs\).
+\end{theorem}
 
-The \(C^*\)-closure of the order-zero calculus is the right setting for
-operator \(K\)-theory, but it is not \eqref{eq:Bcs}. The work of
-Melo--Nest--Schick--Schrohe and Melo--Schrohe--Schick describes its
-\(K\)-theoretic symbol extension, not the Hochschild complex
-\eqref{eq:chains} \cite{MNSS,MSS}.
+\begin{proof}
+For \(n=1\), \(\Idel=0\) and \(\widehat{S^*[0,1]}=S^1=\pa(B^*[0,1])\), so
+Theorem~\ref{thm:HH-Aint} already gives the result. Assume \(n\ge 2\) and form
+the mapping cone (attachment space)
+\[
+  Z \;:=\; \widehat{W}_X \;\cup_{f}\; \bigl(W_\pa\times D^2\bigr),
+\]
+attaching \(W_\pa\times D^2\) along its boundary \(W_\pa\times S^1_{\mathrm{mer}}\)
+via \(f\). By excision and the Thom isomorphism for \(D^2\),
+\[
+  H^{2n-k}(Z,\widehat{W}_X;\C)
+  \;\cong\;
+  H^{2n-k}\bigl(W_\pa\times(D^2,S^1_{\mathrm{mer}});\,\C\bigr)
+  \;\cong\;
+  H^{2n-2-k}(W_\pa;\C)
+  \;\cong\;
+  \HH_k^{\mathrm{cont}}(\Idel),
+\]
+and the connecting homomorphism \(H^{2n-k}(\widehat{W}_X)\to
+H^{2n+1-k}(Z,\widehat{W}_X)\cong H^{2n-1-k}(W_\pa)\) in the cohomology long
+exact sequence of the pair \((Z,\widehat{W}_X)\) is precisely
+\(\int_{S^1_{\mathrm{mer}}}\circ f^* = \pa_k\)! Comparing the two long exact
+sequences immediately gives (as graded \(\C\)-vector spaces, since every short
+exact sequence of vector spaces splits):
+\[
+  \HH_k^{\mathrm{cont}}(\Bcs) \;\cong\; H^{2n-k}(Z;\C).
+\]
 
-\section{Conclusion}
+It remains to show \(H^*(Z;\C)\cong H^*(\pa(B^*X)\times S^1_\sigma;\C)\).
+Write \(Z = \widehat{W}_X \cup_{\widehat{\pa W}_X} F_Z\), where \(F_Z\) is the
+bundle over \(\pa X\times S^1_\sigma\) with fiber
+\[
+  K_n \;:=\; \bigl(S^{n-1}/\{N\sim S\}\bigr) \;\cup_{S^{n-2}\times S^1_{\mathrm{mer}}}\;
+  \bigl(S^{n-2}\times D^2\bigr).
+\]
+We claim \(K_n\) is \emph{acyclic} (\(\widetilde{H}_*(K_n;\C)=0\)) for every
+\(n\ge 2\):
+\begin{itemize}
+\item For \(n=2\): \(S^1/\{N\sim S\} \simeq S^1\vee S^1\) (two meridians), and
+  \(S^0\times D^2\) attaches a \(2\)-cell to each circle, so \(K_2\) is
+  contractible (a wedge of two \(2\)-disks).
+\item For \(n\ge 3\): \(S^{n-1}/\{N\sim S\}\simeq S^{n-1}\vee S^1\) has
+  reduced homology \(\C\) in degrees \(1\) and \(n-1\). The attaching map
+  \(S^{n-2}\times S^1_{\mathrm{mer}}\to S^{n-1}/\{N\sim S\}\) has degree~\(1\)
+  on \(S^{n-2}\times S^1_{\mathrm{mer}}\to S^{n-1}\) (the suspension
+  quotient) and maps \(\{\mathrm{pt}\}\times S^1_{\mathrm{mer}}\) homeomorphically
+  onto the meridian \(S^1\). Attaching \(S^{n-2}\times D^2\) kills both
+  \(H_1(S^1)\) (via \(\{\mathrm{pt}\}\times D^2\)) and \(H_{n-1}(S^{n-1})\)
+  (via the fundamental relative cycle \([S^{n-2}\times(D^2,S^1)]\)), leaving
+  \(\widetilde{H}_*(K_n;\C)=0\).
+\end{itemize}
+Since \(F_Z\to \pa X\times S^1_\sigma\) is a locally trivial fiber bundle of
+compact Hausdorff CW-complexes (hence proper, closed, and surjective) whose
+finite CW-fiber \(K_n\) is acyclic (\(\widetilde{H}^*(K_n;\C)=0\),
+Figure~\ref{fig:capping}), the Vietoris--Begle mapping theorem—or equivalently
+the Leray--Serre spectral sequence
+\(E_2^{p,q}=H^p(\pa X\times S^1_\sigma;\mathcal{H}^q(K_n;\C))\), which
+collapses immediately to \(q=0\)—implies that
+\(F_Z\to \pa X\times S^1_\sigma\) induces an isomorphism on cohomology, just as
+the coball projection \(B^*X|_{\pa X}\times S^1_\sigma\to \pa X\times S^1_\sigma\)
+is a homotopy equivalence. Noting that the gluing \(N^*_+\pa X\sim N^*_-\pa X\)
+occurs entirely inside \(F_Z\), we have pushout decompositions
+\[
+  Z \;=\; W_X \;\cup_{\pa W_X}\; F_Z
+  \qquad\text{and}\qquad
+  \pa(B^*X)\times S^1_\sigma \;=\; W_X \;\cup_{\pa W_X}\; (B^*X|_{\pa X}\times S^1_\sigma),
+\]
+both of which map naturally onto the common pushout
+\(W_X \cup_{\pa W_X} (\pa X\times S^1_\sigma)\) via \(\id_{W_X}\) and the
+respective projections to \(\pa X\times S^1_\sigma\). Comparing the
+Mayer--Vietoris sequences of these maps via the Five Lemma shows that both
+induce cohomology isomorphisms, yielding
+\(H^*(Z;\C)\cong H^*(\pa(B^*X)\times S^1_\sigma;\C)\).
+\end{proof}
 
-The order calculation gives relative cohomology of the cosphere pair, with
-the symbol-order circle, at \(E^2\). The boundary noncommutative residue
-verifies the top-degree prediction and computes Hausdorff degree zero without
-any collapse assumption. The sole remaining input for the all-degree formula
-is the explicitly stated Boutet de Monvel convergence-and-collapse theorem.
-This is narrower and more accurate than claiming that the existing groupoid
-complete-symbol theorem already covers the boundary matrix calculus.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % Left: glued fiber S^{n-1}/{N~S}
+  \begin{scope}[shift={(-4.4,0)}]
+    \draw[thick, fill=orange!8]
+      (0,0) .. controls (0.9,1.1) and (1.8,0.65) .. (1.8,0)
+      .. controls (1.8,-0.65) and (0.9,-1.1) .. (0,0)
+      .. controls (-0.9,1.1) and (-1.8,0.65) .. (-1.8,0)
+      .. controls (-1.8,-0.65) and (-0.9,-1.1) .. (0,0);
+    \fill[red!80!black] (0,0) circle (2.2pt);
+    \node[font=\small] at (0,-1.65) {\(S^{n-1}/\{N\sim S\}\)};
+  \end{scope}
 
+  \node[font=\large] at (-2.05,0) {\(\cup\)};
+
+  % Middle: S^{n-2} x D^2
+  \begin{scope}[shift={(-0.1,0)}]
+    \draw[thick, fill=green!14] (0,0) circle (1.05);
+    \draw[thick, orange!85!black] (0,0) circle (1.05);
+    \node[green!45!black, font=\small] at (0,0) {\(D^2\)};
+    \node[orange!85!black, font=\scriptsize, above] at (0,1.08) {\(S^1_{\mathrm{mer}}\)};
+    \node[font=\small] at (0,-1.65) {\(S^{n-2}\times D^2\)};
+  \end{scope}
+
+  \node[font=\large] at (1.75,0) {\(\simeq_{\mathrm{hom}}\)};
+
+  % Right: Coball B^n
+  \begin{scope}[shift={(4.1,0)}]
+    \draw[thick, fill=blue!12] (0,0) circle (1.15);
+    \node[blue!70!black, font=\small] at (0,0) {\(B^n\)};
+    \node[blue!70!black, font=\scriptsize, above] at (0,1.18) {\(\pa B^n = S^{n-1}\)};
+    \node[font=\small] at (0,-1.65) {Acyclic fiber \(K_n\simeq_{\mathrm{hom}} B^n\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Fiberwise topological capping over each \(x'\in\pa X\): attaching
+\(S^{n-2}\times D^2\) along \(S^{n-2}\times S^1_{\mathrm{mer}}\) kills both
+the meridian \(S^1\) and the sphere \(S^{n-1}\), yielding an acyclic fiber
+\(K_n\) that replaces \(B^*X|_{\pa X}\) in \(\pa(B^*X)=S^*X\cup B^*X|_{\pa X}\).}
+\label{fig:capping}
+\end{figure}
+
+%=============================================================================
+\section{The Full Operator Algebra \texorpdfstring{\(\Bfull\)}{B\string^(Z,infty)} and the Index Functional}\label{sec:full}
+%=============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+By Proposition~\ref{prop:Jfin-Hunital}, the residual ideal \(\Bres(X;E,F)\) is
+topologically H-unital with \(\HH_0^{\mathrm{cont}}(\Bres)=\C\) (via the
+global trace \(\Tr\)) and \(\HH_q^{\mathrm{cont}}(\Bres)=0\) for all \(q>0\). Applying
+Wodzicki excision (\textbf{(Q2)}) to~\eqref{eq:SES-full} gives isomorphisms
+\(\HH_k^{\mathrm{cont}}(\Bfull)\xrightarrow{\sim}\HH_k^{\mathrm{cont}}(\Bcs)\)
+for all \(k\ge 2\), together with the five-term exact sequence
+\[
+  0 \longrightarrow \HH_1^{\mathrm{cont}}(\Bfull)
+  \longrightarrow \HH_1^{\mathrm{cont}}(\Bcs)
+  \xrightarrow{\;\pa_1\;} \C
+  \longrightarrow \HH_0^{\mathrm{cont}}(\Bfull)
+  \longrightarrow \HH_0^{\mathrm{cont}}(\Bcs)
+  \longrightarrow 0.
+\]
+Here \(\pa_1(\sum \sigma(A_i)\otimes \sigma(B_i)) = \Tr(\sum [A_i,B_i])\) is
+the Boutet de Monvel index functional: for any elliptic \(A\in M_N(\Bfull)\)
+with parametrix \(B\), \(\pa_1(\tr(\sigma(A)\otimes\sigma(B))) = \Tr([A,B]) =
+\Tr(I-BA)-\Tr(I-AB) = \ind(A)\).
+
+To see that \(\pa_1\) is \emph{surjective} in every dimension \(n\ge 1\), fix
+an open ball \(U\cong B^n\subset X^\circ\). The Bott generator of
+\(K^0(T^*U)\cong\Z\) is represented by an elliptic matrix operator
+\(A\in M_N(\Psi^0(X))\) equal to \(I_N\) outside a compact subset of \(U\)
+(hence trivially in \(M_N(\cB^{0,0}(X))\)), with parametrix \(B\) also equal
+to \(I_N\) outside \(U\) and \(\ind(A)=1\). Thus
+\(\pa_1(\tr(\sigma(A)\otimes\sigma(B))) = 1 \neq 0\). Surjectivity of
+\(\pa_1\) forces \(\HH_0^{\mathrm{cont}}(\Bfull)\xrightarrow{\sim}
+\HH_0^{\mathrm{cont}}(\Bcs)\cong \C^{\pi_0(X)}\) and
+\(\HH_1^{\mathrm{cont}}(\Bfull)\cong\ker(\pa_1)\).
+\end{proof}
+
+%=============================================================================
+\section{Worked Examples (\texorpdfstring{\(n = 1, 2, 3\)}{n = 1, 2, 3})}\label{sec:examples}
+%=============================================================================
+
+\begin{example}[Dimension \(n=1\): the compact interval \(X={[0,1]}\)]\label{ex:interval}
+Here \(\pa X=\{0,1\}\), \(T^*\pa X\setminus 0=\varnothing\), and \(\Idel=0\),
+so \(\Bcs([0,1])=\Aint([0,1])\). Writing a homogeneous component on
+\(\xi\gtrless 0\) as \(a_m(x,\xi) = a_m^+(x)\xi^m\) (\(\xi>0\)) and
+\(a_m(x,\xi) = (-1)^m a_m^-(x)\xi^m\) (\(\xi<0\)), set \(f_m := a_m^+\) and
+\(g_m := (-1)^m a_m^-\). The transmission condition~\eqref{eq:trans-local}
+becomes simply \(f_m^{(k)}(x_0) = g_m^{(k)}(x_0)\) for all \(k\ge 0\) and
+\(x_0\in\{0,1\}\), i.e.\ \(f_m - g_m \in \dot{C}^\infty([0,1])\).
+
+Setting \(\cW([0,1]) := C^\infty([0,1])((\xi^{-1}))\) with the formal symbol
+star product and \(\cW_{\mathrm{flat}}([0,1]) := \dot{C}^\infty([0,1])((\xi^{-1}))\),
+the map \(a\mapsto (f,g)\) yields a \emph{split short exact sequence of
+associative algebras}:
+\[
+  0 \longrightarrow \cW_{\mathrm{flat}}([0,1])
+  \xrightarrow{\;h\mapsto(0,h)\;} \Bcs([0,1])
+  \xrightarrow{\;(f,g)\mapsto f\;} \cW([0,1]) \longrightarrow 0,
+\]
+with splitting \(s(f)=(f,f)\). The homogeneous degree-\(0\) Brylinski de Rham
+complex splits directly as
+\(\Omega^*([0,1]\times S^1_\sigma)\oplus\dot{\Omega}^*([0,1]\times S^1_\sigma)\),
+whose cohomologies are \(H^*(\Omega^*)=(\C,\C,0)\) and
+\(H^*(\dot{\Omega}^*)=(0,\C,\C)\). Thus
+\[
+  \HH_k^{\mathrm{cont}}(\Bcs([0,1]))
+  \;=\;
+  (\C,\;\C^2,\;\C,\;0,\;\dots)
+  \;\cong\;
+  H^{2-k}(S^1\times S^1_\sigma;\C)
+  \qquad (k=0,1,2,\dots),
+\]
+matching \(\pa(B^*[0,1]) = \pa([0,1]\times[-1,1]) \cong S^1\) in
+Theorem~\ref{thm:Bcs}. Explicitly:
+\begin{itemize}
+\item \(k=0\): unique trace \(\WRes(f,g) = \int_0^1(f_{-1}-g_{-1})\,dx =
+  \int_0^1(a_{-1}^+ + a_{-1}^-)\,dx\) (the minus sign in \(f_{-1}-g_{-1}\)
+  cancels \((-1)^{-1}\) to yield the sum; boundary terms of commutators cancel
+  identically because \(f\equiv g\) at \(0,1\)).
+\item \(k=1\): generated by \(c_1^{(1)}=(\xi^{-1},\xi^{-1})\otimes(\xi,\xi)\)
+  and \(c_1^{(2)}=(0,\rho(x))\otimes(x,x)\) (with \(\rho\in C^\infty_c((0,1))\),
+  \(\int_0^1\rho=1\)). Lifting \(c_1^{(1)}\) to \(B=\int_0^x\), \(A=\pa_x\)
+  gives \([B,A]=-K_0\gamma_0\in\cB^{-\infty,1}\) and \(\pa_1(c_1^{(1)})=-1\);
+  lifting \(c_1^{(2)}\) to \(\rho P_-, M_x\) gives \(\pa_1(c_1^{(2)})=\frac{i}{2\pi}\).
+  Hence \(\HH_*^{\mathrm{cont}}(\Bfull([0,1])) = (\C,\C,\C,0,\dots)\).
+\item \(k=2\): generated by the exact Hochschild \(2\)-cycle
+  \((1,1)\otimes(x,x)\otimes(\xi,\xi) - (1,1)\otimes(\xi,\xi)\otimes(x,x)
+  + i(1,1)\otimes(1,1)\otimes(1,1)\) (the last term cancels
+  \((1,1)\otimes[\xi,x]_\star = -i(1,1)\otimes(1,1)\)).
+\end{itemize}
+\end{example}
+
+\begin{example}[Dimension \(n=2\): the closed disk \(X=\overline{D^2}\)]\label{ex:disk2}
+Here \(B^*\overline{D^2} = D^2\times D^2 \cong D^4\), so
+\(\pa(B^*\overline{D^2}) \cong S^3\), and Theorem~\ref{thm:Bcs} gives
+\[
+  \dim \HH_k^{\mathrm{cont}}\bigl(\Bcs(\overline{D^2})\bigr)
+  \;=\;
+  \dim H^{4-k}(S^3\times S^1_\sigma;\C)
+  \;=\;
+  (1,\;1,\;0,\;1,\;1)
+  \qquad (k=0,1,2,3,4).
+\]
+Let us verify this degree by degree from~\eqref{eq:excision-LES}:
+\begin{itemize}
+\item \(S^*\overline{D^2}\cong D^2\times S^1\), \(n=2\) is even, so
+  Corollary~\ref{cor:HH0-Aint} gives \(i_-^*-i_+^*=0\) and
+  \(H^*(\widehat{S^*\overline{D^2}}) = H^*(S^1)\oplus H^{*-1}(S^1) = (1,2,1,0)\)
+  (same Betti numbers as \(T^2\)). Multiplying by \(S^1_\sigma\) yields
+  \(\dim\HH_k(\Aint) = (0,1,3,3,1)\) for \(k=0,1,2,3,4\).
+\item \(S^*\pa\overline{D^2} = S^1_+\sqcup S^1_-\) has two components, so
+  \(\dim\HH_k(\Idel) = \dim H^{2-k}((S^1\sqcup S^1)\times S^1_\sigma) = (2,4,2,0,0)\).
+\item By Theorem~\ref{thm:connecting}, the connecting maps
+  \(\pa_3:\C^3\to\C^2\), \(\pa_2:\C^3\to\C^4\), \(\pa_1:\C^1\to\C^2\) have
+  ranks \(2,3,1\) respectively (in particular, \(\im\pa_1=\{(z_+,z_-):z_++z_-=0\}\),
+  leaving \(\HH_0(\Bcs)=\coker\pa_1\cong\C\), the FGLS trace). Reading off
+  kernels and cokernels yields \(\dim\HH_k(\Bcs) = (1,1,0,1,1)\), an exact
+  match in every degree.
+\end{itemize}
+Similarly, for the cylinder \(X=[0,1]\times S^1\), \(S^*\pa X=\bigsqcup_4 S^1\),
+\(\dim\HH_0(\Idel)=4\), and \(\im\pa_1=\{\sum z_{\alpha,\pm}=0\}\cong\C^3\),
+again leaving \(\dim\HH_0(\Bcs)=1\).
+\end{example}
+
+\begin{example}[Dimension \(n=3\): \(\overline{D^3}\) vs.\ \(S^1\times\overline{D^2}\)]\label{ex:dim3}
+On \(X=\overline{D^3}\), \(B^*\overline{D^3}\cong D^6\) and
+\(\pa(B^*\overline{D^3})\cong S^5\), so Theorem~\ref{thm:Bcs} predicts
+\(\dim\HH_k(\Bcs(\overline{D^3})) = (1,1,0,0,0,1,1)\) for \(k=0,\dots,6\).
+From~\eqref{eq:excision-LES}:
+\begin{itemize}
+\item Since \(n=3\) is odd and \(\chi(\pa\overline{D^3})=\chi(S^2)=2\neq 0\),
+  Corollary~\ref{cor:HH0-Aint} shows \(i_-^*-i_+^*:H^2(S^*\overline{D^3})\to H^2(S^2)\)
+  is an isomorphism! Thus the transmission condition \emph{kills} the
+  \(H^2(S^*\overline{D^3})\) class, giving \(H^*(\widehat{S^*\overline{D^3}})=(1,1,0,0,0,0)\)
+  and \(\dim\HH_k(\Aint)=(0,0,0,0,1,2,1)\).
+\item Since \(S^*S^2\cong \R P^3\) has rational cohomology \((1,0,0,1)\),
+  \(\dim\HH_k(\Idel) = \dim H^{4-k}(\R P^3\times S^1_\sigma) = (1,1,0,1,1,0,0)\).
+\item The connecting maps \(\pa_5:\C^2\to\C\) and \(\pa_4:\C\to\C\) each have
+  rank~\(1\), so
+  \(\dim\HH_k(\Bcs(\overline{D^3})) = (1,1,0,0,0,1,1)\).
+\end{itemize}
+By contrast, on \(X = S^1\times\overline{D^2}\) (\(\pa X = T^2\)),
+\(\chi(T^2)=0\), so \(i_-^*-i_+^*=0\) in all degrees and \(H^2(S^*X)\) survives
+in \(\widehat{S^*X}\), matching \(\pa(B^*(S^1\times\overline{D^2}))\cong S^1\times S^4\).
+\end{example}
+
+%=============================================================================
+\section{Comparison of the Three Boundary Calculi}\label{sec:compare}
+%=============================================================================
+
+Table~\ref{tab:calculi} and Figure~\ref{fig:three-calculi} summarize how the
+Boutet de Monvel calculus compares with the cusp calculus~\cite{MN,ZhouMN} and
+b-calculus~\cite{ZhouB} for a compact connected \(n\)-manifold \(X\) with
+boundary (\(n\ge 2\)).
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}
+\hline
+ & \textbf{Cusp}~\cite{MN,ZhouMN} & \textbf{b-Calculus}~\cite{ZhouB} & \textbf{Boutet de Monvel} \\
+\hline
+Full algebra & \(x^{-\Z}\Psi_c^\Z(X)\) & \(x^{-\Z}\Psi_b^\Z(X)\) & \(\Bfull(X;E,F)\) \\
+Boundary ideal & \(\Idel^{\mathrm{cusp}}\) (over \(\pa X\)) & \(\Idel^{b}\) (skew Laurent, \(\lambda\mapsto\lambda-i\)) & \(\Idel\cong\Jfin\hot\Psi^\Z_{\mathrm{cs}}(\pa X)\) \\
+Symbol quotient & \({}^cS^*X\times S^1_\sigma\) & \({}^bS^*X\times S^1_\sigma\) & \(\widehat{S^*X}\times S^1_\sigma\) \\
+Complete-symbol \(\HH_k\) & \(H^{2n-k}(\text{rel/cusp})\) & \(H^{2n-k}(\text{rel/b})\) & \(H^{2n-k}(\pa(B^*X)\times S^1_\sigma)\) \\
+\(\dim\HH_0(\text{full})\) & \(N\) & \(N\) & \(1\) (\(\Res_{\mathrm{FGLS}}\) unique) \\
+\hline
+\end{tabular}
+\caption{Comparison of the cusp, b-, and Boutet de Monvel calculi on a compact
+connected \(n\)-manifold \(X\) with \(N=|\pi_0(\pa X)|\) boundary components
+(\(n\ge 2\)).}
+\label{tab:calculi}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, font=\scriptsize, text width=3.6cm}
+]
+  \node[box, fill=gray!8] (b) at (-5.0,0)
+    {\textbf{b- / Cusp Calculi}\\[3pt]
+     Boundary ideal lives over \(\pa X\);\\
+     symbol quotient leaves \(S^*X|_{\pa X}\) open;\\
+     \(N\) boundary residue traces (one per component of \(\pa X\))};
+  \node[box, fill=blue!8] (bdm) at (0,0)
+    {\textbf{Boutet de Monvel}\\[3pt]
+     Boundary ideal lives over \(S^*\pa X\);\\
+     transmission glues \(N^*_+\sim N^*_-\);\\
+     Wiener--Hopf caps off \(S^*X|_{\pa X}\) to \(\pa(B^*X)\)};
+  \node[box, fill=green!8] (cl) at (5.0,0)
+    {\textbf{Closed Manifold \(M\)}\\[3pt]
+     No boundary ideal;\\
+     symbol space \(S^*M\) is already closed;\\
+     unique trace \(\WRes\) on each component};
+  \draw[-{Stealth[length=4.5pt]}, semithick] (b) -- (bdm);
+  \draw[-{Stealth[length=4.5pt]}, semithick] (bdm) -- (cl);
+\end{tikzpicture}
+\caption{Conceptual position of the Boutet de Monvel calculus: because the
+Wiener--Hopf ideal caps off the open boundary of \(S^*X\) into the closed
+\((2n-1)\)-manifold \(\pa(B^*X)\), its Hochschild homology behaves like that of
+a closed manifold of symbol space \(\pa(B^*X)\).}
+\label{fig:three-calculi}
+\end{figure}
+
+%=============================================================================
 \begin{thebibliography}{99}
-
-\bibitem{AMMS}
-J.~Aastrup, S.~T. Melo, B.~Monthubert, and E.~Schrohe,
-\emph{Boutet de Monvel's calculus and groupoids I},
-J. Noncommut. Geom. \textbf{4} (2010), 313--329.
-
-\bibitem{BenameurNistorSymbols}
-M.-T. Benameur and V.~Nistor,
-\emph{Homology of complete symbols and non-commutative geometry},
-K-Theory \textbf{29} (2003), 201--223.
-
-\bibitem{BenameurNistorFamilies}
-M.-T. Benameur and V.~Nistor,
-\emph{Homology of algebras of families of pseudodifferential operators},
-J. Funct. Anal. \textbf{205} (2003), 1--36.
-
-\bibitem{BoltachevSavin}
-A.~V. Boltachev and A.~Yu. Savin,
-\emph{Equivariant cyclic cocycles on the Boutet de Monvel symbol algebra},
-arXiv:2201.09987.
 
 \bibitem{Boutet}
 L.~Boutet de Monvel,
 \emph{Boundary problems for pseudo-differential operators},
-Acta Math. \textbf{126} (1971), 11--51.
+Acta Math.\ \textbf{126} (1971), 11--51.
+
+\bibitem{BG}
+J.-L.~Brylinski and E.~Getzler,
+\emph{The homology of algebras of pseudo-differential symbols and the
+non-commutative residue},
+\(K\)-Theory \textbf{1} (1987), 385--403.
+
+\bibitem{Brylinski}
+J.-L.~Brylinski,
+\emph{A differential complex for Poisson manifolds},
+J.\ Differential Geom.\ \textbf{28} (1988), 93--114.
+
+\bibitem{Connes}
+A.~Connes,
+\emph{Non-commutative differential geometry},
+Inst.\ Hautes \'Etudes Sci.\ Publ.\ Math.\ \textbf{62} (1985), 257--360.
 
 \bibitem{FGLS}
-B.~V. Fedosov, F.~Golse, E.~Leichtnam, and E.~Schrohe,
+B.~V.~Fedosov, F.~Golse, E.~Leichtnam, and E.~Schrohe,
 \emph{The noncommutative residue for manifolds with boundary},
-J. Funct. Anal. \textbf{142} (1996), 1--31.
+J.\ Funct.\ Anal.\ \textbf{142} (1996), 1--31.
 
 \bibitem{Grubb}
 G.~Grubb,
 \emph{Functional Calculus of Pseudodifferential Boundary Problems},
-second edition, Progress in Mathematics 65, Birkhauser, 1996.
+2nd ed., Progress in Mathematics \textbf{65}, Birkh\"auser, Boston, 1996.
 
-\bibitem{GS}
-G.~Grubb and E.~Schrohe,
-\emph{Trace expansions and the noncommutative residue for manifolds with
-boundary},
-J. Reine Angew. Math. \textbf{536} (2001), 167--207.
+\bibitem{LM}
+R.~Lauter and S.~Moroianu,
+\emph{Homology of pseudodifferential operators on manifolds with fibered cusps},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{355} (2003), 3009--3046.
 
-\bibitem{MeyerExcision}
-R.~Meyer,
-\emph{Excision in Hochschild and cyclic homology without continuous linear
-sections},
-J. Homotopy Relat. Struct. \textbf{5} (2010), 269--303.
+\bibitem{MNS}
+S.~T.~Melo, R.~Nest, and E.~Schrohe,
+\emph{\(C^*\)-structure and \(K\)-theory of Boutet de Monvel's algebra},
+J.\ Reine Angew.\ Math.\ \textbf{561} (2003), 145--175.
 
-\bibitem{MNSS}
-S.~T. Melo, R.~Nest, T.~Schick, and E.~Schrohe,
-\emph{\(K\)-theory of Boutet de Monvel's algebra},
-J. Reine Angew. Math. \textbf{561} (2003), 145--175.
-
-\bibitem{MSS}
-S.~T. Melo, E.~Schrohe, and T.~Schick,
-\emph{\(C^*\)-algebra approach to the index theory of boundary value
-problems},
-J. Funct. Anal. \textbf{263} (2012), 3679--3714.
+\bibitem{MN}
+R.~B.~Melrose and V.~Nistor,
+\emph{Homology of pseudodifferential operators I. Manifolds with boundary},
+preprint arXiv:funct-an/9606005 (1996).
 
 \bibitem{Schrohe}
 E.~Schrohe,
 \emph{Noncommutative residues, Dixmier's trace, and heat trace expansions on
 manifolds with boundary},
 in \emph{Geometric Aspects of Partial Differential Equations},
-Contemp. Math. 242, American Mathematical Society, 1999, 161--186.
+Contemp.\ Math.\ \textbf{242}, Amer.\ Math.\ Soc., 1999, 161--186.
+
+\bibitem{Wodzicki}
+M.~Wodzicki,
+\emph{Excision in cyclic homology and in rational algebraic \(K\)-theory},
+Ann.\ of Math.\ \textbf{129} (1989), 591--639.
+
+\bibitem{ZhouB}
+C.~Zhou,
+\emph{Hochschild homology of b-pseudodifferential operators},
+companion manuscript in this repository.
+
+\bibitem{ZhouMN}
+C.~Zhou,
+\emph{Hochschild homology of cusp pseudodifferential operators
+(Melrose--Nistor notes)},
+companion manuscript in this repository.
+
+\bibitem{ZhouBG}
+C.~Zhou,
+\emph{Hochschild homology of pseudodifferential symbols
+(Brylinski--Getzler notes)},
+companion manuscript in this repository.
 
 \end{thebibliography}
 

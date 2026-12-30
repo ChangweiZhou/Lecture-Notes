@@ -32,11 +32,22 @@ maintained:
   The general index formula follows the arguments of Loya's 1998 thesis.
   The optional Čech route and the Rees–Fedosov discussion are auxiliary;
   the main proof does not use them.
-- `Lecture draft/Boutet-de-Monvel-Hochschild-homology.tex`: Hochschild homology
-  of the integer-order, type-zero Boutet de Monvel algebra modulo its residual
-  ideal on a compact connected manifold with boundary, through the order
-  spectral sequence of a topologically filtered Hochschild complex (July 2026;
-  not part of the November 2026 audits).
+- `Lecture draft/Boutet-de-Monvel-Hochschild-homology.tex`: continuous
+  Hochschild homology of the integer-order, arbitrary-finite-type Boutet de
+  Monvel algebra B^{Z,∞}(X;E,F) and its complete-symbol quotient B_cs(X;E,F)
+  on a compact smooth n-manifold X with boundary (n ≥ 1). It covers:
+  - why positive integer orders force arbitrary finite type d ≥ 0 and the
+    filtered nuclear ideal lattice B^{-∞,∞} ⊂ B_∂^{Z,∞} ⊂ B^{Z,∞};
+  - global Laguerre trivialization I_∂ ≅ J^{∞,fin} ⊗̂ Ψ^Z_cs(∂X), H-unitality,
+    and Morita reduction to H^{2n-2-*}(S*∂X × S¹_σ; C);
+  - the interior transmission-property symbol algebra A_{int,tr}, continuous
+    HKR, Brylinski's symplectic star, and the glued conormal quotient S*X-hat;
+  - the 1D Wiener--Hopf / Helton--Howe connecting map, FGLS noncommutative
+    residue uniqueness in degree 0, and topological capping to
+    HH_k^{cont}(B_cs) ≅ H^{2n-k}(∂(B*X) × S¹_σ; C);
+  - the full operator algebra via the Boutet de Monvel index functional,
+    worked examples (n = 1, 2, 3), and comparison with the cusp and b-calculi.
+  Quoted inputs are listed as (Q1)--(Q5).
 - `Lecture draft/Hochschild homology of cusp pseudodifferential operators (Melrose-Nistor notes).tex`:
   expository notes on Melrose--Nistor, *Homology of pseudodifferential
   operators I. Manifolds with boundary* (arXiv funct-an/9606005), which
